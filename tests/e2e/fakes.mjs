@@ -2,6 +2,7 @@
 // ones answered during discovery (docs/platforms-*.md).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acceptWebSocket } from './harness.mjs';
 
 export const FIXTURES = join(import.meta.dirname, '..', 'fixtures');
 export const fixture = (platform, name) =>
@@ -337,9 +338,31 @@ export function fakeClaude({ chats = {}, list = [], projects = [], files = {}, a
   return { hosts: ['claude.ai', ...(frameHost ? [frameHost] : [])], handler, state };
 }
 
-/** grok.com and assets.grok.com: list by page token, conversation, tree, responses, files. */
-export function fakeGrok({ chats = {}, pages = null, assets = {} } = {}) {
-  const state = { list: 0, conversations: 0, assets: 0 };
+/**
+ * grok.com and assets.grok.com: list by page token, conversation, tree, responses,
+ * files; with `bots` (agents and transcripts by agent id), Grok Bot's gateway.
+ */
+export function fakeGrok({ chats = {}, pages = null, assets = {}, bots = null } = {}) {
+  const state = { list: 0, conversations: 0, assets: 0, gateway: [] };
+  const upgrade = (req, socket, url) => {
+    if (!bots || url.pathname !== '/ws/bot/') return socket.destroy();
+    state.gateway.push({ origin: req.headers.origin, cookie: req.headers.cookie ?? '' });
+    acceptWebSocket(req, socket, (text, send) => {
+      const frame = JSON.parse(text);
+      if (frame.kind === 'bot_client') {
+        return send(JSON.stringify({ connection_id: 'stand', user_id: 'stand' }));
+      }
+      const { name, args } = frame.params ?? {};
+      const answer = (result) => send(JSON.stringify({ jsonrpc: '2.0', id: frame.id, result }));
+      if (frame.method === 'bot.command' && name === 'listAgents') return answer(bots.agents);
+      if (frame.method === 'bot.command' && name === 'getAgentTranscript') {
+        return answer(bots.transcripts[args.id] ?? { entries: [] });
+      }
+      send(
+        JSON.stringify({ jsonrpc: '2.0', id: frame.id, error: { message: 'command_rejected' } }),
+      );
+    });
+  };
   const handler = (req, res, url) => {
     if (url.hostname === 'assets.grok.com') {
       state.assets++;
@@ -385,7 +408,7 @@ export function fakeGrok({ chats = {}, pages = null, assets = {} } = {}) {
     }
     return html(res, 'Grok', 'stand=1; Domain=grok.com; Path=/; Secure; SameSite=None');
   };
-  return { hosts: ['grok.com', 'assets.grok.com'], handler, state };
+  return { hosts: ['grok.com', 'assets.grok.com'], handler, upgrade, state };
 }
 
 /** The Grok fixture chats by id. */

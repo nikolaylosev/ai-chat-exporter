@@ -111,8 +111,10 @@ src/
     grok/
       schema.ts             zod schemas: only ids are strict, other fields fall back to empty
       normalize.ts          response tree -> model: visible branch, cards, steps, files
-      urls.ts               conversation id and ?rid from a URL
-      adapter.ts            PlatformAdapter for grok.com: list, tree, responses
+      bot-socket.ts         Grok Bot's gateway: the WebSocket, its hello, JSON-RPC calls
+      bots.ts               a bot's transcript -> one chat: messages, questions, cards, changes
+      urls.ts               conversation id and ?rid from a URL; a bot's chat id
+      adapter.ts            PlatformAdapter for grok.com: list, tree, responses, bots
     chatgpt/
       schema.ts             zod schemas: ids and the tree are strict, other fields fall back
       normalize.ts          mapping tree -> model: turns, branches, tools, files
@@ -399,6 +401,7 @@ Discovery ([`docs/platforms-grok.md`](platforms-grok.md)) confirmed a plain JSON
 - **Files** from `assets.grok.com` by key, byte for byte, with cookies (CORS allows grok.com): `fileAttachmentAssetMetadata` first (name, type, size, whether the model made it), then upload metadata and image cards it does not cover. Generated images at full size.
 - **Bulk export.** The list comes 60 chats per page with a token, each with `createTime` and `modifyTime`, so the export page shows both dates and filters by creation like Claude. The list gives no project, so after it the projects (`/rest/workspaces`) and each project's chats (`workspaceId=`) are read to fill the project column; a failure there only logs a warning. The queue, ZIP, report and "skip unchanged" work as for the other platforms.
 - **Projects** are exported like Claude's: the files from `/rest/assets?workspaceId=` (keys on assets.grok.com), the chats from the list with `workspaceId=`, the instructions when Grok gives them (none was seen). A project's chat opens at `/project/<id>?chat=<id>`, which the popup reads as a chat; on a project page or in its chat the popup offers the project.
+- **Grok Bot** (`bots.ts`, `bot-socket.ts`). A bot is one long transcript, so it is one chat, with the id `bot-<agent id>` and the address `/bot/<agent id>`; its title is the bot's name and its project "Grok Bot". Bots are read through Grok Bot's gateway, a WebSocket at `/ws/bot/` that the content script opens with the page's cookies: a hello, then JSON-RPC (`listAgents` for the bots, `getAgentTranscript` for a transcript; [platform notes, section 9](platforms-grok.md#9-grok-bot)). The list adds the bots after the chats, with `createdAt` and `updatedAt` (which moves with each entry, so "skip unchanged" works); a plan without bots, or a gateway that refuses, leaves the list as it is. The user's messages and each turn of the bot (entries with one `requestId`) become messages; a question with options is the bot's text and the user's choice a message of the user; shopping cards become a list of links with price and seller; a connector offer and changes to the bot (renamed, an automation added) are tool lines; any other entry is named by its kind only, so a login or payment request leaves nothing of its content. One connection per list or chat, closed after it. The bot's own work on its computer is not in the transcript.
 - **Scope:** grok.com only.
 
 ### ChatGPT

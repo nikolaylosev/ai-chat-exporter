@@ -9,6 +9,19 @@ import { log } from '../../shared/logger';
 import { fetchJson, HttpError, type FetchLike } from '../../util/http';
 import { ChatNotFoundError, parseOrThrowFor } from '../errors';
 import type { PlatformAdapter } from '../types';
+import {
+  BotGatewayError,
+  withBotConnection,
+  type BotConnection,
+  type OpenBotSocket,
+} from './bot-socket';
+import {
+  agentListSchema,
+  botConversation,
+  botSummary,
+  transcriptSchema,
+  type RawAgent,
+} from './bots';
 import { toConversation, workspaceName } from './normalize';
 import {
   assetListSchema,
@@ -20,12 +33,20 @@ import {
   workspaceSchema,
   type RawResponse,
 } from './schema';
-import { GROK_ASSETS_ORIGIN, GROK_ORIGIN, grokProjectId, parseGrokUrl } from './urls';
+import {
+  GROK_ASSETS_ORIGIN,
+  GROK_ORIGIN,
+  grokBotAgentId,
+  grokProjectId,
+  parseGrokUrl,
+} from './urls';
 
 const PAGE_SIZE = 60;
 const MAX_LIST_PAGES = 200;
 /** Responses asked for in one `load-responses` call. */
 const RESPONSES_PER_CALL = 100;
+/** Entries of a bot's transcript the web app asks for when it opens one. */
+const TRANSCRIPT_TAIL = 200;
 /** Where a project's instructions may be: Grok leaves empty fields out, none was seen filled. */
 const INSTRUCTION_FIELDS = [
   'instructions',
@@ -54,6 +75,8 @@ export class GrokAdapter implements PlatformAdapter {
     private readonly currentUrl: () => string,
     private readonly origin = GROK_ORIGIN,
     private readonly assetsOrigin = GROK_ASSETS_ORIGIN,
+    /** Opens Grok Bot's gateway; without it, bots are not read. */
+    private readonly openBotSocket: OpenBotSocket | null = null,
   ) {}
 
   private get(path: string): Promise<unknown> {
@@ -99,7 +122,54 @@ export class GrokAdapter implements PlatformAdapter {
       token = list.nextPageToken;
     }
     await this.nameProjectChats(result);
+    result.push(...(await this.botChats(seen)));
     return { conversations: result };
+  }
+
+  /**
+   * The user's Grok Bots, one chat each, after the chats. A plan without bots, or
+   * a gateway that does not answer, leaves the list as it is.
+   */
+  private async botChats(seen: Set<string>): Promise<ConversationSummary[]> {
+    if (!this.openBotSocket) return [];
+    try {
+      const agents = await withBotConnection(this.openBotSocket, this.origin, (c) =>
+        this.agents(c),
+      );
+      return agents.map((a) => botSummary(a, this.origin)).filter((c) => !seen.has(c.id));
+    } catch (error) {
+      log.warn('Grok Bots not read', error);
+      return [];
+    }
+  }
+
+  private async agents(connection: BotConnection): Promise<RawAgent[]> {
+    return parse(agentListSchema, await connection.command('listAgents', {}), 'listAgents');
+  }
+
+  /** A bot's whole transcript as one chat. */
+  private async getBotConversation(chatId: string, agentId: string): Promise<Conversation> {
+    if (!this.openBotSocket) throw new ChatNotFoundError('grok.com', chatId);
+    return withBotConnection(this.openBotSocket, this.origin, async (connection) => {
+      const agent = (await this.agents(connection)).find(
+        (a) => a.id.toLowerCase() === agentId.toLowerCase(),
+      );
+      if (!agent) throw new ChatNotFoundError('grok.com', chatId);
+      let raw: unknown;
+      try {
+        raw = await connection.command('getAgentTranscript', { id: agent.id }, agent.id);
+      } catch (error) {
+        // The web app asks for the tail; the whole transcript is the same for a short one.
+        if (!(error instanceof BotGatewayError) || !error.reason) throw error;
+        raw = await connection.command(
+          'getAgentTranscriptTail',
+          { id: agent.id, limit: TRANSCRIPT_TAIL },
+          agent.id,
+        );
+      }
+      const { entries } = parse(transcriptSchema, raw, 'getAgentTranscript');
+      return botConversation(agent, entries, this.origin);
+    });
   }
 
   /**
@@ -291,6 +361,8 @@ export class GrokAdapter implements PlatformAdapter {
   }
 
   async getConversation(id: string): Promise<Conversation> {
+    const agentId = grokBotAgentId(id);
+    if (agentId) return this.getBotConversation(id, agentId);
     const base = `/rest/app-chat/conversations`;
     const [rawMeta, rawNodes] = await Promise.all([
       this.get(

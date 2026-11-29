@@ -12,6 +12,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:https';
 import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
@@ -153,11 +154,16 @@ export function listFiles(dir, prefix = '') {
  * Chrome loads the extension from `extDir` with a fresh profile and downloads
  * folder. Returns helpers; call `close()` at the end.
  */
-export async function startStand({ extDir, hosts, handler }) {
+export async function startStand({ extDir, hosts, handler, upgrade }) {
   const dir = mkdtempSync(join(tmpdir(), 'ai-chat-exporter-e2e-'));
   const server = createServer(certificate(dir), (req, res) =>
     handler(req, res, new URL(req.url, `https://${req.headers.host}`)),
   );
+  // WebSockets (Grok Bot's gateway): `upgrade(req, socket, url)`, see acceptWebSocket.
+  server.on('upgrade', (req, socket) => {
+    if (!upgrade) return socket.destroy();
+    upgrade(req, socket, new URL(req.url, `https://${req.headers.host}`));
+  });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const port = server.address().port;
   const profile = join(dir, 'profile');
@@ -287,6 +293,65 @@ export async function startStand({ extDir, hosts, handler }) {
       rmSync(dir, { recursive: true, force: true });
     },
   };
+}
+
+/**
+ * Takes a WebSocket upgrade and calls `onText(text, send)` for each text frame the
+ * browser sends; `send(text)` answers. Enough for small JSON frames.
+ */
+export function acceptWebSocket(req, socket, onText) {
+  const accept = createHash('sha1')
+    .update(`${req.headers['sec-websocket-key']}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`)
+    .digest('base64');
+  socket.write(
+    'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n' +
+      `Sec-WebSocket-Accept: ${accept}\r\n\r\n`,
+  );
+  const send = (text) => {
+    const body = Buffer.from(text, 'utf8');
+    const head =
+      body.length < 126
+        ? Buffer.from([0x81, body.length])
+        : body.length < 65536
+          ? Buffer.from([0x81, 126, body.length >> 8, body.length & 255])
+          : Buffer.concat([Buffer.from([0x81, 127]), bigLength(body.length)]);
+    socket.write(Buffer.concat([head, body]));
+  };
+  let buffer = Buffer.alloc(0);
+  socket.on('data', (chunk) => {
+    buffer = Buffer.concat([buffer, chunk]);
+    for (;;) {
+      if (buffer.length < 2) return;
+      const opcode = buffer[0] & 15;
+      let length = buffer[1] & 127;
+      let offset = 2;
+      if (length === 126) {
+        if (buffer.length < 4) return;
+        length = buffer.readUInt16BE(2);
+        offset = 4;
+      } else if (length === 127) {
+        if (buffer.length < 10) return;
+        length = Number(buffer.readBigUInt64BE(2));
+        offset = 10;
+      }
+      const masked = (buffer[1] & 128) !== 0;
+      const end = offset + (masked ? 4 : 0) + length;
+      if (buffer.length < end) return;
+      const mask = masked ? buffer.subarray(offset, offset + 4) : null;
+      const payload = Buffer.from(buffer.subarray(end - length, end));
+      if (mask) for (let i = 0; i < payload.length; i++) payload[i] ^= mask[i % 4];
+      buffer = buffer.subarray(end);
+      if (opcode === 8) return socket.end(Buffer.from([0x88, 0]));
+      if (opcode === 1) onText(payload.toString('utf8'), send);
+    }
+  });
+  socket.on('error', () => undefined);
+}
+
+function bigLength(n) {
+  const b = Buffer.alloc(8);
+  b.writeBigUInt64BE(BigInt(n));
+  return b;
 }
 
 /** Runs a bulk export from an export page like the user: click Save, wait for the end. */

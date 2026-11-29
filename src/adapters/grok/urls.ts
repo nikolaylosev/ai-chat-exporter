@@ -6,6 +6,20 @@ const CHAT_PATH = new RegExp(`(?:^|/)c/(${UUID})(?:/|$)`, 'i');
 /** `/project/<uuid>`: a project's page; its chats open there as `?chat=<uuid>`. */
 const PROJECT_PATH = new RegExp(`^/project/(${UUID})(?:/|$)`, 'i');
 const ID = new RegExp(`^${UUID}$`, 'i');
+/** `/bot/<uuid>`: a Grok Bot's page; the bot's whole transcript is one chat. */
+const BOT_PATH = new RegExp(`^/bot/(${UUID})(?:/|$)`, 'i');
+/** A bot's chat id: its agent id behind a prefix, so it never looks like a chat's. */
+const BOT_PREFIX = 'bot-';
+
+/** The chat id the extension gives a Grok Bot. The agent id keeps its case: Grok's own. */
+export function grokBotChatId(agentId: string): string {
+  return `${BOT_PREFIX}${agentId}`;
+}
+
+/** The agent id behind a bot's chat id, or null for an ordinary chat. */
+export function grokBotAgentId(chatId: string): string | null {
+  return chatId.startsWith(BOT_PREFIX) ? chatId.slice(BOT_PREFIX.length) : null;
+}
 
 export interface GrokChatLocation {
   id: string;
@@ -18,6 +32,8 @@ export function parseGrokUrl(url: string | undefined): GrokChatLocation | null {
   try {
     const { origin, pathname, searchParams } = new URL(url);
     if (origin !== GROK_ORIGIN) return null;
+    const bot = BOT_PATH.exec(pathname)?.[1];
+    if (bot) return { id: grokBotChatId(bot), responseId: null };
     const chat = searchParams.get('chat');
     const id =
       CHAT_PATH.exec(pathname)?.[1] ??
