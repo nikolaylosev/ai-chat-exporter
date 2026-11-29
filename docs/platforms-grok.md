@@ -14,6 +14,7 @@ Fixtures live in [`tests/fixtures/grok/`](../tests/fixtures/grok/). They come fr
 6. [Projects](#6-projects)
 7. [Open questions](#7-open-questions)
 8. [Fixtures](#8-fixtures)
+9. [Grok Bot](#9-grok-bot)
 
 ## 1. Key findings
 
@@ -101,5 +102,24 @@ A file the model wrote (here a pdf and a txt) is a card: the answer has `<grok:r
 | `workspace.json`            | One project                                           |
 | `workspace-chats.json`      | A project's chats                                     |
 | `workspace-assets.json`     | A project's files: one, and one deleted               |
+| `bot-agents.json`           | `listAgents`: two bots                                |
+| `bot-transcript.json`       | `getAgentTranscriptTail`: every kind of entry seen    |
 
 Each conversation file is `{ meta, nodes, responses }`, the three calls of section 2. The project fixtures are written from the shapes seen on 2026-10-16 with made-up values. How the others were made: test chats were created, the responses recorded, the chats deleted. UUIDs (conversations, responses, assets and the user id inside file keys) and the page token are replaced with stable fake values; the files are checked for leftovers before saving.
+
+The Grok Bot fixtures are written from the shapes recorded on 2026-11-19 (section 9) with made-up text, ids and links.
+
+## 9. Grok Bot
+
+Grok Bot (paid plans) gives the user "bots": each has its own cloud computer, learns tasks, runs automations and can write first. Seen on 2026-11-19 on an account with two bots, reading only.
+
+- **Where.** A bot opens at `grok.com/bot/<uuid>` (the uuid's case is Grok's: one bot's was upper case). The sidebar lists the bots in their own section above the projects and chats. Bots are not in `/rest/app-chat/conversations`. People also talk to them in the desktop and iOS apps, Slack, Teams and calls; only what shows on grok.com is read.
+- **Gateway.** No REST request carries a bot's messages. The page opens a WebSocket at `wss://grok.com/ws/bot/`; the session cookie is all it needs. The client sends `{"protocol_version":"1.0.0","kind":"bot_client","capabilities":[…]}` first, the server answers with `connection_id`, `user_id`, `supported_protocol_versions` and `capabilities`, then both speak JSON-RPC 2.0 (`{"jsonrpc":"2.0","id","method","params"}`, answers with `result` or `error.message`). Events of the bot come as `bot.event` without an id. A socket opened by the extension's content script carries the page's origin and cookies (checked in the `grok-bot` stand).
+- **Calls used.** `bot.command {agentId:"", name:"listAgents", args:{}}` gives the bots: `id`, `name`, `description`, `createdAt` and `updatedAt` in milliseconds (`updatedAt` moves with each new entry), avatar and state fields. `bot.command {agentId, name:"getAgentTranscript", args:{id}}` gives the whole transcript as an array of entries; the web app asks for `getAgentTranscriptTail` with `limit: 200`, which gave the same entries as `{ entries }`, and the adapter falls back to it when the whole one is refused. `bot.transcript.offbox {agentId, cursor}` pages it (`seq`, `entryKind`, `body` as a JSON string, `nextCursor`): its second page was empty for both bots, so one bot is one continuous transcript (15 and 12 entries). **Unverified:** a transcript longer than 200 entries.
+- **Other calls.** `bot.roster` (bots with `lastTurnAt`), `bot.subscribe`, `bot.presence`, `getMainAgent`, `getAgentAutomations`, `setAgentUnread` (the page marks a bot read when it is opened; the extension does not call it). Refused for the user (`command_rejected`): `getAgentThread`, `getAgentTranscriptPage`, `listGrokBotAgentFiles`. The bot's own work on its computer (steps, tool calls, screenshots) is not in the transcript; only what it sent to the user is.
+- **Entries.** Each has `kind`, `id`, `timestampMs` and `entryVersion`:
+  - `message` with `role: "user"`: the user's `content` (text), `reactions`, `requestId`. A bot's `message` while it is written (`isStreaming`) was not seen.
+  - `send-message`: what the bot sent, by `message.type`: `text` (`content`, Markdown, optionally with `cards` and their plain copy `cardCopy`), `widget` (a question: `prompt`, `options[].label`, `allowCustom`; the entry has the user's `respondedValue`, or `widgetSkipped`), `connector` (`connector: "Gmail"`, `serverId`, `variant: "connect"`). Entries of one turn of the bot share a `requestId`.
+  - `event`: `name-changed` (`from`, `to`), `automation-changed` (`action`, `automationId`, `automationName`).
+- **Cards.** `cards.items[].card` with `kind: "shopping"` and `products[]`: `title`, `brand.name`, `images[]` (Google Shopping thumbnails), `specs[]`, `variants[].offers[]` with `seller`, `url`, `price {amount, currency}`, `delivery`, and `badge`, `note`. `cardCopy.cards[].lines[]` has the same as `title`, `url`, `price` (formatted), `seller`.
+- **Not seen.** The page's code also knows drafts, user forms, requests for logins and payment approvals, phone calls with recordings, subagents and attachments (`/rest/app-chat/bot-chat-attachment`, `readAttachmentChunk`). The extension names an entry of an unknown type by its kind only, so a login or payment request leaves nothing of its content in the note.

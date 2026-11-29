@@ -22,6 +22,8 @@ if (!window.__aiChatExporterGrokAlive?.()) {
     (input, init) => fetch(input, init),
     () => location.href,
     location.origin,
+    undefined,
+    (url) => new WebSocket(url),
   );
 
   handle('content', {

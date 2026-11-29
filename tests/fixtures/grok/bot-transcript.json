@@ -1,0 +1,151 @@
+{
+  "entries": [
+    {
+      "kind": "send-message",
+      "id": "e1",
+      "message": { "type": "text", "content": "Hi! I am your new bot. What should I look for?" },
+      "timestampMs": 1792843275460,
+      "requestId": "00000000-0000-4000-8000-0000000000c1",
+      "entryVersion": 1
+    },
+    {
+      "kind": "send-message",
+      "id": "e2",
+      "message": {
+        "type": "widget",
+        "widget": {
+          "prompt": "Pick what I should watch for you:",
+          "options": [{ "label": "Cameras" }, { "label": "Lenses" }, { "label": "Film" }],
+          "allowCustom": true
+        }
+      },
+      "timestampMs": 1792843275878,
+      "requestId": "00000000-0000-4000-8000-0000000000c1",
+      "respondedValue": "Cameras",
+      "entryVersion": 9
+    },
+    {
+      "kind": "event",
+      "id": "evt-00000000-0000-4000-8000-0000000000d1-name",
+      "event": { "type": "name-changed", "from": "New bot", "to": "Scout" },
+      "timestampMs": 1792843334272,
+      "entryVersion": 5
+    },
+    {
+      "kind": "send-message",
+      "id": "e3",
+      "message": {
+        "type": "connector",
+        "connector": "Gmail",
+        "serverId": "1234567",
+        "variant": "connect"
+      },
+      "timestampMs": 1792843349119,
+      "requestId": "00000000-0000-4000-8000-0000000000c2",
+      "entryVersion": 8
+    },
+    {
+      "kind": "message",
+      "id": "u1",
+      "role": "user",
+      "content": "Find a Canon EOS 5 body in mint condition, please.",
+      "isStreaming": false,
+      "timestampMs": 1792843391693,
+      "clientNonce": "00000000-0000-4000-8000-0000000000e1",
+      "requestId": "00000000-0000-4000-8000-0000000000c3",
+      "reactions": [{ "emoji": "👍", "by": "00000000-0000-4000-8000-0000000000f1" }],
+      "entryVersion": 11
+    },
+    {
+      "kind": "event",
+      "id": "evt-automation",
+      "event": {
+        "type": "automation-changed",
+        "action": "created",
+        "automationId": "auto-000001",
+        "automationName": "Morning camera price check"
+      },
+      "timestampMs": 1792843400000,
+      "entryVersion": 2
+    },
+    {
+      "kind": "send-message",
+      "id": "e4",
+      "message": {
+        "type": "text",
+        "content": "Two offers with direct links. The cheapest is $69.99.",
+        "cardCopy": {
+          "v": 1,
+          "cards": [
+            {
+              "kind": "shopping",
+              "lines": [
+                {
+                  "title": "Canon EOS 5 [body only]",
+                  "url": "https://www.example.com/item/1",
+                  "price": "$69.99",
+                  "seller": "camera-shop"
+                },
+                {
+                  "title": "Canon EOS A2",
+                  "url": "https://www.example.com/item/2",
+                  "price": "$110.00",
+                  "seller": "film-world"
+                }
+              ]
+            }
+          ]
+        },
+        "cards": {
+          "items": [
+            {
+              "card": {
+                "kind": "shopping",
+                "v": 2,
+                "products": [
+                  {
+                    "productId": "p1",
+                    "title": "Canon EOS 5 [body only]",
+                    "brand": { "name": "Canon" },
+                    "images": ["https://images.example.com/1.jpg"],
+                    "specs": [{ "label": "Mount", "value": "EF" }],
+                    "variants": [
+                      {
+                        "options": {},
+                        "offers": [
+                          {
+                            "seller": "camera-shop",
+                            "url": "https://www.example.com/item/1",
+                            "price": { "amount": "69.99", "currency": "USD" },
+                            "delivery": "$40.00",
+                            "note": "",
+                            "fromSearch": true
+                          }
+                        ]
+                      }
+                    ],
+                    "badge": "Lowest price",
+                    "note": "Near mint"
+                  }
+                ],
+                "sentAtMs": 1795080746330
+              }
+            }
+          ],
+          "start": 380
+        }
+      },
+      "timestampMs": 1795080746330,
+      "requestId": "00000000-0000-4000-8000-0000000000c4",
+      "entryVersion": 1
+    },
+    {
+      "kind": "send-message",
+      "id": "e5",
+      "message": { "type": "credential-request", "site": "example.com" },
+      "timestampMs": 1795080746331,
+      "requestId": "00000000-0000-4000-8000-0000000000c4",
+      "entryVersion": 1
+    }
+  ]
+}

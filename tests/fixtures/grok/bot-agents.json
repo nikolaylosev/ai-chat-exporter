@@ -1,0 +1,30 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-0000000000B1",
+    "name": "Scout",
+    "description": "Finds used cameras and checks their prices every morning.",
+    "title": null,
+    "avatarShape": "blob",
+    "avatarColor": "amber",
+    "avatarVersion": null,
+    "avatarDataUrl": null,
+    "createdAt": 1792843265156,
+    "updatedAt": 1795080746333,
+    "path": "",
+    "isActive": false,
+    "isRunning": false,
+    "isRunningTurn": false,
+    "isComposingMessage": false,
+    "lastEntry": null,
+    "lastMessageId": null,
+    "hasUnread": false,
+    "awaitingUserResponse": null
+  },
+  {
+    "id": "00000000-0000-4000-8000-0000000000b2",
+    "name": "Mind",
+    "description": "Keeps notes.",
+    "createdAt": 1795027900000,
+    "updatedAt": 1795027939992
+  }
+]

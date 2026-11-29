@@ -32,6 +32,7 @@ Needs Chrome for Testing (`npx playwright install chromium`, or `CHROME_PATH=/pa
 | `gemini-notebook`   | A notebook from the Notebooks tab: its sources listed by name, its four chats in `chats/`                                                                                                                                             |
 | `list-stop`         | A slow list stopped halfway keeps what it read; "Load the whole list" brings the rest                                                                                                                                                 |
 | `grok-current`      | Grok chats; uploads and a generated image from assets.grok.com byte for byte                                                                                                                                                          |
+| `grok-bot`          | Grok Bot: the gateway's WebSocket opened with the page's origin and cookie, a bot saved as one note, bots in the export page's list                                                                                                   |
 | `deepseek-current`  | DeepSeek chats with the page's token; a document byte for byte, an image as its JPEG preview, from a host without CORS; citations as links; old uploads named; every chat from the export page                                        |
 
 The Claude stand has no sandbox or timeline stream: chats whose files are only in the sandbox are covered by unit tests on recorded responses.
