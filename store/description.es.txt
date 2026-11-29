@@ -3,6 +3,7 @@ Guarda tus conversaciones con IA en tu propio ordenador, con todos sus archivos.
 POR QUÉ ESTA
 • Todos los archivos, no solo el texto: tus subidas, documentos y código que creó el modelo, artefactos de Claude, canvas de ChatGPT e imágenes generadas, tal como son.
 • Proyectos de Claude, ChatGPT y Grok con sus instrucciones, archivos y chats, y cuadernos de Gemini con sus chats.
+• Chats de Grok Bot: toda la conversación con cada bot, con sus preguntas, tarjetas de productos y enlaces.
 • Grok y DeepSeek además de Claude, Gemini y ChatGPT.
 • Cientos de chats a la vez, en segundo plano, saltando los que ya están guardados.
 • Sin cuenta, sin servidor, sin rastreo. Gratis y de código abierto.

@@ -3,6 +3,7 @@ Enregistrez vos conversations avec l'IA sur votre ordinateur, avec tous leurs fi
 POURQUOI CELLE-CI
 • Tous les fichiers, pas seulement le texte : vos envois, les documents et le code créés par le modèle, les artefacts Claude, les canevas ChatGPT et les images générées, tels quels.
 • Les projets Claude, ChatGPT et Grok avec leurs instructions, fichiers et chats, et les carnets Gemini avec leurs chats.
+• Les chats Grok Bot : toute la conversation avec chaque bot, avec ses questions, ses fiches produits et ses liens.
 • Grok et DeepSeek en plus de Claude, Gemini et ChatGPT.
 • Des centaines de chats d'un coup, en arrière-plan, en sautant ceux déjà enregistrés.
 • Sans compte, sans serveur, sans pistage. Gratuit et open source.
