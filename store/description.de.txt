@@ -3,6 +3,7 @@ Speichern Sie Ihre KI-Unterhaltungen auf Ihrem eigenen Computer, mit allen Datei
 WARUM DIESE ERWEITERUNG
 • Alle Dateien, nicht nur der Text: Ihre Uploads, vom Modell erstellte Dokumente und Code, Claude-Artefakte, ChatGPT-Canvas und generierte Bilder, unverändert gespeichert.
 • Projekte aus Claude, ChatGPT und Grok mit Anweisungen, Dateien und Chats sowie Gemini-Notizbücher mit ihren Chats.
+• Chats mit Grok Bot: der ganze Verlauf mit jedem Bot, mit seinen Fragen, Produktkarten und Links.
 • Grok und DeepSeek ebenso wie Claude, Gemini und ChatGPT.
 • Hunderte Chats auf einmal, im Hintergrund, bereits gespeicherte werden übersprungen.
 • Kein Konto, kein Server, kein Tracking. Kostenlos und Open Source.

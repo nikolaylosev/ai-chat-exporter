@@ -3,6 +3,7 @@ Salve suas conversas com IA no seu próprio computador, com todos os arquivos de
 POR QUE ESTA
 • Todos os arquivos, não só o texto: seus envios, documentos e código criados pelo modelo, artefatos do Claude, canvas do ChatGPT e imagens geradas, do jeito que são.
 • Projetos do Claude, ChatGPT e Grok com instruções, arquivos e chats, e cadernos do Gemini com seus chats.
+• Chats do Grok Bot: toda a conversa com cada bot, com suas perguntas, cartões de produtos e links.
 • Grok e DeepSeek, além de Claude, Gemini e ChatGPT.
 • Centenas de chats de uma vez, em segundo plano, pulando os que já foram salvos.
 • Sem conta, sem servidor, sem rastreamento. Gratuito e de código aberto.
