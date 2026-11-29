@@ -67,13 +67,14 @@ function fakeGateway(handler: Handler, options: { hello?: boolean } = {}) {
 }
 
 const agents = fixture('bot-agents.json');
-const transcript = fixture('bot-transcript.json');
+const transcript = fixture('bot-transcript.json') as { entries: unknown[] };
 
 const botHandler: Handler = (method, params) => {
   if (method !== 'bot.command') throw new Error('method_not_found');
   const args = params.args as { id?: string };
   if (params.name === 'listAgents') return agents;
-  if (params.name === 'getAgentTranscript' && args.id === SCOUT) return transcript;
+  // As Grok gives it: the whole transcript as an array, the tail as `{ entries }`.
+  if (params.name === 'getAgentTranscript' && args.id === SCOUT) return transcript.entries;
   if (params.name === 'getAgentTranscript') return { entries: [] };
   throw new Error('command_rejected');
 };

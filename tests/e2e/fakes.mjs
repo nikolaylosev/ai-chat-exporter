@@ -356,7 +356,7 @@ export function fakeGrok({ chats = {}, pages = null, assets = {}, bots = null } 
       const answer = (result) => send(JSON.stringify({ jsonrpc: '2.0', id: frame.id, result }));
       if (frame.method === 'bot.command' && name === 'listAgents') return answer(bots.agents);
       if (frame.method === 'bot.command' && name === 'getAgentTranscript') {
-        return answer(bots.transcripts[args.id] ?? { entries: [] });
+        return answer(bots.transcripts[args.id]?.entries ?? []);
       }
       send(
         JSON.stringify({ jsonrpc: '2.0', id: frame.id, error: { message: 'command_rejected' } }),

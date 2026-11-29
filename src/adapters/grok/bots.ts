@@ -46,8 +46,14 @@ const entrySchema = z.looseObject({
   event: z.looseObject({ type: text }).nullish().catch(null),
 });
 
-/** `bot.command getAgentTranscript`. */
-export const transcriptSchema = z.looseObject({ entries: z.array(entrySchema) });
+/**
+ * A transcript: `getAgentTranscript` gives the entries as an array,
+ * `getAgentTranscriptTail` as `{ entries }` (seen 2026-11-19); both become the latter.
+ */
+export const transcriptSchema = z.preprocess(
+  (value) => (Array.isArray(value) ? { entries: value } : value),
+  z.looseObject({ entries: z.array(entrySchema) }),
+);
 
 type Entry = z.infer<typeof entrySchema>;
 
