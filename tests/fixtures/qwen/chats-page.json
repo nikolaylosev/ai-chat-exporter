@@ -1,0 +1,53 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000c2",
+      "title": "Red Apple Flat Illustration",
+      "updated_at": 1796909718,
+      "created_at": 1796909621,
+      "chat_type": "t2i",
+      "project_id": null,
+      "pinned": false,
+      "content": null,
+      "highlight_indexes": null,
+      "message_id": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000c1",
+      "title": "17 Times 23 Calculation",
+      "updated_at": 1796909535,
+      "created_at": 1796909479,
+      "chat_type": "t2t",
+      "project_id": null,
+      "pinned": false,
+      "content": null,
+      "highlight_indexes": null,
+      "message_id": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000c4",
+      "title": "Packing list for a weekend trip",
+      "updated_at": 1752312420,
+      "created_at": 1752312413,
+      "chat_type": "t2t",
+      "project_id": null,
+      "pinned": false,
+      "content": null,
+      "highlight_indexes": null,
+      "message_id": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000c5",
+      "title": "Ideas for a birthday card",
+      "updated_at": 1751913117,
+      "created_at": 1751913116,
+      "chat_type": "t2t",
+      "project_id": null,
+      "pinned": false,
+      "content": null,
+      "highlight_indexes": null,
+      "message_id": null
+    }
+  ]
+}

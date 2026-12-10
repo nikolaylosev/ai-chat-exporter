@@ -1,10 +1,10 @@
 # Architecture
 
-CodingCat AI Chat Exporter is a Chrome extension (Manifest V3) that saves conversations from **claude.ai**, **gemini.google.com**, **grok.com**, **chatgpt.com** and **chat.deepseek.com** to the local disk. Each conversation becomes a folder with a Markdown file and all of its attachments in their original formats. Projects are exported with their instructions, files and chats on every platform that has them (Gemini's are its notebooks; DeepSeek has none).
+CodingCat AI Chat Exporter is a Chrome extension (Manifest V3) that saves conversations from **claude.ai**, **gemini.google.com**, **grok.com**, **chatgpt.com**, **chat.deepseek.com** and **chat.qwen.ai** to the local disk. Each conversation becomes a folder with a Markdown file and all of its attachments in their original formats. Projects are exported with their instructions, files and chats on every platform that has them (Gemini's are its notebooks; DeepSeek has none).
 
 This document describes how the extension is built and why. It is meant for anyone who reads or changes the code.
 
-> **Status:** all five platforms are built; version 1.0 is being stabilized. This document describes the code as it is. What each platform's internal API returns is recorded, from real traffic, in [`platforms-claude.md`](platforms-claude.md), [`platforms-gemini.md`](platforms-gemini.md), [`platforms-grok.md`](platforms-grok.md), [`platforms-chatgpt.md`](platforms-chatgpt.md) and [`platforms-deepseek.md`](platforms-deepseek.md).
+> **Status:** all six platforms are built; version 1.0 is being stabilized. This document describes the code as it is. What each platform's internal API returns is recorded, from real traffic, in [`platforms-claude.md`](platforms-claude.md), [`platforms-gemini.md`](platforms-gemini.md), [`platforms-grok.md`](platforms-grok.md), [`platforms-chatgpt.md`](platforms-chatgpt.md), [`platforms-deepseek.md`](platforms-deepseek.md) and [`platforms-qwen.md`](platforms-qwen.md).
 
 ## Contents
 
@@ -37,7 +37,7 @@ This document describes how the extension is built and why. It is meant for anyo
 - Show progress, allow cancellation, and write an error report for bulk exports.
 - A keyboard shortcut (`Alt+Shift+S`, `Option+Shift+S` on macOS) exports the current chat.
 - A settings page.
-- Platforms: claude.ai, gemini.google.com, grok.com, chatgpt.com and chat.deepseek.com.
+- Platforms: claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com and chat.qwen.ai.
 
 ### Not in version 1.0
 
@@ -71,7 +71,7 @@ src/
     outline.ts              a chat's messages as the messages page lists them (pure)
     export-conversation.ts  one conversation: sink choice, registry, write
     tabs.ts                 content script injection, background platform tab for bulk work
-    optional-scripts.ts     content scripts of platforms allowed later (DeepSeek), registered once allowed
+    optional-scripts.ts     content scripts of platforms allowed later (DeepSeek, Qwen), registered once allowed
     report.ts               bulk export report (pure)
     project-export.ts       project folder plan and project note (pure)
     project-job.ts          a project in a bulk job: knowledge files, its chats, the note
@@ -93,6 +93,8 @@ src/
     chatgpt.ts              content script for chatgpt.com (isolated world)
     deepseek.ts             content script for chat.deepseek.com (isolated world): reads the page's token;
                             registered at run time, not in the manifest (optional-scripts.ts)
+    qwen.ts                 content script for chat.qwen.ai (isolated world): reads the page's token;
+                            registered at run time, like DeepSeek's
   adapters/
     types.ts                PlatformAdapter interface
     errors.ts               PlatformFormatError (the field that changed), PlatformBusyError
@@ -128,6 +130,11 @@ src/
       normalize.ts          message tree -> model: current branch, fragments, citations, files
       urls.ts               conversation id from a URL, file links by ty
       adapter.ts            PlatformAdapter for chat.deepseek.com: envelope, token, list cursor, file links
+    qwen/
+      schema.ts             zod schemas of `data`: only ids are strict
+      normalize.ts          message tree -> model: current branch, parts in order, citations, files
+      urls.ts               chat and project ids from a URL
+      adapter.ts            PlatformAdapter for chat.qwen.ai: envelope, token, paged list, projects
   model/
     conversation.ts         normalized data model
     project.ts              Claude Project: instructions, knowledge base, chats
@@ -166,7 +173,7 @@ src/
     job.ts                  bulk export state shared by the worker and the export page
     location.ts             "Saved to …" labels
     platform.ts             platform detection by URL
-    optional-hosts.ts       platforms read only once the user allows them (DeepSeek): hosts, check, request
+    optional-hosts.ts       platforms read only once the user allows them (DeepSeek, Qwen): hosts, check, request
     list-cache.ts           Gemini's chat list as last read, remembered between visits
     search-cache.ts         chats found by Gemini's search and where it stopped, remembered between visits
     i18n.ts, logger.ts
@@ -256,7 +263,7 @@ For every platform the adapter runs in a platform tab: an open one, or one the e
 
 ```ts
 interface PlatformAdapter {
-  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek';
+  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen';
   getCurrentConversationId(): string | null;
   // onProgress: chats read so far, for a list that loads slowly
   listConversations(onProgress?: (loaded: number) => void): Promise<ConversationList>;
@@ -294,7 +301,7 @@ Every adapter has project methods (`listProjects`, `getProject` with instruction
 ```ts
 interface ConversationSummary {
   id: string;
-  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek';
+  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen';
   title: string;
   createdAt: string | null; // ISO 8601; null if the platform does not provide it
   updatedAt: string | null;
@@ -431,6 +438,18 @@ Discovery ([`docs/platforms-deepseek.md`](platforms-deepseek.md)) found a JSON A
 - **Files** from `files.deepseeksvc.com` through `signed_path`, without the token and without CORS headers (the offscreen document reads them with the host permission): a document by `ty=r`, byte for byte; an image only as its preview by `ty=p&fmt=jpeg` (JPEG, which Word notes show), named `.jpg` and marked `preview`, since the original of an image is refused. Old uploads have no `signed_path`: they are named in the note as files the service does not provide. A refused link is asked again through `file/fetch_files`.
 - **Access asked for.** DeepSeek came after the extension was published, so its hosts are `optional_host_permissions` (section 13): the content script is not in the manifest, and nothing works there until the user allows it from the popup or the export page.
 - **Scope:** chats only; DeepSeek has no projects. Shared links and the official export are described in the platform notes and not used.
+
+### Qwen
+
+Discovery ([`docs/platforms-qwen.md`](platforms-qwen.md)) found a JSON API under `/api/v2/`, so the adapter works like DeepSeek's: same-origin `fetch` from the content script, zod schemas. Qwen Studio is the current name of Qwen Chat; the site is chat.qwen.ai.
+
+- **Token and envelope.** Every call needs `Authorization: Bearer <token>` besides the cookies; the token is `token` in the page's `localStorage.qwen_access_token_state` (older builds: `localStorage.token`). The content script reads it for each request and never keeps, logs or sends it anywhere else. It lives about 15 minutes and the web app refreshes it; the extension does not. The web app's anti-bot script ("baxia") hooks the page's `fetch`; reads pass without it. Every answer is `{ success, data }`; `success: false` with `data.code` `Unauthorized` (or `invalid token`, `forbidden`) is the `401` of the other platforms, a refusal naming a missing chat is a chat not found.
+- **List** `chats/?page=N` until an empty page, then `chats/pinned` for pinned chats the pages may leave out, then each project's chats (`chats/?project_id=…`, which the main list never has), named with their project.
+- **Conversation** `chats/<id>`: the whole tree at once. The visible branch is the path to `currentId`; a regenerated answer is a sibling and becomes a branch. Should the server give a chat in parts (`pagination.has_more_older`), the older parts are read with `cursor` and `direction=up`, as the web app scrolls.
+- **Messages.** A user message is plain text with `files`. An answer is `content_list`, parts in order: `thinking_summary` a thinking block (Qwen keeps only a summary: a title and a paragraph), `answer` Markdown with `[[N]]` and `[[1,2]]` turned into links to the message's search results (numbered from 1, as the web app does), `web_search` a web search block with its queries, `code_interpreter` a tool call with the code and its output, `web_extractor` a tool call named by the pages it read, `image_gen` and other media a file of the answer; other tools are tool calls, anything else is noted as unreadable. `is_stop` or `done: false` marks the answer stopped; `modelName` is the note's `model`.
+- **Files** from `cdn.qwenlm.ai`, by links that carry their own key: no token, and the bytes as they were uploaded or generated. An old upload has no name: it is named after its link.
+- **Projects** `projects/`: name, instructions (`custom_instruction`) and files (`projects/<id>/files`, whose item shape is a guess), and the project's chats. The popup finds the project from `/p/<id>`, or from the open chat's `project_id`.
+- **Access asked for**, as for DeepSeek: optional hosts `chat.qwen.ai` and `cdn.qwenlm.ai`, the content script registered once allowed.
 - **Temporary chats** are not in the list; "Save this chat" on the open page saves one. Custom GPTs are not exported.
 
 ## 8. Output layout and naming
@@ -449,8 +468,9 @@ Downloads/
     <Title> - <YYYY-MM-DD> (Grok)/
     <Title> - <YYYY-MM-DD> (ChatGPT)/
     <Title> - <YYYY-MM-DD> (DeepSeek)/
+    <Title> - <YYYY-MM-DD> (Qwen)/
     Projects/
-      <Project name> (Claude)/                   also (ChatGPT) and (Grok)
+      <Project name> (Claude)/                   also (ChatGPT), (Grok) and (Qwen)
         <Project name> (Claude).md               description, instructions, file and chat links
         knowledge/
         chats/                                   the project's chats
@@ -505,7 +525,7 @@ The output targets Obsidian but stays plain Markdown.
 
 - YAML frontmatter with `title`, `platform`, `conversation_id`, `url`, `created`, `updated`, `created_source`, `exported`, `model`, `project`, `message_count`, `attachments`, `tags`. Obsidian reads it as Properties.
 - One `##` heading per message: role and local time.
-- Model replies keep the platform's original Markdown (code blocks with languages, tables, lists, `$…$` / `$$…$$` math); all five platforms give Markdown. Platform marks that mean nothing outside its page are removed or replaced: Gemini's `[cite: N]`, Grok's `<grok:render>` cards, DeepSeek's `[citation:N]`, ChatGPT's `<Cite>`, `<Entity>`, `<FileCite>` and `<WritingBlock>`.
+- Model replies keep the platform's original Markdown (code blocks with languages, tables, lists, `$…$` / `$$…$$` math); all six platforms give Markdown. Platform marks that mean nothing outside its page are removed or replaced: Gemini's `[cite: N]`, Grok's `<grok:render>` cards, DeepSeek's `[citation:N]`, Qwen's `[[N]]`, ChatGPT's `<Cite>`, `<Entity>`, `<FileCite>` and `<WritingBlock>`.
 - A code fence a message leaves open (a reply that stopped inside a code block) is closed at the end of the message's text (`closeFences`); left open, it would turn the rest of the note into code. The archive search, reading notes saved before this, ends such a fence at the next message heading with its time or at a section heading of the note.
 - Thinking, web search results and tool calls become collapsible Obsidian callouts (`> [!note]-`, `> [!info]-`, `> [!abstract]-`). Each type can be turned off in settings. The thinking callout says how long the model thought when the platform tells: Claude from the block's `start_timestamp` and `stop_timestamp`, Grok from the response's `thinkingStartTime` and `thinkingEndTime`, ChatGPT from the turn's `reasoning_recap` (`finished_duration_sec`), DeepSeek from `elapsed_secs`; Gemini does not tell.
 - An answer that stopped before it was finished ends with a line in italics saying so.
@@ -564,7 +584,7 @@ The queue lives in the service worker.
 - `permissions` are added phase by phase, only when code starts using them. Current set: `downloads`, `storage`, `offscreen`, `activeTab`, `scripting`, `notifications`, `clipboardWrite` (the popup copies a chat's Markdown once the worker has read the chat, which can take longer than a click's activation lasts; the page button's copy goes through the offscreen document, created with the `CLIPBOARD` reason as well as `BLOBS`). `tabs` is not needed: `activeTab` and the platforms' host permissions give access to the tab URL. The README lists each permission with the reason.
 - `commands` for the keyboard shortcut. Users can rebind it in `chrome://extensions/shortcuts`; the options page shows the current binding.
 - `host_permissions`: `https://claude.ai/*`, `https://gemini.google.com/*`, and Gemini's file hosts `https://lh3.googleusercontent.com/*`, `https://lh3.google.com/*` (where the first one redirects some images) and `https://contribution.usercontent.google.com/*`, Gemini's script hosts `https://www.gstatic.com/*` and `https://gemini.gstatic.com/*` (read only to find the search query again, see [Gemini](#gemini)), `https://grok.com/*` with its file host `https://assets.grok.com/*`, and `https://chatgpt.com/*`, whose signed file links are on the same host. The file hosts are needed only when the offscreen document fetches files for a chosen folder or a ZIP, since `chrome.downloads` needs no permission. The list is kept minimal and each entry is justified in the README.
-- `optional_host_permissions`: `https://chat.deepseek.com/*` and its file host `https://files.deepseeksvc.com/*`. A host added to `host_permissions` in an update makes Chrome turn the extension off for every user until they accept it, so a platform added after the first release is optional (`shared/optional-hosts.ts`). The manifest cannot list its content script either, since a content script's sites count as required access. The popup and the export page show **Allow access** while the hosts are not granted and call `chrome.permissions.request` from that click (the worker cannot ask). The worker registers the content script with `chrome.scripting.registerContentScripts` when access is there, on every start (a new version's file has another name, so a kept registration is updated) and on `permissions.onAdded`, when the open tabs of the platform get the script at once; on `onRemoved` it unregisters it. Work started without access (the shortcut, a job) stops with the `platform-access` error. The e2e stand cannot answer Chrome's dialog, so its build turns the optional hosts into required ones (`buildExtension`); the registration is still the extension's.
+- `optional_host_permissions`: `https://chat.deepseek.com/*` and its file host `https://files.deepseeksvc.com/*`; `https://chat.qwen.ai/*` and its file host `https://cdn.qwenlm.ai/*`. A host added to `host_permissions` in an update makes Chrome turn the extension off for every user until they accept it, so a platform added after the first release is optional (`shared/optional-hosts.ts`). The manifest cannot list its content script either, since a content script's sites count as required access. The popup and the export page show **Allow access** while the hosts are not granted and call `chrome.permissions.request` from that click (the worker cannot ask). The worker registers the content script with `chrome.scripting.registerContentScripts` when access is there, on every start (a new version's file has another name, so a kept registration is updated) and on `permissions.onAdded`, when the open tabs of the platform get the script at once; on `onRemoved` it unregisters it. Work started without access (the shortcut, a job) stops with the `platform-access` error. The e2e stand cannot answer Chrome's dialog, so its build turns the optional hosts into required ones (`buildExtension`); the registration is still the extension's.
 - No external servers. All data stays on the user's machine.
 - Test fixtures contain only anonymized data: message text, names, emails and organization ids are replaced.
 
@@ -693,3 +713,5 @@ Every new dependency is justified in its commit message.
 | 77  | DeepSeek images saved as their JPEG preview and marked so; documents by `ty=r`                                                           | The file host refuses an image's original; WebP would not show in Word notes                                                                                                                                                                                           |
 | 78  | A note `preview` beside `recompressed`                                                                                                   | "Re-encoded, full size" would be wrong for a smaller copy                                                                                                                                                                                                              |
 | 79  | DeepSeek's hosts optional, asked for from a button; its content script registered once allowed                                           | A new required host in an update turns the extension off for every user until they accept it, also those who never use DeepSeek                                                                                                                                        |
+| 80  | Qwen's token read from the page for each request; not refreshed through auth.qwen.ai                                                     | A refresh would need one more host and would write the web app's own storage; the open page keeps its token fresh                                                                                                                                                      |
+| 81  | Qwen's citations numbered from 1 against the message's search results, groups `[[1,2]]` included                                         | How the web app reads them (`list[N - 1]`)                                                                                                                                                                                                                             |

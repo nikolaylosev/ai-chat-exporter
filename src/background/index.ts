@@ -124,7 +124,7 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
   void chrome.storage.local.remove('saveDialogSeen').catch(() => undefined);
 });
 
-// DeepSeek's content script, registered once the user allows the site.
+// The content scripts of DeepSeek and Qwen, registered once the user allows the site.
 watchOptionalAccess(ensureContentScript);
 
 // A bulk export outlives the service worker: pick it up when the worker starts again.

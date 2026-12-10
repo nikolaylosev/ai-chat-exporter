@@ -484,3 +484,78 @@ export function deepseekHistories(names) {
   }
   return out;
 }
+
+/**
+ * chat.qwen.ai: the token in the page's storage, the paged list, projects and
+ * chats from fixtures; cdn.qwenlm.ai serves files by their keyed links and must
+ * get no token.
+ */
+export function fakeQwen({ chats = {}, files = {} } = {}) {
+  const TOKEN = 'stand-token';
+  const state = { noAuth: 0, fileRequests: [], tokenOnFiles: 0 };
+  const ok = (data) => ({ success: true, request_id: 'r', data });
+  const all = Object.values(chats).map((c) => c.data);
+  const item = (c) => ({
+    id: c.id,
+    title: c.title,
+    created_at: c.created_at,
+    updated_at: c.updated_at,
+    chat_type: c.chat_type,
+    project_id: c.project_id,
+    pinned: false,
+  });
+  const projects = fixture('qwen', 'projects.json').data;
+  const handler = (req, res, url) => {
+    if (url.hostname === 'cdn.qwenlm.ai') {
+      if (req.headers.authorization) state.tokenOnFiles++;
+      state.fileRequests.push(url.pathname.split('/').pop());
+      const body = url.searchParams.get('key') && files[url.pathname.split('/').pop()];
+      if (!body) {
+        res.writeHead(404);
+        return res.end();
+      }
+      res.writeHead(200, { 'content-type': 'application/octet-stream' });
+      return res.end(body);
+    }
+    if (url.pathname.startsWith('/api/v2/')) {
+      if (req.headers.authorization !== `Bearer ${TOKEN}`) {
+        state.noAuth++;
+        return json(res, { success: false, data: { code: 'Unauthorized' } });
+      }
+      const path = url.pathname.slice('/api/v2'.length);
+      const page = Number(url.searchParams.get('page') ?? '1');
+      if (path === '/chats/') {
+        const project = url.searchParams.get('project_id');
+        const items = all.filter((c) => (c.project_id ?? null) === (project ?? null));
+        return json(res, ok(page === 1 ? items.map(item) : []));
+      }
+      if (path === '/chats/pinned') return json(res, ok([]));
+      if (path === '/projects/') return json(res, ok(projects));
+      const project = projects.find((p) => path.startsWith(`/projects/${p.id}`));
+      if (project) {
+        return json(
+          res,
+          ok(path.endsWith('/files') ? { project_id: project.id, files: [] } : project),
+        );
+      }
+      const chat = chats[path.replace(/^\/chats\//, '')];
+      if (chat) return json(res, chat);
+      return json(res, { success: false, data: { code: 'Not_Found', message: 'Chat not found' } });
+    }
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(
+      `<!doctype html><title>Qwen</title><script>localStorage.setItem('qwen_access_token_state', JSON.stringify({ version: 1, stateId: 's', token: '${TOKEN}', expiresAt: Date.now() + 9e5, updatedAt: Date.now() }));</script><p>stand`,
+    );
+  };
+  return { hosts: ['chat.qwen.ai', 'cdn.qwenlm.ai'], handler, state };
+}
+
+/** The Qwen fixture chats by id. */
+export function qwenChats(names) {
+  const out = {};
+  for (const name of names) {
+    const c = fixture('qwen', `chat-${name}.json`);
+    out[c.data.id] = c;
+  }
+  return out;
+}

@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000c3",
+      "title": "Largest Planet Name",
+      "updated_at": 1796909974,
+      "created_at": 1796909966,
+      "chat_type": "t2t",
+      "project_id": "00000000-0000-4000-8000-0000000000f1",
+      "pinned": false,
+      "content": null,
+      "highlight_indexes": null,
+      "message_id": null
+    }
+  ]
+}

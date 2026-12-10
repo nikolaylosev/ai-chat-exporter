@@ -1,0 +1,177 @@
+{
+  "success": true,
+  "data": {
+    "id": "00000000-0000-4000-8000-0000000000c2",
+    "user_id": "00000000-0000-4000-8000-0000000000aa",
+    "title": "Red Apple Flat Illustration",
+    "chat": {
+      "history": {
+        "messages": {
+          "00000000-0000-4000-8000-00000000d001": {
+            "id": "00000000-0000-4000-8000-00000000d001",
+            "role": "user",
+            "content": "A simple flat illustration of a red apple on a white background",
+            "models": [
+              "qwen3.7-plus"
+            ],
+            "chat_type": "t2i",
+            "sub_chat_type": "t2i",
+            "edited": false,
+            "error": null,
+            "extra": {
+              "meta": {
+                "subChatType": "t2i",
+                "size": "16:9",
+                "model": "qwen-image-3.0"
+              }
+            },
+            "feature_config": {
+              "thinking_enabled": false,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Fast",
+              "auto_search": true
+            },
+            "parentId": null,
+            "turn_id": null,
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000d002"
+            ],
+            "files": [],
+            "timestamp": 1796909620
+          },
+          "00000000-0000-4000-8000-00000000d002": {
+            "role": "assistant",
+            "content": "https://cdn.qwenlm.ai/output/00000000-0000-4000-8000-0000000000aa/t2i/00000000-0000-4000-8000-00000000d002/tsk_550ad924c96658e40c9e9416bd56507e.png?key=TESTKEY",
+            "reasoning_content": null,
+            "chat_type": "t2i",
+            "sub_chat_type": "t2i",
+            "model": "qwen3.7-plus",
+            "modelName": "Qwen3.7-Plus",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000d002",
+            "parentId": "00000000-0000-4000-8000-00000000d001",
+            "childrenIds": [],
+            "feature_config": {
+              "thinking_enabled": false,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Fast",
+              "auto_search": true
+            },
+            "content_list": [
+              {
+                "content": "https://cdn.qwenlm.ai/output/00000000-0000-4000-8000-0000000000aa/t2i/00000000-0000-4000-8000-00000000d002/tsk_550ad924c96658e40c9e9416bd56507e.png?key=TESTKEY",
+                "phase": "image_gen",
+                "status": "finished",
+                "extra": {
+                  "tool_result": {
+                    "record_id": "tsk_550ad924c96658e40c9e9416bd56507e",
+                    "status": "finish",
+                    "resource_infos": [
+                      {
+                        "type": "generate_image",
+                        "image": "https://cdn.qwenlm.ai/output/00000000-0000-4000-8000-0000000000aa/t2i/00000000-0000-4000-8000-00000000d002/tsk_550ad924c96658e40c9e9416bd56507e.png?key=TESTKEY",
+                        "invisible_watermark": true
+                      }
+                    ],
+                    "output_image_hw": []
+                  },
+                  "output_image_hw": []
+                },
+                "role": "assistant",
+                "function_call": {
+                  "name": "generate_image",
+                  "arguments": "{\"prompt\": \"A simple flat illustration of a red apple on a white background\", \"biz_data\": {\"bizScene\": \"genImage\", \"req\": {\"params\": {\"size\": \"2752*1536\"}}}}"
+                },
+                "chat_type": "t2i",
+                "sub_chat_type": "t2i",
+                "size": "16:9"
+              }
+            ],
+            "is_stop": false,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2i",
+                "size": "16:9",
+                "model": "qwen-image-3.0"
+              },
+              "tool_result": {
+                "record_id": "tsk_550ad924c96658e40c9e9416bd56507e",
+                "status": "finish",
+                "resource_infos": [
+                  {
+                    "type": "generate_image",
+                    "image": "https://cdn.qwenlm.ai/output/00000000-0000-4000-8000-0000000000aa/t2i/00000000-0000-4000-8000-00000000d002/tsk_550ad924c96658e40c9e9416bd56507e.png?key=TESTKEY",
+                    "invisible_watermark": true
+                  }
+                ],
+                "output_image_hw": []
+              },
+              "output_image_hw": [],
+              "quota": {
+                "consume_amount": 1,
+                "entitlement": {
+                  "deducted": false,
+                  "record_id": "249007630765261824",
+                  "transaction_id": "00000000-0000-4000-8000-00000000d003",
+                  "code": "image_generation",
+                  "biz_code": "create",
+                  "create_credits": 1,
+                  "country_code": "",
+                  "via": "credits",
+                  "chat_id": "00000000-0000-4000-8000-0000000000c2",
+                  "message_id": "00000000-0000-4000-8000-00000000d002",
+                  "preflight_deducted": true,
+                  "degraded": false
+                },
+                "state": "settled"
+              }
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": {
+              "size": "16:9"
+            },
+            "timestamp": 1796909620,
+            "reasoning_effort": null
+          }
+        },
+        "currentId": "00000000-0000-4000-8000-00000000d002",
+        "currentResponseIds": [
+          "00000000-0000-4000-8000-00000000d002"
+        ],
+        "pagination": null
+      },
+      "models": [
+        "qwen3.7-plus"
+      ],
+      "messages": []
+    },
+    "updated_at": 1796909718,
+    "created_at": 1796909621,
+    "share_id": null,
+    "archived": false,
+    "pinned": false,
+    "meta": {
+      "timestamp": 1796909618514
+    },
+    "folder_id": null,
+    "currentResponseIds": [
+      "00000000-0000-4000-8000-00000000d002"
+    ],
+    "currentId": "00000000-0000-4000-8000-00000000d002",
+    "chat_type": "t2i",
+    "models": null,
+    "project_id": null,
+    "data_source": null
+  }
+}

@@ -11,6 +11,7 @@ const PLATFORM_ORIGIN: Record<Platform, string> = {
   grok: 'https://grok.com',
   chatgpt: 'https://chatgpt.com',
   deepseek: 'https://chat.deepseek.com',
+  qwen: 'https://chat.qwen.ai',
 };
 
 /** Content script files for a platform, as listed in the built manifest or registered later. */

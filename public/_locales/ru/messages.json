@@ -3,7 +3,7 @@
     "message": "CodingCat AI Chat Exporter"
   },
   "extDescription": {
-    "message": "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT и DeepSeek в Markdown со всеми файлами. Без аккаунта и сервера, открытый код."
+    "message": "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT, DeepSeek и Qwen в Markdown со всеми файлами. Без аккаунта и сервера."
   },
   "commandExportCurrent": {
     "message": "Сохранить текущий чат"
@@ -18,7 +18,7 @@
     "message": "Блокнот без названия"
   },
   "popupUnsupported": {
-    "message": "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com или chat.deepseek.com, чтобы сохранить его."
+    "message": "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com или chat.qwen.ai, чтобы сохранить его."
   },
   "popupDetected": {
     "message": "Открыт чат $ARG1$.",
@@ -825,7 +825,7 @@
     }
   },
   "error_unsupported_page": {
-    "message": "Сначала откройте чат Claude, Gemini, Grok, ChatGPT или DeepSeek."
+    "message": "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek или Qwen."
   },
   "error_tab_not_loaded": {
     "message": "Сайт не открылся в фоновой вкладке. Откройте его во вкладке, дождитесь загрузки и повторите."
@@ -1872,7 +1872,7 @@
     "message": "С входными данными и результатом"
   },
   "optionsClaudeBranches": {
-    "message": "Ветки (Claude, Grok, ChatGPT, DeepSeek)"
+    "message": "Ветки (Claude, Grok, ChatGPT, DeepSeek, Qwen)"
   },
   "optionsClaudeBranchesActive": {
     "message": "Только видимая ветка"

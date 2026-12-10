@@ -1,0 +1,562 @@
+{
+  "success": true,
+  "data": {
+    "id": "00000000-0000-4000-8000-0000000000c1",
+    "user_id": "00000000-0000-4000-8000-0000000000aa",
+    "title": "17 Times 23 Calculation",
+    "chat": {
+      "history": {
+        "messages": {
+          "00000000-0000-4000-8000-00000000d006": {
+            "id": "00000000-0000-4000-8000-00000000d006",
+            "role": "user",
+            "content": "Test for an export tool: what is 17 times 23? Answer in one short sentence.",
+            "models": [
+              "qwen3.7-plus"
+            ],
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "edited": false,
+            "error": null,
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              }
+            },
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "parentId": null,
+            "turn_id": null,
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000d007",
+              "00000000-0000-4000-8000-00000000d008"
+            ],
+            "files": [],
+            "timestamp": 1796909478
+          },
+          "00000000-0000-4000-8000-00000000d008": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": null,
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "model": "qwen3.7-plus",
+            "modelName": "Qwen3.7-Plus",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000d008",
+            "parentId": "00000000-0000-4000-8000-00000000d006",
+            "childrenIds": [],
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "content_list": [
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "I am analyzing the user's request to compute a multiplication."
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I verify the constraints requiring a concise response in a single sentence.\nI perform the arithmetic calculation of 17 multiplied by 23.\nI prepare the final answer based on these steps."
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d008",
+                "timestamp": 1796909486
+              },
+              {
+                "content": "17 times 23 is 391.",
+                "phase": "answer",
+                "status": "finished",
+                "extra": null,
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d008",
+                "timestamp": 1796909487
+              }
+            ],
+            "is_stop": false,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              },
+              "endTime": 1796909487.746667
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": null,
+            "timestamp": 1796909478,
+            "reasoning_effort": null
+          },
+          "00000000-0000-4000-8000-00000000d007": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": null,
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "model": "qwen3.7-plus",
+            "modelName": "Qwen3.7-Plus",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000d007",
+            "parentId": "00000000-0000-4000-8000-00000000d006",
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000d009"
+            ],
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "content_list": [
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "Calculating the product of two numbers"
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I decompose the multiplication into simpler components to compute the result. I then verify the calculation using a computational tool to ensure accuracy. Finally, I prepare to present the answer in a concise manner as requested."
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d007",
+                "timestamp": 1796909509
+              },
+              {
+                "content": "",
+                "phase": "code_interpreter",
+                "status": "finished",
+                "extra": {
+                  "display_position": "think",
+                  "function_id": "call_b8d9803aac8b4b3eb9552c6e",
+                  "code_interpreter_info": "```\n391\n\n```",
+                  "tool_result": "```\n391\n\n```"
+                },
+                "role": "function",
+                "name": "code_interpreter",
+                "function_id": "call_b8d9803aac8b4b3eb9552c6e",
+                "function_call": {
+                  "name": "code_interpreter",
+                  "arguments": "{\"code\": \"print(17 * 23)\"}"
+                },
+                "response_id": "00000000-0000-4000-8000-00000000d007"
+              },
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "I am calculating the product of 17 and 23 to reach the result of 391."
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I then formulate a concise sentence to present this answer directly.\nFinally, I ensure the response meets the requirement for brevity and clarity."
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d007",
+                "timestamp": 1796909521
+              },
+              {
+                "content": "17 times 23 is 391.",
+                "phase": "answer",
+                "status": "finished",
+                "extra": null,
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d007",
+                "timestamp": 1796909521
+              }
+            ],
+            "is_stop": false,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              },
+              "endTime": 1796909522.1406145
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": null,
+            "timestamp": 1796909502,
+            "reasoning_effort": null
+          },
+          "00000000-0000-4000-8000-00000000d009": {
+            "id": "00000000-0000-4000-8000-00000000d009",
+            "role": "user",
+            "content": "Search the web: what is the latest stable version of Node.js? Cite the source.",
+            "models": [
+              "qwen3.7-plus"
+            ],
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "edited": false,
+            "error": null,
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              }
+            },
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "parentId": "00000000-0000-4000-8000-00000000d007",
+            "turn_id": null,
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000d00a"
+            ],
+            "files": [],
+            "timestamp": 1796909533
+          },
+          "00000000-0000-4000-8000-00000000d00a": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": null,
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "model": "qwen3.7-plus",
+            "modelName": "Qwen3.7-Plus",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000d00a",
+            "parentId": "00000000-0000-4000-8000-00000000d009",
+            "childrenIds": [],
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "content_list": [
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "I am currently identifying the latest stable release of Node.js."
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "To ensure accuracy, I will consult official sources for this information.\nThis approach guarantees that the response is based on verified and up-to-date data.\nThe goal is to provide a precise answer with proper attribution."
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d00a",
+                "timestamp": 1796909539
+              },
+              {
+                "content": "",
+                "phase": "web_search",
+                "status": "finished",
+                "extra": {
+                  "display_position": "think",
+                  "function_id": "call_6b20cbaefc704ee388bc1a03",
+                  "tool_result": {
+                    "docs": [
+                      {
+                        "url": "https://nodejs.org/en/about/previous-releases",
+                        "title": "Node.js Releases",
+                        "snippet": "Node.js Codename First released Last updated Status v27 - Oct 29, 2026 Dec 09, 2026 Alpha Details v26 Lithium May 05, 2026 Dec 07, 2026 LTS Details v25 - Oct ",
+                        "hostname": "",
+                        "date": ""
+                      },
+                      {
+                        "url": "https://nodejs.org/en",
+                        "title": "Node.js",
+                        "snippet": "v26.15.0Latest LTSv27.0.0-alpha.0.3.0Latest Alpha Copyright OpenJS Foundation and Node.js contributors.",
+                        "hostname": "",
+                        "date": ""
+                      },
+                      {
+                        "url": "https://nodejs.org/en/download",
+                        "title": "Download Node.js",
+                        "snippet": "Get the latest Node.js version instead and try the latest improvements! v26.15.0Latest LTSv27.0.0-alpha.0.3.0Latest Alpha",
+                        "hostname": "",
+                        "date": ""
+                      },
+                      {
+                        "url": "https://en.wikipedia.org/wiki/Node.js",
+                        "title": "Node.js",
+                        "snippet": "Stable release 26.15.0 [2] versions currently enter Current release status for six months. Latest version: 26.x Latest version: Active LTS Lithium",
+                        "hostname": "",
+                        "date": ""
+                      }
+                    ],
+                    "used_id": 19
+                  },
+                  "web_search_info": [
+                    {
+                      "url": "https://nodejs.org/en/about/previous-releases",
+                      "title": "Node.js Releases",
+                      "snippet": "Node.js Codename First released Last updated Status v27 - Oct 29, 2026 Dec 09, 2026 Alpha Details v26 Lithium May 05, 2026 Dec 07, 2026 LTS Details v25 - Oct ",
+                      "hostname": "",
+                      "date": ""
+                    },
+                    {
+                      "url": "https://nodejs.org/en",
+                      "title": "Node.js",
+                      "snippet": "v26.15.0Latest LTSv27.0.0-alpha.0.3.0Latest Alpha Copyright OpenJS Foundation and Node.js contributors.",
+                      "hostname": "",
+                      "date": ""
+                    },
+                    {
+                      "url": "https://nodejs.org/en/download",
+                      "title": "Download Node.js",
+                      "snippet": "Get the latest Node.js version instead and try the latest improvements! v26.15.0Latest LTSv27.0.0-alpha.0.3.0Latest Alpha",
+                      "hostname": "",
+                      "date": ""
+                    },
+                    {
+                      "url": "https://en.wikipedia.org/wiki/Node.js",
+                      "title": "Node.js",
+                      "snippet": "Stable release 26.15.0 [2] versions currently enter Current release status for six months. Latest version: 26.x Latest version: Active LTS Lithium",
+                      "hostname": "",
+                      "date": ""
+                    }
+                  ]
+                },
+                "role": "function",
+                "name": "web_search",
+                "function_id": "call_6b20cbaefc704ee388bc1a03",
+                "function_call": {
+                  "name": "web_search",
+                  "arguments": "{\"queries\": \n[\"latest stable version of Node.js\", \"Node.js current stable release version official site\"]\n\n}"
+                },
+                "response_id": "00000000-0000-4000-8000-00000000d00a"
+              },
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "Verify the latest stable version of Node.js"
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I confirm that version 26.15.0 is the current Long Term Support release based on authoritative sources. I acknowledge that the present year is 2026, which aligns with this major version number. To ensure absolute accuracy, I am retrieving the official documentation directly. This step guarantees tha"
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d00a",
+                "timestamp": 1796909550
+              },
+              {
+                "content": "",
+                "phase": "web_extractor",
+                "status": "finished",
+                "extra": {
+                  "display_position": "think",
+                  "function_id": "call_9ced8f6ef45a40479fc264ba",
+                  "tool_result": {
+                    "web_extract_info": [
+                      {
+                        "title": "Node.js — Run JavaScript Everywhere",
+                        "url": "https://nodejs.org/en"
+                      }
+                    ]
+                  },
+                  "web_extract_info": [
+                    {
+                      "title": "Node.js — Run JavaScript Everywhere",
+                      "url": "https://nodejs.org/en"
+                    }
+                  ]
+                },
+                "role": "function",
+                "name": "web_extractor",
+                "function_id": "call_9ced8f6ef45a40479fc264ba",
+                "function_call": {
+                  "name": "web_extractor",
+                  "arguments": "{\"goal\": \"Check the latest stable or LTS version of Node.js\", \"urls\": \n[\"https://nodejs.org/en\"]\n\n}"
+                },
+                "response_id": "00000000-0000-4000-8000-00000000d00a"
+              },
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "Identifying the current Node.js LTS version"
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I am determining the specific version number by targeting authoritative sources such as the official website. My approach involves searching for precise queries related to the latest Long Term Support release. This ensures the information retrieved is accurate and up-to-date. I aim to provide a reli"
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d00a",
+                "timestamp": 1796909566
+              },
+              {
+                "content": "",
+                "phase": "web_extractor",
+                "status": "finished",
+                "extra": {
+                  "display_position": "think",
+                  "function_id": "call_ae28532e8ef34a52941dea3c",
+                  "tool_result": {
+                    "web_extract_info": [
+                      {
+                        "title": "Node.js — Download Node.js®",
+                        "url": "https://nodejs.org/en/download"
+                      }
+                    ]
+                  },
+                  "web_extract_info": [
+                    {
+                      "title": "Node.js — Download Node.js®",
+                      "url": "https://nodejs.org/en/download"
+                    }
+                  ]
+                },
+                "role": "function",
+                "name": "web_extractor",
+                "function_id": "call_ae28532e8ef34a52941dea3c",
+                "function_call": {
+                  "name": "web_extractor",
+                  "arguments": "{\"goal\": \"Find the latest stable or LTS version number of Node.js\", \"urls\": \n[\"https://nodejs.org/en/download\"]\n\n}"
+                },
+                "response_id": "00000000-0000-4000-8000-00000000d00a"
+              },
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "Formulating a response based on verified information"
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "I have gathered the necessary data regarding the latest stable Node.js version. I will now construct a concise answer that cites the official source to ensure accuracy and transparency."
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d00a",
+                "timestamp": 1796909573
+              },
+              {
+                "content": "The latest stable (LTS) version of Node.js is **v26.15.0**, according to the official Node.js website [[3]].",
+                "phase": "answer",
+                "status": "finished",
+                "extra": null,
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d00a",
+                "timestamp": 1796909573
+              }
+            ],
+            "is_stop": false,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              },
+              "endTime": 1796909574.087037
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": null,
+            "timestamp": 1796909533,
+            "reasoning_effort": null
+          }
+        },
+        "currentId": "00000000-0000-4000-8000-00000000d00a",
+        "currentResponseIds": [
+          "00000000-0000-4000-8000-00000000d00a"
+        ],
+        "pagination": null
+      },
+      "models": [
+        "qwen3.7-plus"
+      ],
+      "messages": []
+    },
+    "updated_at": 1796909535,
+    "created_at": 1796909479,
+    "share_id": null,
+    "archived": false,
+    "pinned": false,
+    "meta": {
+      "timestamp": 1796909477111
+    },
+    "folder_id": null,
+    "currentResponseIds": [
+      "00000000-0000-4000-8000-00000000d00a"
+    ],
+    "currentId": "00000000-0000-4000-8000-00000000d00a",
+    "chat_type": "t2t",
+    "models": null,
+    "project_id": null,
+    "data_source": null
+  }
+}

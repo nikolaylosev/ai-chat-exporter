@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000f1",
+      "name": "Export test project",
+      "icon": "icon=icon-line-folder-01&style=text-primary",
+      "memory_span": "default",
+      "custom_instruction": "Always answer in one short sentence.",
+      "created_at": 1796909916,
+      "updated_at": 1796909916
+    }
+  ]
+}

@@ -15,8 +15,8 @@ from pathlib import Path
 STRINGS = {
     "extName": ("CodingCat AI Chat Exporter", "CodingCat AI Chat Exporter"),
     "extDescription": (
-        "Save Claude, Gemini, Grok, ChatGPT and DeepSeek chats and projects as Markdown with every file. No account, no server, open source.",
-        "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT и DeepSeek в Markdown со всеми файлами. Без аккаунта и сервера, открытый код.",
+        "Save Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen chats and projects as Markdown with every file. No account, no server.",
+        "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT, DeepSeek и Qwen в Markdown со всеми файлами. Без аккаунта и сервера.",
     ),
     "commandExportCurrent": ("Save the current chat", "Сохранить текущий чат"),
     "untitledChat": ("Untitled", "Без названия"),
@@ -24,8 +24,8 @@ STRINGS = {
     "untitledNotebook": ("Untitled notebook", "Блокнот без названия"),
     # Popup
     "popupUnsupported": (
-        "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com or chat.deepseek.com to export it.",
-        "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com или chat.deepseek.com, чтобы сохранить его.",
+        "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com or chat.qwen.ai to export it.",
+        "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com или chat.qwen.ai, чтобы сохранить его.",
     ),
     "popupDetected": ("$1 chat is open.", "Открыт чат $1."),
     "popupNotAChat": (
@@ -287,8 +287,8 @@ STRINGS = {
     ),
     # Errors (error_<code>, see src/shared/errors.ts)
     "error_unsupported_page": (
-        "Open a Claude, Gemini, Grok, ChatGPT or DeepSeek chat first.",
-        "Сначала откройте чат Claude, Gemini, Grok, ChatGPT или DeepSeek.",
+        "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek or Qwen chat first.",
+        "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek или Qwen.",
     ),
     "error_tab_not_loaded": (
         "The site did not open in a background tab. Open it in a tab, wait until it loads, and try again.",
@@ -775,7 +775,7 @@ STRINGS = {
     "optionsToolCallDetail": ("Tool calls", "Вызовы инструментов"),
     "optionsToolCallDetailCompact": ("One line per call", "Одна строка на вызов"),
     "optionsToolCallDetailFull": ("With input and output", "С входными данными и результатом"),
-    "optionsClaudeBranches": ("Branches (Claude, Grok, ChatGPT, DeepSeek)", "Ветки (Claude, Grok, ChatGPT, DeepSeek)"),
+    "optionsClaudeBranches": ("Branches (Claude, Grok, ChatGPT, DeepSeek, Qwen)", "Ветки (Claude, Grok, ChatGPT, DeepSeek, Qwen)"),
     "optionsClaudeBranchesActive": ("Only the branch you see", "Только видимая ветка"),
     "optionsClaudeBranchesAll": ("All branches", "Все ветки"),
     "optionsSectionShortcut": ("Keyboard shortcut", "Горячая клавиша"),
@@ -806,12 +806,12 @@ def entry(text: str) -> dict:
 
 # The store listing's other languages: the summary only (at most 132 characters).
 LISTING = {
-    "de": "Speichert Chats und Projekte aus Claude, Gemini, Grok, ChatGPT und DeepSeek als Markdown mit allen Dateien. Ohne Konto, Open Source.",
-    "es": "Guarda chats y proyectos de Claude, Gemini, Grok, ChatGPT y DeepSeek en Markdown con todos sus archivos. Sin cuenta ni servidor.",
-    "fr": "Enregistre les chats et projets Claude, Gemini, Grok, ChatGPT et DeepSeek en Markdown avec leurs fichiers. Sans compte ni serveur.",
-    "pt_BR": "Salva chats e projetos do Claude, Gemini, Grok, ChatGPT e DeepSeek em Markdown com todos os arquivos. Sem conta nem servidor.",
-    "ja": "Claude・Gemini・Grok・ChatGPT・DeepSeek のチャットとプロジェクトを、すべてのファイルごと Markdown で保存。アカウント不要、サーバーなし、オープンソース。",
-    "zh_CN": "将 Claude、Gemini、Grok、ChatGPT 和 DeepSeek 的聊天与项目连同所有文件保存为 Markdown。无需账号，无服务器，开源。",
+    "de": "Speichert Chats und Projekte aus Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen als Markdown mit allen Dateien. Ohne Konto.",
+    "es": "Guarda chats y proyectos de Claude, Gemini, Grok, ChatGPT, DeepSeek y Qwen en Markdown con todos sus archivos. Sin cuenta.",
+    "fr": "Enregistre les chats et projets Claude, Gemini, Grok, ChatGPT, DeepSeek et Qwen en Markdown avec leurs fichiers. Sans compte.",
+    "pt_BR": "Salva chats e projetos do Claude, Gemini, Grok, ChatGPT, DeepSeek e Qwen em Markdown com todos os arquivos. Sem conta.",
+    "ja": "Claude・Gemini・Grok・ChatGPT・DeepSeek・Qwen のチャットとプロジェクトを、すべてのファイルごと Markdown で保存。アカウント不要、サーバーなし、オープンソース。",
+    "zh_CN": "将 Claude、Gemini、Grok、ChatGPT、DeepSeek 和 Qwen 的聊天与项目连同所有文件保存为 Markdown。无需账号，无服务器，开源。",
 }
 
 

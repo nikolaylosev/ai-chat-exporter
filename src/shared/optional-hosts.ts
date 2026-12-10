@@ -10,6 +10,7 @@ import type { Platform } from './platform.ts';
  */
 export const OPTIONAL_HOSTS: Partial<Record<Platform, readonly string[]>> = {
   deepseek: ['https://chat.deepseek.com/*', 'https://files.deepseeksvc.com/*'],
+  qwen: ['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*'],
 };
 
 /**

@@ -54,6 +54,33 @@ describe('popup on DeepSeek before access is given', () => {
   });
 });
 
+describe('popup on Qwen', () => {
+  it('asks for access to Qwen on a chat page', async () => {
+    const url = 'https://chat.qwen.ai/c/00000000-0000-4000-8000-000000000001';
+    const { requested } = stubChrome({ activeTab: { id: 3, url }, granted: false });
+    render(<Popup />);
+    await screen.findByText('accessNeeded(Qwen)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    const save = screen.getByRole<HTMLButtonElement>('button', { name: 'popupSaveChat' });
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    expect(requested).toEqual([['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*']]);
+  });
+
+  it('offers to save a project from its page', async () => {
+    stubChrome({
+      activeTab: { id: 4, url: 'https://chat.qwen.ai/p/00000000-0000-4000-8000-0000000000f1' },
+      background: (type) =>
+        type === 'project:of-tab'
+          ? { id: '00000000-0000-4000-8000-0000000000f1', name: 'Trips' }
+          : null,
+    });
+    render(<Popup />);
+    await screen.findByText('popupProjectPage');
+    await screen.findByText('popupProject(Trips)');
+    expect(screen.getByRole('button', { name: 'popupSaveProject' })).toBeTruthy();
+  });
+});
+
 describe('popup on a Gemini notebook', () => {
   it('offers to save the notebook with its chats', async () => {
     stubChrome({

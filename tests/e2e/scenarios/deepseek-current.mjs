@@ -30,16 +30,19 @@ export default {
     });
     const stand = await startStand({ extDir, ...fake });
     try {
-      // DeepSeek is allowed later, so its script is registered by the worker, not listed.
+      // DeepSeek and Qwen are allowed later, so their scripts are registered by the worker.
       const scripts = await waitFor(
         () =>
           stand.inExtension(
-            `chrome.scripting.getRegisteredContentScripts().then((s) => s.length && s.map((c) => [c.id, c.matches.join()]))`,
+            `chrome.scripting.getRegisteredContentScripts().then((s) => s.length >= 2 && s.map((c) => [c.id, c.matches.join()]))`,
           ),
         10000,
         'the registered content script',
       );
-      assert.deepEqual(scripts, [['deepseek', 'https://chat.deepseek.com/*']]);
+      assert.deepEqual(scripts.sort(), [
+        ['deepseek', 'https://chat.deepseek.com/*'],
+        ['qwen', 'https://chat.qwen.ai/*'],
+      ]);
       assert.equal(
         await stand.inExtension(
           `chrome.runtime.getManifest().content_scripts.some((c) => c.matches.some((m) => m.includes('deepseek')))`,
