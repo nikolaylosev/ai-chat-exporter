@@ -1,10 +1,9 @@
-Guarda tus conversaciones con IA en tu propio ordenador, con todos sus archivos. Los chats de Claude, Gemini, Grok, ChatGPT, DeepSeek y Qwen se convierten en notas Markdown, y los archivos de cada chat se guardan junto a la nota en su formato original.
+Guarda tus conversaciones con IA en tu propio ordenador, con todos sus archivos. Cada chat se convierte en una nota Markdown, y sus archivos se guardan junto a la nota en su formato original.
 
 POR QUÉ ESTA
 • Todos los archivos, no solo el texto: tus subidas, documentos y código que creó el modelo, artefactos de Claude, canvas de ChatGPT e imágenes generadas, tal como son.
-• Proyectos de Claude, ChatGPT, Grok y Qwen con sus instrucciones, archivos y chats, y cuadernos de Gemini con sus chats.
+• Proyectos con sus instrucciones, archivos y chats, y cuadernos de Gemini con sus chats.
 • Chats de Grok Bot: toda la conversación con cada bot, con sus preguntas, tarjetas de productos y enlaces.
-• Grok, DeepSeek y Qwen (Qwen Studio) además de Claude, Gemini y ChatGPT.
 • Cientos de chats a la vez, en segundo plano, saltando los que ya están guardados.
 • Sin cuenta, sin servidor, sin rastreo. Gratis y de código abierto.
 
@@ -35,6 +34,6 @@ PRIVACIDAD
 • Código abierto (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 SERVICIOS COMPATIBLES
-claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai. Interfaz en inglés y ruso.
+Claude, Gemini, Grok, ChatGPT, DeepSeek y Qwen. Interfaz en inglés y ruso.
 
-Este es un proyecto no oficial e independiente. No está afiliado, respaldado ni patrocinado por Anthropic, Google, xAI, OpenAI, DeepSeek ni Alibaba. Claude, Gemini, Grok, ChatGPT, DeepSeek y Qwen son marcas de sus propietarios. La extensión usa interfaces web internas de los servicios, que pueden cambiar en cualquier momento; eres responsable de usarla de acuerdo con los términos de cada servicio.
+Este es un proyecto no oficial e independiente. No está afiliado, respaldado ni patrocinado por las empresas responsables de estos servicios. Los nombres de los productos son marcas de sus propietarios. La extensión usa interfaces web internas de los servicios, que pueden cambiar en cualquier momento; eres responsable de usarla de acuerdo con los términos de cada servicio.

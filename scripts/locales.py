@@ -15,8 +15,8 @@ from pathlib import Path
 STRINGS = {
     "extName": ("CodingCat AI Chat Exporter", "CodingCat AI Chat Exporter"),
     "extDescription": (
-        "Save Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen chats and projects as Markdown with every file. No account, no server.",
-        "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT, DeepSeek и Qwen в Markdown со всеми файлами. Без аккаунта и сервера.",
+        "Save your AI chats and projects to your own computer as Markdown, with every file in them. No account, no server, open source.",
+        "Сохраняет ваши чаты и проекты с ИИ на компьютер в Markdown со всеми файлами. Без аккаунта и сервера, открытый код.",
     ),
     "commandExportCurrent": ("Save the current chat", "Сохранить текущий чат"),
     "untitledChat": ("Untitled", "Без названия"),
@@ -806,12 +806,12 @@ def entry(text: str) -> dict:
 
 # The store listing's other languages: the summary only (at most 132 characters).
 LISTING = {
-    "de": "Speichert Chats und Projekte aus Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen als Markdown mit allen Dateien. Ohne Konto.",
-    "es": "Guarda chats y proyectos de Claude, Gemini, Grok, ChatGPT, DeepSeek y Qwen en Markdown con todos sus archivos. Sin cuenta.",
-    "fr": "Enregistre les chats et projets Claude, Gemini, Grok, ChatGPT, DeepSeek et Qwen en Markdown avec leurs fichiers. Sans compte.",
-    "pt_BR": "Salva chats e projetos do Claude, Gemini, Grok, ChatGPT, DeepSeek e Qwen em Markdown com todos os arquivos. Sem conta.",
-    "ja": "Claude・Gemini・Grok・ChatGPT・DeepSeek・Qwen のチャットとプロジェクトを、すべてのファイルごと Markdown で保存。アカウント不要、サーバーなし、オープンソース。",
-    "zh_CN": "将 Claude、Gemini、Grok、ChatGPT、DeepSeek 和 Qwen 的聊天与项目连同所有文件保存为 Markdown。无需账号，无服务器，开源。",
+    "de": "Speichert Ihre KI-Chats und Projekte als Markdown mit allen Dateien auf Ihrem Computer. Ohne Konto, ohne Server, Open Source.",
+    "es": "Guarda tus chats y proyectos de IA en tu ordenador como Markdown, con todos sus archivos. Sin cuenta ni servidor, código abierto.",
+    "fr": "Enregistre vos chats et projets d'IA sur votre ordinateur en Markdown, avec tous leurs fichiers. Sans compte ni serveur.",
+    "pt_BR": "Salva seus chats e projetos de IA no seu computador em Markdown, com todos os arquivos. Sem conta nem servidor, código aberto.",
+    "ja": "AI とのチャットとプロジェクトを、すべてのファイルごと Markdown で自分のパソコンに保存。アカウント不要、サーバーなし、オープンソース。",
+    "zh_CN": "将你与 AI 的聊天和项目连同所有文件保存为 Markdown，存到你自己的电脑上。无需账号，无服务器，开源。",
 }
 
 

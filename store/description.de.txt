@@ -1,10 +1,9 @@
-Speichern Sie Ihre KI-Unterhaltungen auf Ihrem eigenen Computer, mit allen Dateien darin. Chats aus Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen werden zu Markdown-Notizen, und die Dateien jedes Chats landen neben der Notiz in ihrem Originalformat.
+Speichern Sie Ihre KI-Unterhaltungen auf Ihrem eigenen Computer, mit allen Dateien darin. Jeder Chat wird zu einer Markdown-Notiz, und seine Dateien landen neben der Notiz in ihrem Originalformat.
 
 WARUM DIESE ERWEITERUNG
 • Alle Dateien, nicht nur der Text: Ihre Uploads, vom Modell erstellte Dokumente und Code, Claude-Artefakte, ChatGPT-Canvas und generierte Bilder, unverändert gespeichert.
-• Projekte aus Claude, ChatGPT, Grok und Qwen mit Anweisungen, Dateien und Chats sowie Gemini-Notizbücher mit ihren Chats.
+• Projekte mit Anweisungen, Dateien und Chats sowie Gemini-Notizbücher mit ihren Chats.
 • Chats mit Grok Bot: der ganze Verlauf mit jedem Bot, mit seinen Fragen, Produktkarten und Links.
-• Grok, DeepSeek und Qwen (Qwen Studio) ebenso wie Claude, Gemini und ChatGPT.
 • Hunderte Chats auf einmal, im Hintergrund, bereits gespeicherte werden übersprungen.
 • Kein Konto, kein Server, kein Tracking. Kostenlos und Open Source.
 
@@ -35,6 +34,6 @@ DATENSCHUTZ
 • Open Source (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 UNTERSTÜTZTE DIENSTE
-claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai. Oberfläche auf Englisch und Russisch.
+Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen. Oberfläche auf Englisch und Russisch.
 
-Dies ist ein inoffizielles, unabhängiges Projekt. Es steht in keiner Verbindung zu Anthropic, Google, xAI, OpenAI, DeepSeek oder Alibaba und wird von diesen weder unterstützt noch gesponsert. Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen sind Marken ihrer Inhaber. Die Erweiterung nutzt interne Webschnittstellen der Dienste, die sich jederzeit ändern können; Sie sind dafür verantwortlich, sie im Einklang mit den Nutzungsbedingungen jedes Dienstes zu verwenden.
+Dies ist ein inoffizielles, unabhängiges Projekt. Es steht in keiner Verbindung zu den Unternehmen hinter diesen Diensten und wird von ihnen weder unterstützt noch gesponsert. Produktnamen sind Marken ihrer Inhaber. Die Erweiterung nutzt interne Webschnittstellen der Dienste, die sich jederzeit ändern können; Sie sind dafür verantwortlich, sie im Einklang mit den Nutzungsbedingungen jedes Dienstes zu verwenden.

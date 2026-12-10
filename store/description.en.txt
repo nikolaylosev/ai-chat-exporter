@@ -1,10 +1,9 @@
-Save your AI conversations to your own computer, with every file in them. Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen chats become Markdown notes, and the files of each chat are saved next to the note in their original format.
+Save your AI conversations to your own computer, with every file in them. Each chat becomes a Markdown note, and its files are saved next to the note in their original format.
 
 WHY THIS ONE
 • Every file, not only the text: your uploads, documents and code the model wrote, Claude artifacts, ChatGPT canvases and generated images, saved as they are.
-• Projects of Claude, ChatGPT, Grok and Qwen with their instructions, files and chats, and Gemini notebooks with their chats.
+• Projects with their instructions, files and chats, and Gemini notebooks with their chats.
 • Grok Bot chats: the whole conversation with each bot, with its questions, product cards and links.
-• Grok, DeepSeek and Qwen (Qwen Studio) as well as Claude, Gemini and ChatGPT.
 • Hundreds of chats at once, in the background, skipping the ones already saved.
 • No account, no server, no tracking. Free and open source.
 
@@ -35,6 +34,6 @@ PRIVACY
 • Open source (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 SUPPORTED SERVICES
-claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai. Interface in English and Russian.
+Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen. Interface in English and Russian.
 
-This is an unofficial, independent project. It is not affiliated with, endorsed by, or sponsored by Anthropic, Google, xAI, OpenAI, DeepSeek or Alibaba. Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen are trademarks of their owners. The extension uses the services' internal web interfaces, which can change at any time; you are responsible for using it in line with each service's terms.
+This is an unofficial, independent project, not affiliated with, endorsed by, or sponsored by the companies behind these services. Product names are trademarks of their owners. The extension uses the services' internal web interfaces, which can change at any time; you are responsible for using it in line with each service's terms.
