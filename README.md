@@ -147,6 +147,7 @@ Notes on the build:
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the extension is built and why.
+- [docs/ROADMAP.md](docs/ROADMAP.md): what comes next and in what order.
 - [tests/e2e/README.md](tests/e2e/README.md): the stands, end-to-end tests in Chrome against fake platforms (`npm run e2e`).
 - What the extension reads from each platform and how, recorded from real traffic: [Claude](docs/platforms-claude.md), [Gemini](docs/platforms-gemini.md), [Grok](docs/platforms-grok.md), [ChatGPT](docs/platforms-chatgpt.md), [DeepSeek](docs/platforms-deepseek.md), [Qwen](docs/platforms-qwen.md).
 
