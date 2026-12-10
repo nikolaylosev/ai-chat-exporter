@@ -3,7 +3,7 @@
     "message": "CodingCat AI Chat Exporter"
   },
   "extDescription": {
-    "message": "Сохраняет чаты и проекты Claude, Gemini, Grok, ChatGPT, DeepSeek и Qwen в Markdown со всеми файлами. Без аккаунта и сервера."
+    "message": "Сохраняет ваши чаты и проекты с ИИ на компьютер в Markdown со всеми файлами. Без аккаунта и сервера, открытый код."
   },
   "commandExportCurrent": {
     "message": "Сохранить текущий чат"

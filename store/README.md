@@ -23,6 +23,8 @@ Upload `ai-chat-exporter-<version>.zip` from the [release](https://github.com/ni
 | Support URL            | https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                                                                          |
 | Mature content         | No                                                                                                                                                                               |
 
+**Name the services once.** On 2026-12-10 the store refused 0.9.0 for "keyword spam": the list of services stood in the summary, the first line, a bullet, the supported services and the disclaimer, and the sites' addresses besides. The summary names no service; the description names them all once, under the supported services, and elsewhere only where a feature belongs to one service. The disclaimer speaks of "the companies behind these services".
+
 The screenshots are in English; the same ones serve every language. The interface itself is in English and Russian; in the other languages Chrome shows it in English, and only the name and the summary are translated.
 
 ## Privacy practices tab
