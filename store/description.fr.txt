@@ -3,7 +3,6 @@ Enregistrez vos conversations avec l'IA sur votre ordinateur, avec tous leurs fi
 POURQUOI CELLE-CI
 • Tous les fichiers, pas seulement le texte : vos envois, les documents et le code créés par le modèle, les artefacts Claude, les canevas ChatGPT et les images générées, tels quels.
 • Les projets avec leurs instructions, fichiers et chats, et les carnets Gemini avec leurs chats.
-• Les chats Grok Bot : toute la conversation avec chaque bot, avec ses questions, ses fiches produits et ses liens.
 • Des centaines de chats d'un coup, en arrière-plan, en sautant ceux déjà enregistrés.
 • Sans compte, sans serveur, sans pistage. Gratuit et open source.
 
@@ -34,6 +33,12 @@ CONFIDENTIALITÉ
 • Open source (MIT) : https://github.com/nikolaylosev/ai-chat-exporter
 
 SERVICES PRIS EN CHARGE
-Claude, Gemini, Grok, ChatGPT, DeepSeek et Qwen. Interface en anglais et en russe.
+• Claude : chats, projets et artefacts.
+• Gemini : chats, carnets et images générées ; les chats plus anciens via la recherche de Gemini ou Google Takeout.
+• Grok : chats, projets et conversations avec Grok Bot.
+• ChatGPT : chats, archivés compris, projets, canevas et fichiers créés par du code.
+• DeepSeek : chats avec le raisonnement et les sources de recherche.
+• Qwen : chats et projets avec les images générées.
+Interface en anglais et en russe.
 
 Ce projet est non officiel et indépendant. Il n'est ni affilié, ni approuvé, ni sponsorisé par les entreprises à l'origine de ces services. Les noms de produits sont des marques de leurs propriétaires. L'extension utilise les interfaces web internes des services, qui peuvent changer à tout moment ; vous êtes responsable de l'utiliser conformément aux conditions de chaque service.
