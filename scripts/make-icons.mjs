@@ -2,7 +2,8 @@
 // transparent background, cropped to what it draws and scaled down to each size.
 // The 128 one follows the Chrome Web Store's rules: 96×96 artwork in 16 px of
 // transparent padding, with a faint light glow so the dark square shows on dark
-// backgrounds. The toolbar sizes stay full-bleed. No image library: PNG is
+// backgrounds. The toolbar sizes stay full-bleed. Also the 300×300 store logo
+// for Microsoft Edge Add-ons. No image library: PNG is
 // decoded and encoded here. Run: npm run icons
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -216,3 +217,13 @@ for (const size of SIZES) {
   writeFileSync(`public/icons/icon-${size}.png`, encode(size, pixels));
   console.log(`public/icons/icon-${size}.png`);
 }
+
+// Microsoft Edge Add-ons wants a 1:1 store logo, 300×300 recommended: the same
+// artwork with the same share of padding and glow as the 128 one.
+const LOGO = 300;
+const LOGO_INNER = 240;
+writeFileSync(
+  'store/edge-logo-300.png',
+  encode(LOGO, padded(icon(cut, LOGO_INNER), LOGO_INNER, LOGO)),
+);
+console.log('store/edge-logo-300.png');

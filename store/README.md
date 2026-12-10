@@ -57,3 +57,44 @@ The screenshots are in English; the same ones serve every language. The interfac
 ## Not here yet
 
 The Distribution tab: visibility (Unlisted first, then Public) and regions (all).
+
+## Microsoft Edge Add-ons
+
+The same package as for Chrome: Edge takes a Chrome Manifest V3 extension as it is (the manifest has no `update_url`, and the name and descriptions do not say "Chrome"). Submitted in [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview) with a free developer account; the review takes up to seven business days.
+
+| Field                  | Value                                                                                                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package                | `ai-chat-exporter-<version>.zip` from the release, as for Chrome                                                                                                              |
+| Availability           | Public, all markets                                                                                                                                                           |
+| Category               | Productivity                                                                                                                                                                  |
+| Privacy policy URL     | https://github.com/nikolaylosev/ai-chat-exporter/blob/main/PRIVACY.md                                                                                                         |
+| Website, support       | https://github.com/nikolaylosev/ai-chat-exporter, https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                     |
+| Languages              | The same eight as for Chrome; name and short description come from the package                                                                                                |
+| Description            | `description.<language>.txt` (250 to 10,000 characters; all of them fit)                                                                                                      |
+| Extension logo         | `edge-logo-300.png` (300×300, made by `npm run icons`)                                                                                                                        |
+| Promo tiles            | `promo-small-440x280.png`, `promo-marquee-1400x560.png`                                                                                                                       |
+| Screenshots (1280×800) | The five Chrome screenshots, in the same order (Edge takes up to six)                                                                                                         |
+| Search terms           | `export chats to markdown`, `save ai conversations`, `chat history backup`, `obsidian`, `ai chat exporter`, `export chat files`, `markdown notes` (at most 7 terms, 21 words) |
+| Privacy                | The single purpose, the permission justifications, remote code "No" and the data usage of the Chrome privacy practices tab above                                              |
+
+**Notes for certification:**
+
+> The extension saves the user's own conversations from AI chat services to their computer. To test it, sign in to any of the supported chat sites (a free account works, for example on claude.ai or chatgpt.com), open a conversation, click the extension's toolbar icon and choose "Save this chat": a .zip with the conversation as a Markdown note and its files goes into Downloads. "Choose chats…" in the same popup opens the export page for many chats at once. DeepSeek and Qwen are optional: their sites are read only after "Allow access" in the popup. The extension has no server, account or remote code; the source is at https://github.com/nikolaylosev/ai-chat-exporter.
+
+## Opera add-ons
+
+Submitted at [addons.opera.com/developer](https://addons.opera.com/developer/) with an Opera account. The same package as for Chrome.
+
+| Field        | Value                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Category     | Productivity                                                                                                                                                                   |
+| Summary      | Saves your AI chats and projects to your own computer as Markdown, with every file in them.                                                                                    |
+| Description  | `description.en.txt` (Opera's listing is in English)                                                                                                                           |
+| Icon         | `store-icon-128.png`                                                                                                                                                           |
+| Screenshots  | `opera/screenshot-*.png`: the Chrome screenshots at Opera's preferred 612×408, on white (`sips -Z 612`, then `sips -p 408 612 --padColor FFFFFF`; Opera takes at most 800×600) |
+| Support page | https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                                                                        |
+| License      | MIT, https://github.com/nikolaylosev/ai-chat-exporter/blob/main/LICENSE                                                                                                        |
+
+**Source code.** Opera reviews code that is not minified, and the package is a Vite build. In the notes for the reviewer:
+
+> The package is built with Vite from the public source: https://github.com/nikolaylosev/ai-chat-exporter/tree/v<version>. To rebuild it: Node.js of the version in `.nvmrc`, then `npm ci` and `npm run build`; the output in `dist/` is the package. Rebuilding v0.9.1 gives files byte-identical to the package; only the hashed name of the service worker's chunk differs. Third-party code is from npm, unmodified (see `package-lock.json`).
