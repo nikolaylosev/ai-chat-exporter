@@ -3,7 +3,7 @@
     "message": "CodingCat AI Chat Exporter"
   },
   "extDescription": {
-    "message": "Save Claude, Gemini, Grok, ChatGPT and DeepSeek chats and projects as Markdown with every file. No account, no server, open source."
+    "message": "Save Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen chats and projects as Markdown with every file. No account, no server."
   },
   "commandExportCurrent": {
     "message": "Save the current chat"
@@ -18,7 +18,7 @@
     "message": "Untitled notebook"
   },
   "popupUnsupported": {
-    "message": "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com or chat.deepseek.com to export it."
+    "message": "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com or chat.qwen.ai to export it."
   },
   "popupDetected": {
     "message": "$ARG1$ chat is open.",
@@ -825,7 +825,7 @@
     }
   },
   "error_unsupported_page": {
-    "message": "Open a Claude, Gemini, Grok, ChatGPT or DeepSeek chat first."
+    "message": "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek or Qwen chat first."
   },
   "error_tab_not_loaded": {
     "message": "The site did not open in a background tab. Open it in a tab, wait until it loads, and try again."
@@ -1872,7 +1872,7 @@
     "message": "With input and output"
   },
   "optionsClaudeBranches": {
-    "message": "Branches (Claude, Grok, ChatGPT, DeepSeek)"
+    "message": "Branches (Claude, Grok, ChatGPT, DeepSeek, Qwen)"
   },
   "optionsClaudeBranchesActive": {
     "message": "Only the branch you see"

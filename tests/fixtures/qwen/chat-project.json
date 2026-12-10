@@ -1,0 +1,144 @@
+{
+  "success": true,
+  "data": {
+    "id": "00000000-0000-4000-8000-0000000000c3",
+    "user_id": "00000000-0000-4000-8000-0000000000aa",
+    "title": "Largest Planet Name",
+    "chat": {
+      "history": {
+        "messages": {
+          "00000000-0000-4000-8000-00000000d004": {
+            "id": "00000000-0000-4000-8000-00000000d004",
+            "role": "user",
+            "content": "Test for an export tool: name the largest planet.",
+            "models": [
+              "qwen3.7-plus"
+            ],
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "edited": false,
+            "error": null,
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              }
+            },
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "parentId": null,
+            "turn_id": null,
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000d005"
+            ],
+            "files": [],
+            "timestamp": 1796909965
+          },
+          "00000000-0000-4000-8000-00000000d005": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": null,
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "model": "qwen3.7-plus",
+            "modelName": "Qwen3.7-Plus",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000d005",
+            "parentId": "00000000-0000-4000-8000-00000000d004",
+            "childrenIds": [],
+            "feature_config": {
+              "thinking_enabled": true,
+              "output_schema": "phase",
+              "instructions": null,
+              "research_mode": "normal",
+              "auto_thinking": false,
+              "thinking_mode": "Thinking",
+              "thinking_format": "summary",
+              "auto_search": true
+            },
+            "content_list": [
+              {
+                "content": "",
+                "phase": "thinking_summary",
+                "status": "finished",
+                "extra": {
+                  "summary_title": {
+                    "content": [
+                      "Analyzing the user's query to determine the required information"
+                    ]
+                  },
+                  "summary_thought": {
+                    "content": [
+                      "Identifying the core question regarding the largest planet in the solar system\nFormulating a precise and accurate response based on astronomical facts\nPreparing to deliver the final answer directly to the user"
+                    ]
+                  }
+                },
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d005",
+                "timestamp": 1796909973
+              },
+              {
+                "content": "The largest planet in our solar system is Jupiter.",
+                "phase": "answer",
+                "status": "finished",
+                "extra": null,
+                "role": "assistant",
+                "response_id": "00000000-0000-4000-8000-00000000d005",
+                "timestamp": 1796909973
+              }
+            ],
+            "is_stop": false,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              },
+              "endTime": 1796909973.9802313
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": null,
+            "timestamp": 1796909965,
+            "reasoning_effort": null
+          }
+        },
+        "currentId": "00000000-0000-4000-8000-00000000d005",
+        "currentResponseIds": [
+          "00000000-0000-4000-8000-00000000d005"
+        ],
+        "pagination": null
+      },
+      "models": [
+        "qwen3.7-plus"
+      ],
+      "messages": []
+    },
+    "updated_at": 1796909974,
+    "created_at": 1796909966,
+    "share_id": null,
+    "archived": false,
+    "pinned": false,
+    "meta": {
+      "timestamp": 1796909963115
+    },
+    "folder_id": null,
+    "currentResponseIds": [
+      "00000000-0000-4000-8000-00000000d005"
+    ],
+    "currentId": "00000000-0000-4000-8000-00000000d005",
+    "chat_type": "t2t",
+    "models": null,
+    "project_id": "00000000-0000-4000-8000-0000000000f1",
+    "data_source": null
+  }
+}

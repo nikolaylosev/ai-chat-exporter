@@ -1,4 +1,4 @@
-export type Platform = 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek';
+export type Platform = 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen';
 
 export const PLATFORM_LABEL: Record<Platform, string> = {
   claude: 'Claude',
@@ -6,6 +6,7 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
   grok: 'Grok',
   chatgpt: 'ChatGPT',
   deepseek: 'DeepSeek',
+  qwen: 'Qwen',
 };
 
 const PLATFORM_HOSTS: Record<string, Platform> = {
@@ -14,6 +15,7 @@ const PLATFORM_HOSTS: Record<string, Platform> = {
   'grok.com': 'grok',
   'chatgpt.com': 'chatgpt',
   'chat.deepseek.com': 'deepseek',
+  'chat.qwen.ai': 'qwen',
 };
 
 export function detectPlatform(url: string | undefined): Platform | null {

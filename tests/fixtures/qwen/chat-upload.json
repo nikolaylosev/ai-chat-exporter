@@ -1,0 +1,132 @@
+{
+  "success": true,
+  "data": {
+    "id": "00000000-0000-4000-8000-0000000000c4",
+    "user_id": "00000000-0000-4000-8000-0000000000aa",
+    "title": "Packing list for a weekend trip",
+    "chat": {
+      "history": {
+        "messages": {
+          "00000000-0000-4000-8000-00000000a001": {
+            "id": "00000000-0000-4000-8000-00000000a001",
+            "role": "user",
+            "content": "What should I pack? My notes and a photo of the bag are attached.",
+            "models": [
+              "qwen3-235b-a22b"
+            ],
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "edited": false,
+            "error": null,
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              }
+            },
+            "feature_config": {
+              "thinking_enabled": false,
+              "output_schema": "phase",
+              "instructions": null
+            },
+            "parentId": null,
+            "turn_id": null,
+            "childrenIds": [
+              "00000000-0000-4000-8000-00000000a002"
+            ],
+            "files": [
+              {
+                "id": null,
+                "name": null,
+                "file_type": null,
+                "type": "image",
+                "file_class": "vision",
+                "size": null,
+                "url": "https://cdn.qwenlm.ai/00000000-0000-4000-8000-0000000000aa/00000000-0000-4000-8000-00000000f001.png?key=TESTKEY",
+                "status": "success",
+                "showType": "image"
+              },
+              {
+                "id": "00000000-0000-4000-8000-00000000f002",
+                "name": "notes.txt",
+                "file_type": "text/plain",
+                "type": "file",
+                "file_class": "document",
+                "size": 40,
+                "url": "https://cdn.qwenlm.ai/00000000-0000-4000-8000-0000000000aa/00000000-0000-4000-8000-00000000f002.txt?key=TESTKEY",
+                "status": "success",
+                "showType": "file"
+              }
+            ],
+            "timestamp": 1752312414
+          },
+          "00000000-0000-4000-8000-00000000a002": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": null,
+            "chat_type": "t2t",
+            "sub_chat_type": "t2t",
+            "model": "qwen3-235b-a22b",
+            "modelName": "Qwen3-235B-A22B",
+            "modelIdx": 0,
+            "id": "00000000-0000-4000-8000-00000000a002",
+            "parentId": "00000000-0000-4000-8000-00000000a001",
+            "childrenIds": [],
+            "feature_config": {
+              "thinking_enabled": false,
+              "output_schema": "phase",
+              "instructions": null
+            },
+            "content_list": [
+              {
+                "content": "Pack a warm jacket, two shirts and a charger.",
+                "phase": "answer",
+                "status": "finished",
+                "extra": null,
+                "role": "assistant"
+              }
+            ],
+            "is_stop": true,
+            "edited": false,
+            "error": null,
+            "meta": {},
+            "extra": {
+              "meta": {
+                "subChatType": "t2t"
+              }
+            },
+            "turn_id": null,
+            "annotation": null,
+            "done": true,
+            "info": null,
+            "timestamp": 1752312415,
+            "reasoning_effort": null
+          }
+        },
+        "currentId": "00000000-0000-4000-8000-00000000a002",
+        "currentResponseIds": [
+          "00000000-0000-4000-8000-00000000a002"
+        ],
+        "pagination": null
+      },
+      "models": [
+        "qwen3-235b-a22b"
+      ],
+      "messages": []
+    },
+    "updated_at": 1752312420,
+    "created_at": 1752312413,
+    "share_id": null,
+    "archived": false,
+    "pinned": false,
+    "meta": {},
+    "folder_id": null,
+    "currentResponseIds": [
+      "00000000-0000-4000-8000-00000000a002"
+    ],
+    "currentId": "00000000-0000-4000-8000-00000000a002",
+    "chat_type": "t2t",
+    "models": null,
+    "project_id": null,
+    "data_source": null
+  }
+}

@@ -1,4 +1,5 @@
 import deepseekScript from '../content/deepseek.ts?script';
+import qwenScript from '../content/qwen.ts?script';
 import { log } from '../shared/logger';
 import { hasPlatformAccess, OPTIONAL_HOSTS } from '../shared/optional-hosts';
 import type { Platform } from '../shared/platform';
@@ -23,6 +24,7 @@ const script = (
 // The file comes first: crxjs fills in its name only where a comma follows it.
 const SCRIPTS: Partial<Record<Platform, chrome.scripting.RegisteredContentScript>> = {
   deepseek: script(deepseekScript, 'deepseek', 'https://chat.deepseek.com/*'),
+  qwen: script(qwenScript, 'qwen', 'https://chat.qwen.ai/*'),
 };
 
 /** The platform's registered script files, when it has one. */

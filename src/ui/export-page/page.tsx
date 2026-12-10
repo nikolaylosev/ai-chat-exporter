@@ -1302,7 +1302,7 @@ function ProjectsTab({ platform, settings, updateSettings, job, showJob, onStart
 type Tab = 'chats' | 'projects';
 
 /** Platforms the export page lists; Claude has projects and Gemini notebooks besides chats. */
-const PLATFORMS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'deepseek'];
+const PLATFORMS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'deepseek', 'qwen'];
 
 /** The platform in `?platform=`; Claude when it is missing or unknown. */
 function platformFromQuery(value: string | null): Platform {
@@ -1335,7 +1335,7 @@ export function ExportPage() {
   // Gemini's projects are its notebooks; DeepSeek has none.
   const tabs: Tab[] = platform === 'deepseek' ? ['chats'] : ['chats', 'projects'];
   const shown: Tab = tabs.includes(tab) ? tab : 'chats';
-  // A platform the user allows later (DeepSeek): its list waits for the access.
+  // A platform the user allows later (DeepSeek, Qwen): its list waits for the access.
   const access = usePlatformAccess(platform);
 
   const showJob = Boolean(job && job.id !== dismissedJob);

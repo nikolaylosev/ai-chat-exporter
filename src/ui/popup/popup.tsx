@@ -3,6 +3,7 @@ import { conversationIdFromUrl, projectIdFromUrl } from '../../adapters/claude/u
 import { geminiConversationId, geminiNotebookId } from '../../adapters/gemini/urls';
 import { chatgptConversationId, chatgptProjectId } from '../../adapters/chatgpt/urls';
 import { deepseekConversationId } from '../../adapters/deepseek/urls';
+import { qwenConversationId, qwenProjectId } from '../../adapters/qwen/urls';
 import { grokConversationId, grokProjectId } from '../../adapters/grok/urls';
 import { codeText } from '../../shared/error-text';
 import { t } from '../../shared/i18n';
@@ -51,14 +52,16 @@ function useActiveTab(): ActiveTab | null | undefined {
         (platform === 'gemini' && geminiConversationId(active.url) !== null) ||
         (platform === 'grok' && grokConversationId(active.url) !== null) ||
         (platform === 'chatgpt' && chatgptConversationId(active.url) !== null) ||
-        (platform === 'deepseek' && deepseekConversationId(active.url) !== null);
+        (platform === 'deepseek' && deepseekConversationId(active.url) !== null) ||
+        (platform === 'qwen' && qwenConversationId(active.url) !== null);
       // A project's page; a chat inside a project counts as a chat (its project is asked for).
       const isProject =
         !isChat &&
         ((platform === 'claude' && projectIdFromUrl(active.url) !== null) ||
           (platform === 'gemini' && geminiNotebookId(active.url) !== null) ||
           (platform === 'chatgpt' && chatgptProjectId(active.url) !== null) ||
-          (platform === 'grok' && grokProjectId(active.url) !== null));
+          (platform === 'grok' && grokProjectId(active.url) !== null) ||
+          (platform === 'qwen' && qwenProjectId(active.url) !== null));
       setTab({ id: active.id, platform, isChat, isProject });
     });
   }, []);
@@ -139,7 +142,7 @@ export function Popup() {
   const [settings, updateSettings] = useSettings();
   const job = useJob();
   const [state, setState] = useState<ExportState>({ status: 'idle' });
-  // A platform the user allows later (DeepSeek): nothing works until they do.
+  // A platform the user allows later (DeepSeek, Qwen): nothing works until they do.
   const access = usePlatformAccess(tab?.platform);
   const locked = access === false;
   const project = useTabProject(locked ? null : tab);

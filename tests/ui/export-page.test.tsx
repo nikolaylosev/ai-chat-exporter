@@ -64,6 +64,26 @@ describe('export page: the chat list', () => {
   });
 });
 
+describe('export page: Qwen', () => {
+  it('asks for access, then lists the chats and has a Projects tab', async () => {
+    history.replaceState(null, '', '?platform=qwen');
+    const { requested } = stubChrome({
+      granted: false,
+      background: (type) => (type === 'platform:tab' ? { tabId: 7, opened: false } : null),
+      tab: (type) =>
+        type === 'conversations:list'
+          ? { conversations: [{ ...chat('a'), platform: 'qwen' }] }
+          : null,
+    });
+    render(<ExportPage />);
+    await screen.findByText('accessNeeded(Qwen)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    await waitFor(() => expect(rows()).toBe(1));
+    expect(requested).toEqual([['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*']]);
+    expect(screen.getByRole('tab', { name: 'exportTabProjects' })).toBeTruthy();
+  });
+});
+
 describe('export page: DeepSeek', () => {
   it('has no Projects tab, even when the address asks for it', async () => {
     history.replaceState(null, '', '?platform=deepseek&tab=projects');
