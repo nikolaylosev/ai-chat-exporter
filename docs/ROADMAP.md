@@ -1,0 +1,86 @@
+# Roadmap
+
+What the extension saves now, what comes next, and in what order. Written on 2026-12-10, at version 0.9.1. Audience figures carry their source and date, so it is clear how old they are.
+
+## 1. What it does now
+
+- **Platforms:** Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen.
+- **Projects:** Claude, ChatGPT, Grok, Qwen. Gemini notebooks with their chats. Grok Bot conversations.
+- **Note formats:** Markdown, HTML, JSON, Word (.docx).
+- **Where it saves:** Downloads (as one .zip), a folder the user chose, an Obsidian vault (as a folder or through the Local REST API plugin).
+- **Also:** archive search with word forms, completing Gemini chats from Google Takeout, choosing single messages, skipping unchanged chats.
+- **Stores:** Chrome Web Store. The listings for Microsoft Edge Add-ons and Opera add-ons are ready.
+
+## 2. New platforms
+
+Each new platform is added as an optional host (`shared/optional-hosts.ts`), like DeepSeek and Qwen. A new required host would turn the extension off for every current user until they accept the new access.
+
+### First
+
+| #   | Platform          | Site                  | Why                                                                                                       | What to save                                                                     |
+| --- | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 1   | Alice AI          | alice.yandex.ru       | The most used AI service in Russia: 59 million people, 48% of the population (Mediascope, September 2026) | Chats, uploads, generated images. Check whether chats are also kept on yandex.ru |
+| 2   | GigaChat          | giga.chat             | Third in Russia after Alice AI and DeepSeek (Mediascope, September 2026)                                  | Chats, files, generated images, reasoning, web search, code it ran, memory       |
+| 3   | Perplexity        | perplexity.ai         | Third or fourth in the world by referrals to websites (Statcounter, 2026)                                 | Threads with their sources and citations, Spaces (as projects), uploads, images  |
+| 4   | Mistral Le Chat   | chat.mistral.ai       | A European service with projects, libraries and memory; built much like Claude                            | Chats, projects with files, libraries, deep research reports, images             |
+| 5   | Microsoft Copilot | copilot.microsoft.com | Worldwide usually right after Perplexity (Statcounter, 2026)                                              | Chats, uploads, generated images, pages                                          |
+
+### Second: China
+
+| #   | Platform        | Site                | Notes                                                                                       |
+| --- | --------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| 6   | Kimi            | kimi.com            | The international version, strong at long documents and search. Start this group with it    |
+| 7   | Z.ai (GLM)      | chat.z.ai           | The international version                                                                   |
+| 8   | Doubao          | doubao.com          | The largest Chinese assistant (about 260 million monthly users, Q1 2026). Mostly in Chinese |
+| 9   | Tencent Yuanbao | yuanbao.tencent.com | Tied to WeChat                                                                              |
+| 10  | Baidu Ernie     | yiyan.baidu.com     | Mostly in Chinese                                                                           |
+
+### Third: niche
+
+| #   | Platform     | Site                | Notes                                                                  |
+| --- | ------------ | ------------------- | ---------------------------------------------------------------------- |
+| 11  | Meta AI      | meta.ai             | A huge audience, but mostly inside WhatsApp and Instagram              |
+| 12  | Poe          | poe.com             | Many models in one place; one chat may hold answers from several bots  |
+| 13  | HuggingChat  | huggingface.co/chat | Open models                                                            |
+| 14  | Duck.ai      | duck.ai             | Chats are kept in the browser; check whether there is anything to read |
+| 15  | Character.AI | character.ai        | Chats with characters                                                  |
+
+The sites are the last known ones. The real hosts, file hosts included, are taken from recorded traffic when work on a platform starts.
+
+## 3. More from the platforms already supported
+
+| #   | What               | Platform | How                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --- | ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 16  | Dots               | ChatGPT  | A dot is one long conversation across ChatGPT, voice calls, Slack and Teams. Save it as one chat, like a Grok Bot: id `dot-<id>`, project "ChatGPT Dot". Messages say their channel; the Activity View as tool call lines; the results of its work in `files/`; Custom Rules and the dot's notes to itself in the note's header. Requests to approve a sign-in or a payment are named by their kind only. Files on the dot's cloud computer are most likely out of reach. Recording the traffic needs a Pro or Business Premium account |
+| 17  | Custom GPTs        | ChatGPT  | Name a chat's GPT in the frontmatter. Save each GPT as a project: instructions, knowledge files, its chats                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 18  | Gems               | Gemini   | Save each Gem as a project: instructions, files, its chats                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 19  | Grok inside x.com  | Grok     | Its chats were not visible on grok.com during discovery                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 20  | Google AI Studio   | Google   | aistudio.google.com keeps a history of prompts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 21  | NotebookLM sources | Google   | The sources of Gemini notebooks live in NotebookLM, and Gemini gives no download for them                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+## 4. Features
+
+| #   | What                           | Notes                                                                                                                                                                                                                                                                                                                                                                   |
+| --- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 22  | Memory and custom instructions | Claude's memory, ChatGPT's memories and custom instructions, Gemini's saved info, Le Chat's memories, GigaChat's memory. One note per platform. None of this is saved now; ChatGPT's custom instructions are even cut out of the chat (`user_editable_context` in `src/adapters/chatgpt/normalize.ts`)                                                                  |
+| 23  | PDF text in the archive search | The search reads text, code, Word, Excel and PowerPoint now                                                                                                                                                                                                                                                                                                             |
+| 24  | Firefox                        | Saving through the Local REST API already works without the File System Access API. The larger work: Firefox has no offscreen document and runs a background page instead of a service worker, a content script's `fetch` runs as the extension rather than the page (Gemini's and ChatGPT's requests need checking), and there is no `downloads.onDeterminingFilename` |
+| 25  | Scheduled background sync      | Save new and changed chats on a schedule, with "skip unchanged"                                                                                                                                                                                                                                                                                                         |
+
+## 5. Store listing
+
+The Chrome Web Store refused 0.9.0 and 0.9.1 as keyword spam because of the list of services. Each new platform makes this more likely. Follow the rule in `store/README.md`: each service named once, on its own line, with what the extension saves from it. If the appeal is refused, the description has to go without service names and link to the project's page instead; better to settle this before the first new platform.
+
+## 6. How to add a platform
+
+The order DeepSeek and Qwen were added in (see the Qwen pull request, #73):
+
+1. Record real traffic from a signed-in account (HAR): the chat list, a chat with an upload, a generated image, reasoning, web search, a project, where they exist.
+2. Write `docs/platforms-<name>.md`: endpoints, fields, file hosts, limits.
+3. Put anonymized answers into `tests/fixtures/<name>/`. Every UUID must be a fake one (`00000000-0000-4000-8000-…`), message ids included: `tests/fixtures.test.ts` checks it.
+4. Write the adapter in `src/adapters/<name>/`: `urls.ts`, `schema.ts` (zod), `normalize.ts`, `adapter.ts`.
+5. The content script `src/content/<name>.ts`; the platform in `shared/platform.ts`, its hosts in `shared/optional-hosts.ts`, its registration in `background/optional-scripts.ts` and `background/tabs.ts`, and its site in `web_accessible_resources` in `src/manifest.ts` (without it the registered script cannot load its parts).
+6. The popup (recognizing the platform's chat and project pages in `src/ui/popup/popup.tsx`) and the export page: the platform's tab and its "Allow access" button.
+7. Tests: the adapter against a fake server, the popup, the export page, an e2e stand in `tests/e2e/`. `tests/background/optional-scripts.test.ts` and the `deepseek-current` stand check the list of optional platforms and need the new one.
+8. Texts: `README.md`, `PRIVACY.md`, `SECURITY.md`, `docs/ARCHITECTURE.md`, the locales (`scripts/locales.py`, `public/_locales/`), `store/README.md` and every `store/description.*.txt`.
+9. A check on a real account with a rebuilt `dist/`, then delete the test chats made for it.

@@ -41,19 +41,17 @@ This document describes how the extension is built and why. It is meant for anyo
 
 ### Not in version 1.0
 
-- Export to Obsidian: into the vault folder or through the Local REST API plugin, see [section 14](#14-obsidian).
-- Perplexity and other platforms.
+- Perplexity and other platforms. What comes next, and in what order, is in [ROADMAP.md](ROADMAP.md).
 - Grok inside x.com: its chats were not visible on grok.com during discovery.
 - Downloading the sources of Gemini notebooks: they live in NotebookLM, which Gemini gives no download for.
 - ChatGPT's custom GPTs. A chat's GPT is not named in the frontmatter yet.
 - Browsers other than Chrome.
 - Scheduled background sync.
-- Chrome Web Store publishing. The build is installed as an unpacked extension.
 
 ## 2. Design principles
 
 1. **Adapters do not know where data goes. Sinks do not know where data comes from.** An adapter turns a platform into a normalized `Conversation`. A sink writes paths and files. The core connects them. A new platform or a new destination is one new module, with no changes to the core.
-2. **Platform code stays in `src/adapters/<platform>/`.** Nothing outside that folder knows about a platform's endpoints or formats. All four platforms are read through the APIs their web apps use, so there are no CSS selectors to maintain; if a platform ever has to be read from the page, its selectors go into one `selectors.ts` in its folder.
+2. **Platform code stays in `src/adapters/<platform>/`.** Nothing outside that folder knows about a platform's endpoints or formats. All six platforms are read through the APIs their web apps use, so there are no CSS selectors to maintain; if a platform ever has to be read from the page, its selectors go into one `selectors.ts` in its folder.
 3. **Validate what the platform returns, and fail small.** The internal APIs are undocumented and change without notice. Every response is parsed with a zod schema. The conversation needs only ids; anything else that is missing or odd is filled in or skipped (a message of an unknown role, a malformed file entry). A content block in an unexpected shape becomes a ⚠️ line in the note instead of failing the chat. When the conversation itself cannot be read, the error names the platform and the field, and the UI shows that field, so a report can be acted on.
 4. **Never guess the platform format.** Parsers are written against real, anonymized responses stored in `tests/fixtures/`.
 5. **One failure does not stop the rest.** A failed attachment does not stop its chat. A failed chat does not stop a bulk export.
