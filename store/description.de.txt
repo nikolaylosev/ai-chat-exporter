@@ -3,7 +3,6 @@ Speichern Sie Ihre KI-Unterhaltungen auf Ihrem eigenen Computer, mit allen Datei
 WARUM DIESE ERWEITERUNG
 • Alle Dateien, nicht nur der Text: Ihre Uploads, vom Modell erstellte Dokumente und Code, Claude-Artefakte, ChatGPT-Canvas und generierte Bilder, unverändert gespeichert.
 • Projekte mit Anweisungen, Dateien und Chats sowie Gemini-Notizbücher mit ihren Chats.
-• Chats mit Grok Bot: der ganze Verlauf mit jedem Bot, mit seinen Fragen, Produktkarten und Links.
 • Hunderte Chats auf einmal, im Hintergrund, bereits gespeicherte werden übersprungen.
 • Kein Konto, kein Server, kein Tracking. Kostenlos und Open Source.
 
@@ -34,6 +33,12 @@ DATENSCHUTZ
 • Open Source (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 UNTERSTÜTZTE DIENSTE
-Claude, Gemini, Grok, ChatGPT, DeepSeek und Qwen. Oberfläche auf Englisch und Russisch.
+• Claude: Chats, Projekte und Artefakte.
+• Gemini: Chats, Notizbücher und erzeugte Bilder; ältere Chats über die Gemini-Suche oder Google Takeout.
+• Grok: Chats, Projekte und Unterhaltungen mit Grok Bot.
+• ChatGPT: Chats, auch archivierte, Projekte, Canvas und von Code erzeugte Dateien.
+• DeepSeek: Chats mit Denkprozess und Suchquellen.
+• Qwen: Chats und Projekte mit erzeugten Bildern.
+Oberfläche auf Englisch und Russisch.
 
 Dies ist ein inoffizielles, unabhängiges Projekt. Es steht in keiner Verbindung zu den Unternehmen hinter diesen Diensten und wird von ihnen weder unterstützt noch gesponsert. Produktnamen sind Marken ihrer Inhaber. Die Erweiterung nutzt interne Webschnittstellen der Dienste, die sich jederzeit ändern können; Sie sind dafür verantwortlich, sie im Einklang mit den Nutzungsbedingungen jedes Dienstes zu verwenden.

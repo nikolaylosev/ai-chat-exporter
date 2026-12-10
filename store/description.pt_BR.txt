@@ -3,7 +3,6 @@ Salve suas conversas com IA no seu próprio computador, com todos os arquivos de
 POR QUE ESTA
 • Todos os arquivos, não só o texto: seus envios, documentos e código criados pelo modelo, artefatos do Claude, canvas do ChatGPT e imagens geradas, do jeito que são.
 • Projetos com instruções, arquivos e chats, e cadernos do Gemini com seus chats.
-• Chats do Grok Bot: toda a conversa com cada bot, com suas perguntas, cartões de produtos e links.
 • Centenas de chats de uma vez, em segundo plano, pulando os que já foram salvos.
 • Sem conta, sem servidor, sem rastreamento. Gratuito e de código aberto.
 
@@ -34,6 +33,12 @@ PRIVACIDADE
 • Código aberto (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 SERVIÇOS COMPATÍVEIS
-Claude, Gemini, Grok, ChatGPT, DeepSeek e Qwen. Interface em inglês e russo.
+• Claude: chats, projetos e artefatos.
+• Gemini: chats, cadernos e imagens geradas; chats mais antigos pela busca do Gemini ou pelo Google Takeout.
+• Grok: chats, projetos e conversas com o Grok Bot.
+• ChatGPT: chats, inclusive arquivados, projetos, canvas e arquivos criados por código.
+• DeepSeek: chats com o raciocínio e as fontes da busca.
+• Qwen: chats e projetos com imagens geradas.
+Interface em inglês e russo.
 
 Este é um projeto não oficial e independente. Não é afiliado, endossado nem patrocinado pelas empresas responsáveis por esses serviços. Os nomes dos produtos são marcas de seus proprietários. A extensão usa interfaces web internas dos serviços, que podem mudar a qualquer momento; você é responsável por usá-la de acordo com os termos de cada serviço.
