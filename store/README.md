@@ -85,16 +85,16 @@ The same package as for Chrome: Edge takes a Chrome Manifest V3 extension as it 
 
 Submitted at [addons.opera.com/developer](https://addons.opera.com/developer/) with an Opera account. The same package as for Chrome.
 
-| Field             | Value                                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Category          | Productivity                                                                                                                                                                   |
-| Summary           | Saves your AI chats and projects to your own computer as Markdown, with every file in them.                                                                                    |
-| Description       | `description.en.txt` (Opera's listing is in English)                                                                                                                           |
-| Icon              | `opera/icon-64.png` (64×64, full-bleed, made by `npm run icons`)                                                                                                               |
-| Screenshots       | `opera/screenshot-*.png`: the Chrome screenshots at Opera's preferred 612×408, on white (`sips -Z 612`, then `sips -p 408 612 --padColor FFFFFF`; Opera takes at most 800×600) |
-| Promotional image | `opera/promo-300x188.png`: the small promo tile at Opera's 300×188, made by `node scripts/store-images.mjs`                                                                    |
-| Support page      | https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                                                                        |
-| License           | MIT, https://github.com/nikolaylosev/ai-chat-exporter/blob/main/LICENSE                                                                                                        |
+| Field             | Value                                                                                                                                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Category          | Productivity                                                                                                                                                                                                                                                             |
+| Summary           | Saves your AI chats and projects to your own computer as Markdown, with every file in them.                                                                                                                                                                              |
+| Description       | `description.en.txt` (Opera's listing is in English)                                                                                                                                                                                                                     |
+| Icon              | `opera/icon-64.png` (64×64, full-bleed, made by `npm run icons`)                                                                                                                                                                                                         |
+| Screenshots       | `opera/screenshot-1-popup.png`, `opera/screenshot-2-choose.png`, `opera/screenshot-5-note.png` (Opera takes three): the Chrome screenshots at Opera's preferred 612×408, on white (`sips -Z 612`, then `sips -p 408 612 --padColor FFFFFF`; Opera takes at most 800×600) |
+| Promotional image | `opera/promo-300x188.png`: the small promo tile at Opera's 300×188, made by `node scripts/store-images.mjs`                                                                                                                                                              |
+| Support page      | https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                                                                                                                                                                  |
+| License           | MIT, https://github.com/nikolaylosev/ai-chat-exporter/blob/main/LICENSE                                                                                                                                                                                                  |
 
 **Source code.** Opera reviews code that is not minified, and the package is a Vite build. In the notes for the reviewer:
 
