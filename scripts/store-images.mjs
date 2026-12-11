@@ -256,22 +256,28 @@ function savedNote() {
   </div>`;
 }
 
-/** The small promo tile: the icon, the name, the four services. */
-function promoTile(icon) {
+/**
+ * The small promo tile: the icon, the name, what it does. No service names: the
+ * stores count a row of them as keyword spam (store/README.md). `width` 440 is
+ * the Chrome Web Store's tile; Opera's promotional image is the same at 300×188.
+ */
+function promoTile(icon, width = 440, height = 280) {
+  const k = width / 440;
+  const px = (n) => `${Math.round(n * k * 10) / 10}px`;
   return `<!doctype html><meta charset="utf-8"><style>
-    html, body { margin: 0; width: 440px; height: 280px; overflow: hidden; }
+    html, body { margin: 0; width: ${width}px; height: ${height}px; overflow: hidden; }
     body { background: radial-gradient(circle at 25% 40%, #262b3b, ${COLORS.panel} 55%, ${COLORS.bg});
       font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: ${COLORS.text};
-      display: flex; align-items: center; gap: 18px; padding: 0 26px; box-sizing: border-box; }
-    img { width: 150px; height: 150px; flex: none; }
-    .brand { color: ${COLORS.yellow}; font-size: 14px; font-weight: 700; letter-spacing: .12em; }
-    h1 { margin: 4px 0 8px; font-size: 30px; line-height: 1.05; font-weight: 800; }
-    p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(242,242,238,.82); }
+      display: flex; align-items: center; gap: ${px(18)}; padding: 0 ${px(26)}; box-sizing: border-box; }
+    img { width: ${px(150)}; height: ${px(150)}; flex: none; }
+    .brand { color: ${COLORS.yellow}; font-size: ${px(14)}; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: ${px(4)} 0 ${px(8)}; font-size: ${px(30)}; line-height: 1.05; font-weight: 800; }
+    p { margin: 0; font-size: ${px(14)}; line-height: 1.35; color: rgba(242,242,238,.82); }
   </style><img src="${icon}"><div><div class="brand">CODINGCAT</div><h1>AI Chat<br>Exporter</h1>
-  <p>Claude, Gemini, Grok and ChatGPT chats to Markdown, with every file</p></div>`;
+  <p>Your AI chats and projects to Markdown, with every file</p></div>`;
 }
 
-/** The marquee promo tile, for the store's carousel: the preview card, wider. */
+/** The marquee promo tile, for the store's carousel: the preview card, wider; features, not services. */
 function marqueeTile(icon) {
   return `<!doctype html><meta charset="utf-8"><style>
     html, body { margin: 0; width: 1400px; height: 560px; overflow: hidden; }
@@ -283,15 +289,15 @@ function marqueeTile(icon) {
     h1 { margin: 10px 0 18px; font-size: 84px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
     p { margin: 0 0 24px; font-size: 32px; line-height: 1.3; color: rgba(242,242,238,.82); max-width: 760px; }
     .chips { display: flex; gap: 14px; }
-    .chip { border: 2px solid rgba(255,176,0,.75); color: ${COLORS.yellow}; border-radius: 999px; padding: 8px 22px; font-size: 26px; font-weight: 600; }
+    .chip { border: 2px solid rgba(255,176,0,.75); color: ${COLORS.yellow}; border-radius: 999px; padding: 8px 22px; font-size: 26px; font-weight: 600; white-space: nowrap; }
   </style><img src="${icon}"><div><div class="brand">CODINGCAT</div><h1>AI Chat Exporter</h1>
   <p>Save your chats and projects as Markdown, with every file in its original format.</p>
-  <div class="chips"><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Grok</span><span class="chip">ChatGPT</span></div></div>`;
+  <div class="chips"><span class="chip">Every file</span><span class="chip">Projects</span><span class="chip">Obsidian</span><span class="chip">Archive search</span></div></div>`;
 }
 
 const build = mkdtempSync(join(tmpdir(), 'ai-chat-exporter-store-'));
 const work = mkdtempSync(join(tmpdir(), 'ai-chat-exporter-shots-'));
-mkdirSync(OUT, { recursive: true });
+mkdirSync(join(OUT, 'opera'), { recursive: true });
 try {
   buildExtension(ROOT, build);
   const data = standData();
@@ -498,6 +504,16 @@ try {
       440,
       280,
       join(OUT, 'promo-small-440x280.png'),
+    );
+    // Opera's promotional image.
+    await htmlShot(
+      stand,
+      work,
+      'tile-opera',
+      promoTile(icon, 300, 188),
+      300,
+      188,
+      join(OUT, 'opera', 'promo-300x188.png'),
     );
     await htmlShot(
       stand,
