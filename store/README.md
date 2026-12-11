@@ -90,7 +90,7 @@ Submitted at [addons.opera.com/developer](https://addons.opera.com/developer/) w
 | Category          | Productivity                                                                                                                                                                   |
 | Summary           | Saves your AI chats and projects to your own computer as Markdown, with every file in them.                                                                                    |
 | Description       | `description.en.txt` (Opera's listing is in English)                                                                                                                           |
-| Icon              | `store-icon-128.png`                                                                                                                                                           |
+| Icon              | `opera/icon-64.png` (64×64, full-bleed, made by `npm run icons`)                                                                                                               |
 | Screenshots       | `opera/screenshot-*.png`: the Chrome screenshots at Opera's preferred 612×408, on white (`sips -Z 612`, then `sips -p 408 612 --padColor FFFFFF`; Opera takes at most 800×600) |
 | Promotional image | `opera/promo-300x188.png`: the small promo tile at Opera's 300×188, made by `node scripts/store-images.mjs`                                                                    |
 | Support page      | https://github.com/nikolaylosev/ai-chat-exporter/issues                                                                                                                        |
