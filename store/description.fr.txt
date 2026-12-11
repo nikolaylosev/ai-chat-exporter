@@ -3,6 +3,7 @@ Enregistrez vos conversations avec l'IA sur votre ordinateur, avec tous leurs fi
 POURQUOI CELLE-CI
 • Tous les fichiers, pas seulement le texte : vos envois, les documents et le code créés par le modèle, les artefacts Claude, les canevas ChatGPT et les images générées, tels quels.
 • Les projets avec leurs instructions, fichiers et chats, et les carnets Gemini avec leurs chats.
+• Les chats Grok Bot : toute la conversation avec chaque bot, avec ses questions, ses fiches produits et ses liens.
 • Des centaines de chats d'un coup, en arrière-plan, en sautant ceux déjà enregistrés.
 • Sans compte, sans serveur, sans pistage. Gratuit et open source.
 
@@ -13,7 +14,7 @@ POURQUOI GARDER UNE COPIE
 
 CE QUE CONTIENT UNE NOTE
 • Toute la conversation en Markdown avec des propriétés YAML (titre, dates, modèle, projet), prête pour un coffre Obsidian ou toute application de notes.
-• Raisonnement, recherches web et appels d'outils en blocs repliables, et les autres branches d'un chat si vous le souhaitez.
+• Raisonnement, recherches web et appels d'outils en blocs repliables, et les autres branches d'un chat si vous le souhaitez. Les marques de citation des réponses de DeepSeek et Qwen deviennent des liens vers leurs sources.
 • Ou la même note en page HTML qui s'ouvre dans n'importe quel navigateur, en document Word avec les images du chat, ou en JSON.
 
 UTILISATION
@@ -33,12 +34,7 @@ CONFIDENTIALITÉ
 • Open source (MIT) : https://github.com/nikolaylosev/ai-chat-exporter
 
 SERVICES PRIS EN CHARGE
-• Claude : chats, projets et artefacts.
-• Gemini : chats, carnets et images générées ; les chats plus anciens via la recherche de Gemini ou Google Takeout.
-• Grok : chats, projets et conversations avec Grok Bot.
-• ChatGPT : chats, archivés compris, projets, canevas et fichiers créés par du code.
-• DeepSeek : chats avec le raisonnement et les sources de recherche.
-• Qwen : chats et projets avec les images générées.
+La liste complète, avec ce que l'extension enregistre de chaque service, est sur la page du projet : https://github.com/nikolaylosev/ai-chat-exporter#readme
 Interface en anglais et en russe.
 
 Ce projet est non officiel et indépendant. Il n'est ni affilié, ni approuvé, ni sponsorisé par les entreprises à l'origine de ces services. Les noms de produits sont des marques de leurs propriétaires. L'extension utilise les interfaces web internes des services, qui peuvent changer à tout moment ; vous êtes responsable de l'utiliser conformément aux conditions de chaque service.

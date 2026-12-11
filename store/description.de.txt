@@ -3,6 +3,7 @@ Speichern Sie Ihre KI-Unterhaltungen auf Ihrem eigenen Computer, mit allen Datei
 WARUM DIESE ERWEITERUNG
 • Alle Dateien, nicht nur der Text: Ihre Uploads, vom Modell erstellte Dokumente und Code, Claude-Artefakte, ChatGPT-Canvas und generierte Bilder, unverändert gespeichert.
 • Projekte mit Anweisungen, Dateien und Chats sowie Gemini-Notizbücher mit ihren Chats.
+• Chats mit Grok Bot: der ganze Verlauf mit jedem Bot, mit seinen Fragen, Produktkarten und Links.
 • Hunderte Chats auf einmal, im Hintergrund, bereits gespeicherte werden übersprungen.
 • Kein Konto, kein Server, kein Tracking. Kostenlos und Open Source.
 
@@ -13,7 +14,7 @@ WARUM EINE KOPIE
 
 WAS IN EINER NOTIZ STEHT
 • Die ganze Unterhaltung als Markdown mit YAML-Eigenschaften (Titel, Datum, Modell, Projekt), bereit für einen Obsidian-Vault oder jede Notiz-App.
-• Denkschritte, Websuchen und Werkzeugaufrufe als einklappbare Blöcke, auf Wunsch auch andere Zweige eines Chats.
+• Denkschritte, Websuchen und Werkzeugaufrufe als einklappbare Blöcke, auf Wunsch auch andere Zweige eines Chats. Zitatmarken in Antworten von DeepSeek und Qwen werden zu Links auf ihre Quellen.
 • Oder dieselbe Notiz als HTML-Seite, die sich in jedem Browser öffnet, als Word-Dokument mit den Bildern des Chats oder als JSON.
 
 SO FUNKTIONIERT ES
@@ -33,12 +34,7 @@ DATENSCHUTZ
 • Open Source (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 UNTERSTÜTZTE DIENSTE
-• Claude: Chats, Projekte und Artefakte.
-• Gemini: Chats, Notizbücher und erzeugte Bilder; ältere Chats über die Gemini-Suche oder Google Takeout.
-• Grok: Chats, Projekte und Unterhaltungen mit Grok Bot.
-• ChatGPT: Chats, auch archivierte, Projekte, Canvas und von Code erzeugte Dateien.
-• DeepSeek: Chats mit Denkprozess und Suchquellen.
-• Qwen: Chats und Projekte mit erzeugten Bildern.
+Die vollständige Liste, mit dem, was die Erweiterung aus jedem Dienst speichert, steht auf der Projektseite: https://github.com/nikolaylosev/ai-chat-exporter#readme
 Oberfläche auf Englisch und Russisch.
 
 Dies ist ein inoffizielles, unabhängiges Projekt. Es steht in keiner Verbindung zu den Unternehmen hinter diesen Diensten und wird von ihnen weder unterstützt noch gesponsert. Produktnamen sind Marken ihrer Inhaber. Die Erweiterung nutzt interne Webschnittstellen der Dienste, die sich jederzeit ändern können; Sie sind dafür verantwortlich, sie im Einklang mit den Nutzungsbedingungen jedes Dienstes zu verwenden.

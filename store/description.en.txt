@@ -3,6 +3,7 @@ Save your AI conversations to your own computer, with every file in them. Each c
 WHY THIS ONE
 • Every file, not only the text: your uploads, documents and code the model wrote, Claude artifacts, ChatGPT canvases and generated images, saved as they are.
 • Projects with their instructions, files and chats, and Gemini notebooks with their chats.
+• Grok Bot chats: the whole conversation with each bot, with its questions, product cards and links.
 • Hundreds of chats at once, in the background, skipping the ones already saved.
 • No account, no server, no tracking. Free and open source.
 
@@ -13,7 +14,7 @@ WHY KEEP A COPY
 
 WHAT A NOTE HOLDS
 • The whole conversation as Markdown with YAML properties (title, dates, model, project), ready for an Obsidian vault or any notes app.
-• Thinking, web searches and tool calls as collapsible blocks, and other branches of a chat if you want them.
+• Thinking, web searches and tool calls as collapsible blocks, and other branches of a chat if you want them. Citation marks in DeepSeek and Qwen answers become links to their sources.
 • Or the same note as an HTML page that opens in any browser, a Word document with the chat's images inside, or JSON.
 
 HOW YOU USE IT
@@ -33,12 +34,7 @@ PRIVACY
 • Open source (MIT): https://github.com/nikolaylosev/ai-chat-exporter
 
 SUPPORTED SERVICES
-• Claude: chats, projects and artifacts.
-• Gemini: chats, notebooks and generated images; older chats through Gemini's search or Google Takeout.
-• Grok: chats, projects and Grok Bot conversations.
-• ChatGPT: chats, archived ones too, projects, canvases and files made by code.
-• DeepSeek: chats with their reasoning and search sources.
-• Qwen: chats and projects with generated images.
+The full list, with what the extension saves from each service, is on the project's page: https://github.com/nikolaylosev/ai-chat-exporter#readme
 Interface in English and Russian.
 
 This is an unofficial, independent project, not affiliated with, endorsed by, or sponsored by the companies behind these services. Product names are trademarks of their owners. The extension uses the services' internal web interfaces, which can change at any time; you are responsible for using it in line with each service's terms.
