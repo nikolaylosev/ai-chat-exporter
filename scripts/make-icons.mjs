@@ -3,7 +3,7 @@
 // The 128 one follows the Chrome Web Store's rules: 96×96 artwork in 16 px of
 // transparent padding, with a faint light glow so the dark square shows on dark
 // backgrounds. The toolbar sizes stay full-bleed. Also the 300×300 store logo
-// for Microsoft Edge Add-ons. No image library: PNG is
+// for Microsoft Edge Add-ons and the 64×64 icon for Opera add-ons. No image library: PNG is
 // decoded and encoded here. Run: npm run icons
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -227,3 +227,8 @@ writeFileSync(
   encode(LOGO, padded(icon(cut, LOGO_INNER), LOGO_INNER, LOGO)),
 );
 console.log('store/edge-logo-300.png');
+
+// Opera add-ons wants a 64×64 icon that fills most of its field: full-bleed,
+// like the toolbar sizes.
+writeFileSync('store/opera/icon-64.png', encode(64, icon(cut, 64)));
+console.log('store/opera/icon-64.png');
