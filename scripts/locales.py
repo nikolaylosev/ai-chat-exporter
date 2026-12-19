@@ -428,6 +428,10 @@ STRINGS = {
         "images.openai.com did not return a picture",
         "images.openai.com вернул не картинку",
     ),
+    "failChatTooLarge": (
+        "the chat carries too much data already",
+        "в чате уже слишком много данных",
+    ),
     "mdOtherBranches": ("Other branches", "Другие ветки"),
     "mdRecompressed": ("re-encoded by the service, full size", "пережато сервисом, полный размер"),
     "mdPreview": (

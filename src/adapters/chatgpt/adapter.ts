@@ -30,7 +30,12 @@ import {
 } from './genui/raster';
 import type { VisualLabels } from './genui/visuals';
 import { withImageExtension } from '../../util/image-type';
-import { fetchPicture, MAX_PICTURE_BYTES, type PictureRead } from '../../util/picture-fetch';
+import {
+  fetchPicture,
+  MAX_PICTURE_BYTES,
+  type PictureRead,
+  type PictureRefusal,
+} from '../../util/picture-fetch';
 import { Pacer } from './pacer';
 import { CHATGPT_ORIGIN, chatgptConversationId, chatgptProjectId } from './urls';
 
@@ -49,6 +54,24 @@ const DEFAULT_OPTIONS: ConversationOptions = { artifactVersions: 'latest' };
 const MAX_CHAT_DATA_BYTES = 40 * 1024 * 1024;
 /** How much bigger bytes get as base64 in a `data:` URL, rounded up. */
 const BASE64_GROWTH = 1.4;
+
+/** Why a drawing or a search picture was not saved, in the note's language. */
+export interface VisualReasons {
+  /** images.openai.com answered, and the answer is not kept. */
+  refused: (refusal: PictureRefusal) => string;
+  /** The chat already carries as much data as one message may. */
+  noRoom: string;
+}
+
+/** English, for tests and anything that runs without the extension's strings. */
+const ENGLISH_VISUAL_REASONS: VisualReasons = {
+  refused: (refusal) =>
+    refusal === 'too-large'
+      ? `The picture is larger than ${MAX_PICTURE_BYTES / 1024 / 1024} MB`
+      : 'images.openai.com did not return a picture',
+  noRoom: 'The chat carries too much data already',
+};
+
 /**
  * ChatGPT answers 429 to a run of quick requests (a Team workspace, 2026-10-15:
  * most of 16 conversations in a row, even 4 s apart) and lets go after a few
@@ -138,6 +161,7 @@ export class ChatgptAdapter implements PlatformAdapter {
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly pacer: Pacer;
   private readonly visualLabels: VisualLabels | undefined;
+  private readonly visualReasons: VisualReasons;
 
   constructor(
     private readonly fetchFn: FetchLike,
@@ -147,15 +171,19 @@ export class ChatgptAdapter implements PlatformAdapter {
       sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
       minGapMs = MIN_GAP_MS,
       visualLabels,
+      visualReasons = ENGLISH_VISUAL_REASONS,
     }: {
       sleep?: (ms: number) => Promise<void>;
       minGapMs?: number;
       /** The words drawings get in the note, in the extension's language; English without. */
       visualLabels?: VisualLabels;
+      /** Why a drawing or a picture was not saved, likewise. */
+      visualReasons?: VisualReasons;
     } = {},
   ) {
     this.sleep = sleep;
     this.visualLabels = visualLabels;
+    this.visualReasons = visualReasons;
     this.pacer = new Pacer(minGapMs, sleep);
   }
 
@@ -328,7 +356,13 @@ export class ChatgptAdapter implements PlatformAdapter {
       }
       // Generative-UI visuals are not ChatGPT files: a drawing is made here, a picture read here.
       if (ref.kind === 'drawing') {
-        carried += await drawingSource(attachment, ref, colors, MAX_CHAT_DATA_BYTES - carried);
+        carried += await drawingSource(
+          attachment,
+          ref,
+          colors,
+          MAX_CHAT_DATA_BYTES - carried,
+          this.visualReasons,
+        );
         continue;
       }
       if (ref.kind === 'picture') {
@@ -488,10 +522,7 @@ export class ChatgptAdapter implements PlatformAdapter {
     }
     if ('refused' in read) {
       attachment.note = 'unavailable';
-      attachment.unavailableReason =
-        read.refused === 'too-large'
-          ? `The picture is larger than ${MAX_PICTURE_BYTES / 1024 / 1024} MB`
-          : 'images.openai.com did not return a picture';
+      attachment.unavailableReason = this.visualReasons.refused(read.refused);
       return 0;
     }
     if (read.blob.size * BASE64_GROWTH > room) return asLink();
@@ -628,6 +659,7 @@ export async function drawingSource(
   ref: { svg: string; source: string; sourceOnly?: true },
   colors: DrawingColors,
   room: number,
+  reasons: VisualReasons = ENGLISH_VISUAL_REASONS,
 ): Promise<number> {
   if (!ref.sourceOnly && room > 0) {
     try {
@@ -646,7 +678,7 @@ export async function drawingSource(
   const size = JSON.stringify(ref.source).length;
   if (size > room) {
     attachment.note = 'unavailable';
-    attachment.unavailableReason = 'The chat carries too much data already';
+    attachment.unavailableReason = reasons.noRoom;
     return 0;
   }
   attachment.source = { kind: 'text', text: ref.source, mime: 'text/plain' };
