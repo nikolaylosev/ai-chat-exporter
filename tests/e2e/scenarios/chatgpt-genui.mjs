@@ -69,12 +69,15 @@ function corpusChat(id) {
     ),
     ...corpus.code.map((c) => read(c.file)),
     [
+      // In a gallery: what it holds must stay when its own tags go.
+      '<ImageGallery columns={2}>',
       'Two dogs:',
       '<AsyncImage ref="turn900image0" aspectRatio="3:4"/>',
       'And another:',
       '<AsyncImage ref="turn900image1" aspectRatio="3:4"/>',
       'Not a dog:',
       '<AsyncImage ref="turn900image2" aspectRatio="3:4"/>',
+      '</ImageGallery>',
       'The end.',
     ].join('\n\n'),
   ];

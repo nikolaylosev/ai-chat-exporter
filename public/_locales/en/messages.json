@@ -1083,6 +1083,9 @@
   "failNotPicture": {
     "message": "images.openai.com did not return a picture"
   },
+  "failChatTooLarge": {
+    "message": "the chat carries too much data already"
+  },
   "mdOtherBranches": {
     "message": "Other branches"
   },

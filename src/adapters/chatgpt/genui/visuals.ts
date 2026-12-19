@@ -133,11 +133,12 @@ const INSIDE_SVG = /<!--|<!\[CDATA\[|<\/svg\s*>|<svg(?=[\s/>])|<[A-Za-z]|\{/g;
  * A JSX component tag that shows pictures: `<AsyncImage …/>`, `<ImageGallery …/>`,
  * `<Image …/>`, a capitalised name containing `Image`. Its attributes (group 2)
  * may be quoted strings or `{…}` expressions, either of which can hold a `>`.
- * A self-closing tag ends at its `/>`; any other runs to its own closing tag,
- * so a self-closing tag can never swallow the text up to a later one.
+ * One tag at a time, opening, self-closing or closing (`</ImageGallery>`,
+ * group 1): what a pair holds, such as a gallery's captions and the image tags
+ * inside it, is text of the reply and stays.
  */
 const PICTURE_TAG =
-  /<((?=[A-Z])[A-Za-z]*Image[A-Za-z]*)\b((?:[^>"{]|"[^"]*"|\{[^}]*\})*?)(?:\/>|>(?:[\s\S]*?<\/\1>)?)/g;
+  /<(\/?)(?=[A-Z])[A-Za-z]*Image[A-Za-z]*\b((?:[^<>"{]|"[^"]*"|\{[^}]*\})*?)\/?>/g;
 
 /**
  * The `ref` of an image component, `ref="turn773278image0"` (or as a JSX
@@ -252,6 +253,38 @@ export function genuiPictures(genui: RawGenui | null | undefined): GenuiPictures
     );
   }
   return out;
+}
+
+/**
+ * The entries with repeats told apart from new ones. ChatGPT keeps one
+ * component result per image tag, so a picture shown twice is listed twice:
+ * `same` gives each entry the first one with the same search result (`refs`)
+ * or the same address, which is the one saved and linked. A picture wins over
+ * a link to its original. `byRef` finds an entry by the name image tags use.
+ */
+function uniqueSlots(slots: PictureSlot[]): {
+  same: Map<PictureSlot, PictureSlot>;
+  byRef: Map<string, PictureSlot>;
+} {
+  const byRef = new Map<string, PictureSlot>();
+  const byAddress = new Map<string, PictureSlot>();
+  const firsts = new Map<PictureSlot, PictureSlot>();
+  for (const kind of ['picture', 'link', 'none'] as const) {
+    for (const slot of slots) {
+      if (slot.kind !== kind) continue;
+      const address =
+        slot.kind === 'picture' ? slot.picture.url : slot.kind === 'link' ? slot.markdown : null;
+      const first =
+        slot.refs.map((ref) => byRef.get(ref)).find(Boolean) ??
+        (address ? byAddress.get(address) : undefined) ??
+        slot;
+      firsts.set(slot, first);
+      for (const ref of slot.refs) if (!byRef.has(ref)) byRef.set(ref, first);
+      if (address && !byAddress.has(address)) byAddress.set(address, first);
+    }
+  }
+  // In the order the reply listed them, which numbers the files.
+  return { same: new Map(slots.map((slot) => [slot, firsts.get(slot) ?? slot])), byRef };
 }
 
 /** Where a tag ends (just after its `>`, and whether it closed itself with `/>`), or how scanning goes on. */
@@ -386,7 +419,8 @@ interface Edit {
  * `previews` is on (a generative-UI reply). `labels` are the words it writes.
  * Each picture goes where the image component that names it stood: by
  * `ref`, or by `index={n}` when the reply has a single list; pictures that
- * cannot be placed that way go after the reply, so none is lost.
+ * cannot be placed that way go after the reply, so none is lost. A picture
+ * the search results list more than once is one file, wherever it is shown.
  */
 export function extractGenuiVisuals(
   markup: string,
@@ -455,8 +489,9 @@ export function extractGenuiVisuals(
 
   // Pictures: each at its own image component when that can be told, the rest after the reply.
   const { groups } = genuiPictures(genui);
+  const { same, byRef } = uniqueSlots(groups.flat());
   const keys = new Map<GenuiPicture, string>();
-  for (const slot of groups.flat())
+  for (const slot of new Set(same.values()))
     if (slot.kind === 'picture') keys.set(slot.picture, add(slot.picture));
   /** The markdown a slot shows as: its saved picture, its link, or nothing. */
   const shown = (slot: PictureSlot) =>
@@ -465,28 +500,28 @@ export function extractGenuiVisuals(
       : slot.kind === 'link'
         ? slot.markdown
         : '';
-  /** Each search result's entry, by the name the image tags use for it. */
-  const byRef = new Map<string, PictureSlot>();
-  for (const slot of groups.flat())
-    for (const ref of slot.refs) if (!byRef.has(ref)) byRef.set(ref, slot);
   // `index` alone does not say which list it means, so it is used only when there is one.
   const indexed = groups.length === 1 ? (groups[0] ?? []) : [];
   const placed = new Set<PictureSlot>();
   const pictureCode = codeRanges(text);
-  text = text.replace(PICTURE_TAG, (tag: string, _name: string, attrs: string, offset: number) => {
-    if (inCode(pictureCode, offset) || !groups.length) return tag;
-    const ref = PICTURE_REF.exec(attrs);
-    const slot = ref
-      ? byRef.get(ref[1] ?? ref[2] ?? '')
-      : indexed[Number(PICTURE_INDEX.exec(attrs)?.[1])];
-    if (!slot) return '';
-    // The same entry shown twice links to the same file twice.
-    placed.add(slot);
-    const markdown = shown(slot);
-    return markdown ? `\n\n${markdown}\n\n` : '';
-  });
-  const rest = groups
-    .flat()
+  text = text.replace(
+    PICTURE_TAG,
+    (tag: string, closing: string, attrs: string, offset: number) => {
+      if (inCode(pictureCode, offset) || !groups.length) return tag;
+      if (closing) return '';
+      const ref = PICTURE_REF.exec(attrs);
+      const named = ref
+        ? byRef.get(ref[1] ?? ref[2] ?? '')
+        : indexed[Number(PICTURE_INDEX.exec(attrs)?.[1])];
+      const slot = named && same.get(named);
+      if (!slot) return '';
+      // The same entry shown twice links to the same file twice.
+      placed.add(slot);
+      const markdown = shown(slot);
+      return markdown ? `\n\n${markdown}\n\n` : '';
+    },
+  );
+  const rest = [...new Set(same.values())]
     .filter((slot) => !placed.has(slot))
     .map(shown)
     .filter(Boolean);

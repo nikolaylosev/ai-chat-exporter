@@ -30,6 +30,10 @@ if (!window.__aiChatExporterChatgptAlive?.()) {
         preview: t('mdSvgPreview'),
         svgPreview: t('mdSvgPreviewAlt'),
       },
+      visualReasons: {
+        refused: (refusal) => t(refusal === 'too-large' ? 'failPictureTooLarge' : 'failNotPicture'),
+        noRoom: t('failChatTooLarge'),
+      },
     },
   );
 
