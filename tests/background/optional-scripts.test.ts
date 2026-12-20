@@ -4,18 +4,23 @@ type Script = chrome.scripting.RegisteredContentScript;
 
 /**
  * chrome.permissions and chrome.scripting, as far as the registration uses them.
- * `allowed` is the access to DeepSeek's sites; Qwen's is given with `grantQwen`.
+ * `allowed` is the access to DeepSeek's sites; Qwen's is given with `grantQwen`,
+ * Alice AI's with `grantAlice`.
  */
 function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Script[] }) {
   let scripts = registered.map((s) => ({ ...s }));
   const onAdded: ((p: chrome.permissions.Permissions) => void)[] = [];
   const onRemoved: (() => void)[] = [];
   const injected: [number, string][] = [];
-  const state = { allowed, qwen: false };
+  const state = { allowed, qwen: false, alice: false };
   vi.stubGlobal('chrome', {
     permissions: {
       contains: ({ origins = [] }: chrome.permissions.Permissions) =>
-        Promise.resolve(origins.every((o) => (o.includes('qwen') ? state.qwen : state.allowed))),
+        Promise.resolve(
+          origins.every((o) =>
+            o.includes('qwen') ? state.qwen : o.includes('alice') ? state.alice : state.allowed,
+          ),
+        ),
       onAdded: { addListener: (l: (p: chrome.permissions.Permissions) => void) => onAdded.push(l) },
       onRemoved: { addListener: (l: () => void) => onRemoved.push(l) },
     },
@@ -43,7 +48,9 @@ function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Scr
             ? [{ id: 5 }, { id: 6 }]
             : url === 'https://chat.qwen.ai/*'
               ? [{ id: 7 }]
-              : [],
+              : url === 'https://alice.yandex.ru/*'
+                ? [{ id: 8 }]
+                : [],
         ),
     },
   });
@@ -61,6 +68,10 @@ function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Scr
     grantQwen: () => {
       state.qwen = true;
       onAdded.forEach((l) => l({ origins: ['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*'] }));
+    },
+    grantAlice: () => {
+      state.alice = true;
+      onAdded.forEach((l) => l({ origins: ['https://alice.yandex.ru/*'] }));
     },
     revoke: () => {
       state.allowed = false;
@@ -119,6 +130,18 @@ describe('optional content scripts', () => {
         js: ['assets/qwen.ts-loader.js'],
         runAt: 'document_idle',
       },
+    ]);
+  });
+
+  it("registers Alice AI's script on its own access", async () => {
+    const chrome = stub({ allowed: false });
+    const { watchOptionalAccess, syncOptionalScripts } = await load();
+    watchOptionalAccess(chrome.inject);
+    await syncOptionalScripts();
+    chrome.grantAlice();
+    await vi.waitFor(() => expect(chrome.injected).toEqual([[8, 'alice']]));
+    expect(chrome.scripts().map((s) => [s.id, s.matches])).toEqual([
+      ['alice', ['https://alice.yandex.ru/*']],
     ]);
   });
 

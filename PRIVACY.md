@@ -1,6 +1,6 @@
 # Privacy policy
 
-CodingCat AI Chat Exporter is a Chrome extension that saves your conversations from claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com and chat.qwen.ai to your own computer. This policy says what it does with your data. In short: everything stays on your computer.
+CodingCat AI Chat Exporter is a Chrome extension that saves your conversations from claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai and alice.yandex.ru to your own computer. This policy says what it does with your data. In short: everything stays on your computer.
 
 ## What the extension reads
 

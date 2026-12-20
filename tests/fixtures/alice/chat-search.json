@@ -1,0 +1,103 @@
+{
+  "dialog": {
+    "dialog_id": "00000000-0000-4000-8000-0000000000a1",
+    "creation_ts_ms": "1797775000000",
+    "title": "Последняя версия Python",
+    "last_update_ts_ms": "1797775060001",
+    "alice_2_settings": {
+      "mode": "Pro"
+    },
+    "dialog_type": "DEDICATED_CHAT",
+    "dialog_state": "COMMON",
+    "last_read_ts_ms": "1797775009000",
+    "original_title": "Какая сейчас последняя версия Python?",
+    "hide_ts_ms": "1805551000000",
+    "expire_ts_ms": "1805637400000"
+  },
+  "messages": [
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a1",
+      "ts_ms": "1797775000000",
+      "history_message_id": "00000000-0000-4000-8000-0000000000b1",
+      "content": {
+        "request": {
+          "request_text": "Какая сейчас последняя версия Python?"
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b1",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    },
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a1",
+      "ts_ms": "1797775000001",
+      "history_message_id": "00000000-00000000-00000000-000000c1",
+      "content": {
+        "response": {
+          "plain_response_text": "Последняя версия.",
+          "cards": [
+            {
+              "card_id": "futuris_status_artifact",
+              "neuro_structured_blocks_card": {
+                "plain_text": "Последняя версия.",
+                "json_structured_data": "{\"BlocksData\": [{\"Id\": \"Root\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSteps_1\", \"Section_1\", \"ReasoningSteps_2\"]}}, {\"Id\": \"ReasoningSteps_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSummary_1\", \"ReasoningSummary_2\", \"ReasoningSummary_3\", \"ReasoningSummary_4\", \"ReasoningSummary_5\"]}, \"MetaTags\": [\"ReasoningTag\"]}, {\"Id\": \"ReasoningSummary_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"Title\": \"Ищу версию\"}}, {\"Id\": \"ReasoningSummary_2\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"Content\": \"Нужна свежая информация с сайта.\"}}, {\"Id\": \"ReasoningSummary_3\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"ToolTitle\": \"Ищу релиз Python\", \"ToolType\": \"Web\"}}, {\"Id\": \"ReasoningSummary_4\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"ToolSources\": [\"https://example.com/wiki/Python_(language)\", \"https://www.python.org/downloads/\", \"https://example.org/no-title\"]}}, {\"Id\": \"ReasoningSummary_5\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"ToolTitle\": \"Считаю дни\", \"ToolType\": \"Python\"}}, {\"Id\": \"Section_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"Section_1_1\"]}}, {\"Id\": \"Section_1_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"Markdown\", \"Markdown\": {\"TargetMarkdownText\": \"Последняя версия — **3.15.3** [```7```](https://www.python.org/downloads/).\\n\\n| Параметр | Значение |\\n|---|---|\\n| Версия | 3.15.3 |\\n\\nИсточники:\\n- [Python](https://example.com/wiki/Python_(language)) [```1```](https://example.com/wiki/Python_(language))\"}}, {\"Id\": \"ReasoningSteps_2\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"MetaTags\": [\"ReasoningTag\"]}], \"TreeHierarchyRepresentation\": {\"Id\": \"Root\", \"Children\": []}}",
+                "json_rephrase_items": "[]",
+                "json_source_data": "[{\"Num\": 1, \"FullUrl\": \"https://example.com/wiki/Python_(language)\", \"ForcedShortUrl\": \"example.com\", \"DocumentTitle\": \"Python [language]\", \"SearchedIn\": [0], \"Description\": \"\"}, {\"Num\": 7, \"FullUrl\": \"https://www.python.org/downloads/\", \"ForcedShortUrl\": \"python.org\", \"DocumentTitle\": \"Download Python | Python.org\", \"SearchedIn\": [1], \"Description\": \"The official home\"}]"
+              }
+            }
+          ],
+          "request_annotation": {}
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b1",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    },
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a1",
+      "ts_ms": "1797775060000",
+      "history_message_id": "00000000-0000-4000-8000-0000000000b2",
+      "content": {
+        "request": {
+          "request_text": "Дай формулу площади круга и код."
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b2",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    },
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a1",
+      "ts_ms": "1797775060001",
+      "history_message_id": "00000000-00000000-00000000-000000c2",
+      "content": {
+        "response": {
+          "plain_response_text": "Формула.",
+          "cards": [
+            {
+              "card_id": "futuris_status_artifact",
+              "neuro_structured_blocks_card": {
+                "plain_text": "Формула.",
+                "json_structured_data": "{\"BlocksData\": [{\"Id\": \"Root\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSteps_1\", \"Section_1\", \"ReasoningSteps_2\"]}}, {\"Id\": \"ReasoningSteps_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSummary_1\"]}, \"MetaTags\": [\"ReasoningTag\"]}, {\"Id\": \"ReasoningSummary_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"Title\": \"Пишу формулу\"}}, {\"Id\": \"Section_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"Section_1_1\"]}}, {\"Id\": \"Section_1_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"Markdown\", \"Markdown\": {\"TargetMarkdownText\": \"Площадь:\\n\\n\\\\[\\nS = \\\\pi r^2\\n\\\\]\\n\\nгде \\\\(r\\\\) — радиус, а `\\\\(x\\\\)` — код.\\n\\n```python\\nprint(\\\"\\\\(r\\\\)\\\")  # [```7```](https://example.com/)\\n```\"}}, {\"Id\": \"ReasoningSteps_2\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"MetaTags\": [\"ReasoningTag\"]}], \"TreeHierarchyRepresentation\": {\"Id\": \"Root\", \"Children\": []}}",
+                "json_rephrase_items": "[]",
+                "json_source_data": "[]"
+              }
+            }
+          ],
+          "request_annotation": {}
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b2",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    }
+  ]
+}
