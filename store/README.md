@@ -79,7 +79,7 @@ The same package as for Chrome: Edge takes a Chrome Manifest V3 extension as it 
 
 **Notes for certification:**
 
-> The extension saves the user's own conversations from AI chat services to their computer. To test it, sign in to any of the supported chat sites (a free account works, for example on claude.ai or chatgpt.com), open a conversation, click the extension's toolbar icon and choose "Save this chat": a .zip with the conversation as a Markdown note and its files goes into Downloads. "Choose chats…" in the same popup opens the export page for many chats at once. DeepSeek and Qwen are optional: their sites are read only after "Allow access" in the popup. The extension has no server, account or remote code; the source is at https://github.com/nikolaylosev/ai-chat-exporter.
+> The extension saves the user's own conversations from AI chat services to their computer. To test it, sign in to any of the supported chat sites (a free account works, for example on claude.ai or chatgpt.com), open a conversation, click the extension's toolbar icon and choose "Save this chat": a .zip with the conversation as a Markdown note and its files goes into Downloads. "Choose chats…" in the same popup opens the export page for many chats at once. DeepSeek, Qwen and Alice AI are optional: their sites are read only after "Allow access" in the popup. The extension has no server, account or remote code; the source is at https://github.com/nikolaylosev/ai-chat-exporter.
 
 ## Opera add-ons
 
