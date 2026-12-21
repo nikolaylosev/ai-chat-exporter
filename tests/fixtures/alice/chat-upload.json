@@ -1,0 +1,80 @@
+{
+  "dialog": {
+    "dialog_id": "00000000-0000-4000-8000-0000000000a3",
+    "creation_ts_ms": "1797775200000",
+    "title": "Файл и картинка",
+    "last_update_ts_ms": "1797775200001",
+    "alice_2_settings": {
+      "mode": "Pro"
+    },
+    "dialog_type": "DEDICATED_CHAT",
+    "dialog_state": "COMMON",
+    "last_read_ts_ms": "1797775209000",
+    "original_title": "Файл и картинка",
+    "hide_ts_ms": "1805551200000",
+    "expire_ts_ms": "1805637600000"
+  },
+  "messages": [
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a3",
+      "ts_ms": "1797775200000",
+      "history_message_id": "00000000-0000-4000-8000-0000000000b4",
+      "content": {
+        "request": {
+          "request_text": "Что в файле и на картинке?",
+          "attached_files": [
+            {
+              "title": "test-note.txt",
+              "guid": "00000000-00000000-00000000-000000e2",
+              "preview_url": "https://yastatic.net/s3/web-alice/public/file-icons/doc.svg",
+              "size_bytes": "134",
+              "mime_type": "text/plain",
+              "file_extension": "txt"
+            },
+            {
+              "title": "red-circle.png",
+              "guid": "00000000-00000000-00000000-000000e3",
+              "preview_url": "https://alice.yandex.ru/rpc/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e3",
+              "size_bytes": "934",
+              "mime_type": "image/png",
+              "file_extension": "png",
+              "relative_preview_path": "/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e3"
+            }
+          ]
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b4",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    },
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a3",
+      "ts_ms": "1797775200001",
+      "history_message_id": "00000000-00000000-00000000-000000c4",
+      "content": {
+        "response": {
+          "plain_response_text": "Три строки и красный круг.",
+          "cards": [
+            {
+              "card_id": "futuris_status_artifact",
+              "neuro_structured_blocks_card": {
+                "plain_text": "Три строки и красный круг.",
+                "json_structured_data": "{\"BlocksData\": [{\"Id\": \"Root\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSteps_1\", \"Section_1\", \"ReasoningSteps_2\"]}}, {\"Id\": \"ReasoningSteps_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"MetaTags\": [\"ReasoningTag\"]}, {\"Id\": \"Section_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"Section_1_1\"]}}, {\"Id\": \"Section_1_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"Markdown\", \"Markdown\": {\"TargetMarkdownText\": \"Три строки и красный круг.\"}}, {\"Id\": \"ReasoningSteps_2\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"MetaTags\": [\"ReasoningTag\"]}], \"TreeHierarchyRepresentation\": {\"Id\": \"Root\", \"Children\": []}}",
+                "json_rephrase_items": "[]",
+                "json_source_data": "[]"
+              }
+            }
+          ],
+          "request_annotation": {}
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b4",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    }
+  ]
+}

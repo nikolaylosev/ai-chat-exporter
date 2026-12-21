@@ -93,7 +93,13 @@ export default defineManifest({
   ],
   // The parts the registered content scripts import, readable on those platforms only.
   web_accessible_resources: [
-    defineDynamicResource({ matches: ['https://chat.deepseek.com/*', 'https://chat.qwen.ai/*'] }),
+    defineDynamicResource({
+      matches: [
+        'https://chat.deepseek.com/*',
+        'https://chat.qwen.ai/*',
+        'https://alice.yandex.ru/*',
+      ],
+    }),
   ],
   commands: {
     'export-current-chat': {

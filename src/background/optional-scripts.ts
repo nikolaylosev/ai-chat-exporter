@@ -1,3 +1,4 @@
+import aliceScript from '../content/alice.ts?script';
 import deepseekScript from '../content/deepseek.ts?script';
 import qwenScript from '../content/qwen.ts?script';
 import { log } from '../shared/logger';
@@ -25,6 +26,7 @@ const script = (
 const SCRIPTS: Partial<Record<Platform, chrome.scripting.RegisteredContentScript>> = {
   deepseek: script(deepseekScript, 'deepseek', 'https://chat.deepseek.com/*'),
   qwen: script(qwenScript, 'qwen', 'https://chat.qwen.ai/*'),
+  alice: script(aliceScript, 'alice', 'https://alice.yandex.ru/*'),
 };
 
 /** The platform's registered script files, when it has one. */

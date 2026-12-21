@@ -574,3 +574,69 @@ export function qwenChats(names) {
   }
   return out;
 }
+
+/**
+ * alice.yandex.ru: the list, chats and pictures under /rpc/. An answer comes with
+ * its blocks only to a client that says it can read them.
+ */
+export function fakeAlice({ chats = [], files = {} } = {}) {
+  const state = { badHeaders: 0, withoutBlocks: 0, fileRequests: [], otherHosts: 0 };
+  const handler = async (req, res, url) => {
+    if (url.hostname !== 'alice.yandex.ru') {
+      state.otherHosts++;
+      res.writeHead(404);
+      return res.end();
+    }
+    if (!url.pathname.startsWith('/rpc/')) {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      return res.end('<!doctype html><title>Alice AI</title><p>stand');
+    }
+    const path = url.pathname.slice('/rpc/'.length);
+    if (path === 'gproxy/get_preview_url') {
+      const guid = url.searchParams.get('FileGuid');
+      state.fileRequests.push(guid);
+      const body = files[guid];
+      res.writeHead(body ? 200 : 404, { 'content-type': 'image/jpeg' });
+      return res.end(body);
+    }
+    if (!req.headers['x-ya-app-id'] || !req.headers['x-ya-uuid']) {
+      state.badHeaders++;
+      res.writeHead(400);
+      return res.end('{}');
+    }
+    let text = '';
+    for await (const part of req) text += part;
+    const body = JSON.parse(text);
+    const chat = (id) => chats.find((c) => c.dialog.dialog_id === id);
+    if (path === 'get_alice_state') {
+      return json(res, { FeaturesLimiterCanPassResponses: [{ user_class: 'UC_LOGIN' }] });
+    }
+    if (path === 'dialog/list') {
+      const from = Number(body.continuation_token ?? '0');
+      return json(res, {
+        objects: chats.slice(from, from + 2).map(({ dialog }) => ({ dialog })),
+        ...(from + 2 < chats.length ? { continuation_token: String(from + 2) } : {}),
+      });
+    }
+    if (path === 'dialog/get_objects') {
+      return json(res, { objects: [{ dialog: chat(body.object_ids[0].dialog_id)?.dialog }] });
+    }
+    if (path === 'dialog/read_dialog') {
+      if (!req.headers['x-ya-supported-features']?.includes('supports_bso_answer')) {
+        state.withoutBlocks++;
+      }
+      const all = chat(body.dialog_id)?.messages ?? [];
+      const last = all.findIndex((m) => m.history_message_id === body.last_history_message_id);
+      const messages = (last < 0 ? all : all.slice(0, last)).slice(-2);
+      return json(res, messages.length ? { messages } : {});
+    }
+    res.writeHead(404);
+    res.end('{}');
+  };
+  return { hosts: ['alice.yandex.ru', 'rpc.alice.yandex.ru'], handler, state };
+}
+
+/** The Alice AI fixture chats. */
+export function aliceChats(names) {
+  return names.map((name) => fixture('alice', `chat-${name}.json`));
+}

@@ -1,0 +1,71 @@
+{
+  "dialog": {
+    "dialog_id": "00000000-0000-4000-8000-0000000000a2",
+    "creation_ts_ms": "1797775100000",
+    "title": "Рыжий кот за ноутбуком",
+    "last_update_ts_ms": "1797775100001",
+    "alice_2_settings": {
+      "mode": "Pro"
+    },
+    "dialog_type": "DEDICATED_CHAT",
+    "dialog_state": "COMMON",
+    "last_read_ts_ms": "1797775109000",
+    "original_title": "Рыжий кот за ноутбуком",
+    "hide_ts_ms": "1805551100000",
+    "expire_ts_ms": "1805637500000"
+  },
+  "messages": [
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a2",
+      "ts_ms": "1797775100000",
+      "history_message_id": "00000000-0000-4000-8000-0000000000b3",
+      "content": {
+        "request": {
+          "request_text": "Нарисуй рыжего кота за ноутбуком"
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b3",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    },
+    {
+      "dialog_id": "00000000-0000-4000-8000-0000000000a2",
+      "ts_ms": "1797775100001",
+      "history_message_id": "00000000-00000000-00000000-000000c3",
+      "content": {
+        "response": {
+          "plain_response_text": "Готово, рыжий кот:\n\n",
+          "cards": [
+            {
+              "card_id": "futuris_status_artifact",
+              "neuro_structured_blocks_card": {
+                "plain_text": "Готово, рыжий кот:\n\n",
+                "json_structured_data": "{\"BlocksData\": [{\"Id\": \"Root\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSteps_1\", \"Section_1\", \"ReasoningSteps_2\"]}}, {\"Id\": \"ReasoningSteps_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"ReasoningSummary_1\"]}, \"MetaTags\": [\"ReasoningTag\"]}, {\"Id\": \"ReasoningSummary_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ReasoningSummary\", \"MetaTags\": [\"ReasoningTag\"], \"ReasoningSummary\": {\"ToolTitle\": \"Создаю изображение кота\", \"ToolType\": \"Image\"}}, {\"Id\": \"Section_1\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"CompositionInfo\": {\"ChildIds\": [\"Section_1_1\", \"Section_1_ImageGallery_2\", \"Section_1_3\"]}}, {\"Id\": \"Section_1_1\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"Markdown\", \"Markdown\": {\"TargetMarkdownText\": \"Готово, рыжий кот:\\n\\n\"}}, {\"Id\": \"Section_1_ImageGallery_2\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"ImageGallery\", \"ImageGallery\": {\"Images\": [{\"ContentUrl\": \"https://rpc.alice.yandex.ru/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e1\", \"ImgOrigWidth\": 1024, \"ImgOrigHeight\": 1024, \"RawTitle\": \"00000000fc7f11f1_1.jpeg\", \"BigThmbHref\": \"https://rpc.alice.yandex.ru/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e1\", \"ImgHref\": \"https://rpc.alice.yandex.ru/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e1\", \"ThmbHref\": \"https://rpc.alice.yandex.ru/gproxy/get_preview_url?FileGuid=00000000-00000000-00000000-000000e1\", \"IsGenerated\": true}], \"ViewType\": \"ArtSquare\", \"RephraseQuery\": \"flat cat\"}}, {\"Id\": \"Section_1_3\", \"IsFinalState\": true, \"MetaType\": \"Leaf\", \"ContentType\": \"Markdown\", \"Markdown\": {\"TargetMarkdownText\": \"Нужен другой цвет?\"}}, {\"Id\": \"ReasoningSteps_2\", \"IsFinalState\": true, \"LastUpdatedStreamingRevision\": \"0\", \"MetaType\": \"Compositional\", \"ContentType\": \"VerticalComposition\", \"MetaTags\": [\"ReasoningTag\"]}], \"TreeHierarchyRepresentation\": {\"Id\": \"Root\", \"Children\": []}}",
+                "json_rephrase_items": "[]",
+                "json_source_data": "[]"
+              }
+            },
+            {
+              "card_id": "futuris_ad_only_1",
+              "dont_add_to_chat_history": true,
+              "rich_uicard": {
+                "uicomponent_name": "futuris_ad_only",
+                "data": {
+                  "json_data": "{\"title\": \"РЕКЛАМА\", \"url\": \"https://ads.example.com/\"}"
+                }
+              }
+            }
+          ],
+          "request_annotation": {}
+        }
+      },
+      "request_id": "00000000-0000-4000-8000-0000000000b3",
+      "effective_settings": {
+        "mode": "External",
+        "preset": "agents_RnServiceAliceExpert"
+      }
+    }
+  ]
+}

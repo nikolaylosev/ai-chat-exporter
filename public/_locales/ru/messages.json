@@ -18,7 +18,7 @@
     "message": "Блокнот без названия"
   },
   "popupUnsupported": {
-    "message": "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com или chat.qwen.ai, чтобы сохранить его."
+    "message": "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai или alice.yandex.ru, чтобы сохранить его."
   },
   "popupDetected": {
     "message": "Открыт чат $ARG1$.",
@@ -825,7 +825,7 @@
     }
   },
   "error_unsupported_page": {
-    "message": "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek или Qwen."
+    "message": "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen или Алисы AI."
   },
   "error_tab_not_loaded": {
     "message": "Сайт не открылся в фоновой вкладке. Откройте его во вкладке, дождитесь загрузки и повторите."

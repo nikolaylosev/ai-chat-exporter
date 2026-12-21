@@ -4,7 +4,7 @@ What the extension saves now, what comes next, and in what order. Written on 202
 
 ## 1. What it does now
 
-- **Platforms:** Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen.
+- **Platforms:** Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Alice AI (chats only).
 - **Projects:** Claude, ChatGPT, Grok, Qwen. Gemini notebooks with their chats. Grok Bot conversations.
 - **Note formats:** Markdown, HTML, JSON, Word (.docx).
 - **Where it saves:** Downloads (as one .zip), a folder the user chose, an Obsidian vault (as a folder or through the Local REST API plugin).
@@ -13,17 +13,16 @@ What the extension saves now, what comes next, and in what order. Written on 202
 
 ## 2. New platforms
 
-Each new platform is added as an optional host (`shared/optional-hosts.ts`), like DeepSeek and Qwen. A new required host would turn the extension off for every current user until they accept the new access.
+Each new platform is added as an optional host (`shared/optional-hosts.ts`), like DeepSeek, Qwen and Alice AI. A new required host would turn the extension off for every current user until they accept the new access.
 
 ### First
 
-| #   | Platform          | Site                  | Why                                                                                                       | What to save                                                                     |
-| --- | ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 1   | Alice AI          | alice.yandex.ru       | The most used AI service in Russia: 59 million people, 48% of the population (Mediascope, September 2026) | Chats, uploads, generated images. Check whether chats are also kept on yandex.ru |
-| 2   | GigaChat          | giga.chat             | Third in Russia after Alice AI and DeepSeek (Mediascope, September 2026)                                  | Chats, files, generated images, reasoning, web search, code it ran, memory       |
-| 3   | Perplexity        | perplexity.ai         | Third or fourth in the world by referrals to websites (Statcounter, 2026)                                 | Threads with their sources and citations, Spaces (as projects), uploads, images  |
-| 4   | Mistral Le Chat   | chat.mistral.ai       | A European service with projects, libraries and memory; built much like Claude                            | Chats, projects with files, libraries, deep research reports, images             |
-| 5   | Microsoft Copilot | copilot.microsoft.com | Worldwide usually right after Perplexity (Statcounter, 2026)                                              | Chats, uploads, generated images, pages                                          |
+| #   | Platform          | Site                  | Why                                                                            | What to save                                                                    |
+| --- | ----------------- | --------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| 2   | GigaChat          | giga.chat             | Third in Russia after Alice AI and DeepSeek (Mediascope, September 2026)       | Chats, files, generated images, reasoning, web search, code it ran, memory      |
+| 3   | Perplexity        | perplexity.ai         | Third or fourth in the world by referrals to websites (Statcounter, 2026)      | Threads with their sources and citations, Spaces (as projects), uploads, images |
+| 4   | Mistral Le Chat   | chat.mistral.ai       | A European service with projects, libraries and memory; built much like Claude | Chats, projects with files, libraries, deep research reports, images            |
+| 5   | Microsoft Copilot | copilot.microsoft.com | Worldwide usually right after Perplexity (Statcounter, 2026)                   | Chats, uploads, generated images, pages                                         |
 
 ### Second: China
 
@@ -57,6 +56,7 @@ The sites are the last known ones. The real hosts, file hosts included, are take
 | 19  | Grok inside x.com  | Grok     | Its chats were not visible on grok.com during discovery                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 20  | Google AI Studio   | Google   | aistudio.google.com keeps a history of prompts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 21  | NotebookLM sources | Google   | The sources of Gemini notebooks live in NotebookLM, and Gemini gives no download for them                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 26  | Projects           | Alice AI | In the web app's code (folders of type PROJECT, with files), but not offered to the account used for discovery. Also the main chat, which has no id                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ## 4. Features
 

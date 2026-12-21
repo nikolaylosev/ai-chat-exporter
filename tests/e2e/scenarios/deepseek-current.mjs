@@ -30,16 +30,17 @@ export default {
     });
     const stand = await startStand({ extDir, ...fake });
     try {
-      // DeepSeek and Qwen are allowed later, so their scripts are registered by the worker.
+      // DeepSeek, Qwen and Alice AI are allowed later, so their scripts are registered by the worker.
       const scripts = await waitFor(
         () =>
           stand.inExtension(
-            `chrome.scripting.getRegisteredContentScripts().then((s) => s.length >= 2 && s.map((c) => [c.id, c.matches.join()]))`,
+            `chrome.scripting.getRegisteredContentScripts().then((s) => s.length >= 3 && s.map((c) => [c.id, c.matches.join()]))`,
           ),
         10000,
         'the registered content script',
       );
       assert.deepEqual(scripts.sort(), [
+        ['alice', 'https://alice.yandex.ru/*'],
         ['deepseek', 'https://chat.deepseek.com/*'],
         ['qwen', 'https://chat.qwen.ai/*'],
       ]);

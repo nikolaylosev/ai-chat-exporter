@@ -1,6 +1,6 @@
 # Security policy
 
-The extension runs with your signed-in sessions on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com and chat.qwen.ai, so a flaw in it could expose your conversations. Please report one privately.
+The extension runs with your signed-in sessions on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai and alice.yandex.ru, so a flaw in it could expose your conversations. Please report one privately.
 
 ## Reporting a vulnerability
 

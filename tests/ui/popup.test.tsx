@@ -81,6 +81,19 @@ describe('popup on Qwen', () => {
   });
 });
 
+describe('popup on Alice AI', () => {
+  it('asks for access to one site, then saves the chat', async () => {
+    const url = 'https://alice.yandex.ru/chat/00000000-0000-4000-8000-0000000000a1/';
+    const { requested } = stubChrome({ activeTab: { id: 3, url }, granted: false });
+    render(<Popup />);
+    await screen.findByText('accessNeeded(Alice AI)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    const save = screen.getByRole<HTMLButtonElement>('button', { name: 'popupSaveChat' });
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    expect(requested).toEqual([['https://alice.yandex.ru/*']]);
+  });
+});
+
 describe('popup on a Gemini notebook', () => {
   it('offers to save the notebook with its chats', async () => {
     stubChrome({
