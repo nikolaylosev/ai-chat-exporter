@@ -69,7 +69,7 @@ The sites are the last known ones. The real hosts, file hosts included, are take
 
 ## 5. Store listing
 
-The Chrome Web Store refused three listings as keyword spam because of the list of services: in the summary and description, as a bare list, and as one line per service. Each new platform makes this more likely. Follow the rule in `store/README.md`: no list of services; a service is named only in the sentence about its feature, and the full list is on the project's page.
+The Chrome Web Store refused three listings as keyword spam because of the list of services: in the summary and description, as a bare list, and as one line per service. It later accepted the text with one line per service. Each new platform adds a line and makes a refusal more likely. Follow the rules in `store/README.md`: no service in the summary, and one line per service in the description that says what is saved from it.
 
 ## 6. How to add a platform
 
