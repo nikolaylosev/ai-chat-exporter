@@ -57,8 +57,9 @@ const BLOCKED = new Set([
  * The inherited methods an expression may call on an array, a string or a
  * number: ones that only read their value and make a new one. Nothing that
  * changes a value in place (`push`, `sort`, `splice`) and nothing that
- * allocates by a count it is given (`repeat`, `padStart`, `fill`). Own data,
- * such as an item, a `length` or `Math.PI`, is read without this list.
+ * allocates by a count it is given (`repeat`, `padStart`, `fill`). They can be
+ * called where they are read and nowhere else (`getProp`). Own data, such as
+ * an item, a `length` or `Math.PI`, is read without this list.
  */
 const METHODS = {
   array: new Set([
@@ -175,6 +176,8 @@ export function spend(budget: Budget, size = 0): void {
 /**
  * `Array.from` for one drawing: the length is charged to the budget before
  * anything is allocated, so `Array.from({length: 1e9})` is refused at once.
+ * The length is read once and that number is the one used: a `length` with its
+ * own `valueOf` could otherwise be charged as 1 and allocated as a billion.
  */
 export function boundedFrom(budget: Budget) {
   return (value: Value, map?: Value): Value[] => {
@@ -185,7 +188,9 @@ export function boundedFrom(budget: Budget) {
         : Number((value as { length?: unknown }).length ?? 0);
     if (!Number.isSafeInteger(length) || length < 0) throw new ExprError('Bad Array.from length');
     spend(budget, length);
-    const items = Array.from(value as ArrayLike<Value>);
+    const source: ArrayLike<Value> =
+      typeof value === 'string' || Array.isArray(value) ? value : { ...value, length };
+    const items = Array.from(source);
     if (map === undefined) return items;
     if (typeof map !== 'function') throw new ExprError('Array.from needs a function');
     return items.map((item, index) => (map as (v: Value, i: number) => Value)(item, index));
@@ -771,12 +776,21 @@ const known = (name: string, scope: Scope) =>
  * other inherited property, a blocked name, or a property of null or
  * undefined (unless the access was optional, which `chainLink` handles) is an
  * `ExprError`.
+ *
+ * One of the `METHODS` is given only to be called on the spot (`toCall`), never
+ * as a value. The built-in methods work on any object that has a `length`, so
+ * one stored in an object, `{ i: [].indexOf, length: 9e15 }`, would walk a
+ * length nobody was charged for, whether the template calls it or JavaScript
+ * does while converting the object (`valueOf`, `toString`, `toJSON`).
+ * `String.raw` walks the `length` of its argument the same way, so it is
+ * refused.
  */
-function getProp(obj: Value, key: Value): Value {
+function getProp(obj: Value, key: Value, toCall = false): Value {
   if (obj === null || obj === undefined)
     throw new ExprError(`Cannot read ${String(key)} of ${String(obj)}`);
   const name = String(key);
-  if (BLOCKED.has(name)) throw new ExprError(`Blocked property ${name}`);
+  if (BLOCKED.has(name) || (obj === String && name === 'raw'))
+    throw new ExprError(`Blocked property ${name}`);
   if (Object.prototype.hasOwnProperty.call(obj, name)) return (obj as Record<string, Value>)[name];
   const allowed = Array.isArray(obj)
     ? METHODS.array
@@ -785,7 +799,10 @@ function getProp(obj: Value, key: Value): Value {
       : typeof obj === 'number'
         ? METHODS.number
         : null;
-  if (allowed?.has(name)) return (obj as Record<string, Value>)[name];
+  if (allowed?.has(name)) {
+    if (!toCall) throw new ExprError(`The method ${name} can only be called`);
+    return (obj as Record<string, Value>)[name];
+  }
   // An inherited property that is not on the list is refused; one that does not exist is undefined, as in JavaScript.
   if (name in Object(obj)) throw new ExprError(`Unsupported property ${name}`);
   return undefined;
@@ -913,7 +930,7 @@ function chainLink(node: Node, scope: Scope, budget: Budget): Value {
     if (node.callee.type === 'member') {
       self = chainLink(node.callee.obj, scope, budget);
       if (self === SKIP || (node.callee.optional && isNullish(self))) return SKIP;
-      fn = getProp(self, evaluate(node.callee.prop, scope, budget));
+      fn = getProp(self, evaluate(node.callee.prop, scope, budget), true);
     } else {
       fn = chainLink(node.callee, scope, budget);
       if (fn === SKIP) return SKIP;
