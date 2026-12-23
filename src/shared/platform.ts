@@ -1,5 +1,13 @@
 export type Platform =
-  'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen' | 'alice' | 'gigachat';
+  | 'claude'
+  | 'gemini'
+  | 'grok'
+  | 'chatgpt'
+  | 'deepseek'
+  | 'qwen'
+  | 'alice'
+  | 'gigachat'
+  | 'perplexity';
 
 export const PLATFORM_LABEL: Record<Platform, string> = {
   claude: 'Claude',
@@ -10,6 +18,7 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
   qwen: 'Qwen',
   alice: 'Alice AI',
   gigachat: 'GigaChat',
+  perplexity: 'Perplexity',
 };
 
 const PLATFORM_HOSTS: Record<string, Platform> = {
@@ -21,6 +30,7 @@ const PLATFORM_HOSTS: Record<string, Platform> = {
   'chat.qwen.ai': 'qwen',
   'alice.yandex.ru': 'alice',
   'giga.chat': 'gigachat',
+  'www.perplexity.ai': 'perplexity',
 };
 
 export function detectPlatform(url: string | undefined): Platform | null {

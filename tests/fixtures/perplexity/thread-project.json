@@ -1,0 +1,104 @@
+{
+  "slug": "00000000-0000-4000-8000-0000000000a4",
+  "thread": {
+    "background_entries": [],
+    "entries": [
+      {
+        "backend_uuid": "00000000-0000-4000-8000-00000000401b",
+        "context_uuid": "00000000-0000-4000-8000-0000000000f0",
+        "uuid": "00000000-0000-4000-8000-000000000401",
+        "status": "COMPLETED",
+        "thread_title": "Test. Which planet is the largest in the Solar System?",
+        "display_model": "turbo",
+        "mode": "COPILOT",
+        "query_str": "Test. Which planet is the largest in the Solar System?",
+        "updated_datetime": "2026-12-23T13:38:00.000000+00:00",
+        "entry_created_datetime": "2026-12-23T13:38:00.000000+00:00",
+        "entry_updated_datetime": "2026-12-23T13:38:00.000000+00:00",
+        "blocks": [
+          {
+            "intended_usage": "plan",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [
+                {
+                  "id": "1",
+                  "description": "Searching",
+                  "final": false
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "ask_text",
+            "markdown_block": {
+              "progress": "DONE",
+              "chunks": [
+                "Jupiter is the largest planet in the Solar System.[1]"
+              ],
+              "chunk_starting_offset": 0,
+              "answer": "Jupiter is the largest planet in the Solar System.[1]"
+            }
+          },
+          {
+            "intended_usage": "pro_search_steps",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [],
+              "steps": [
+                {
+                  "uuid": "",
+                  "step_type": "INITIAL_QUERY",
+                  "initial_query_content": {
+                    "query": "Test. Which planet is the largest in the Solar System?"
+                  }
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "web_results",
+            "web_result_block": {
+              "progress": "DONE",
+              "web_results": [
+                {
+                  "name": "Jupiter - NASA Science",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://science.nasa.gov/jupiter/",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                }
+              ]
+            }
+          }
+        ],
+        "related_query_items": [
+          {
+            "text": "Next?",
+            "type": "DEFAULT"
+          }
+        ],
+        "featured_images": []
+      }
+    ],
+    "has_next_page": false,
+    "next_cursor": null,
+    "status": "success",
+    "thread_metadata": {
+      "title": "Test. Which planet is the largest in the Solar System?",
+      "created_at": "2026-12-23T13:38:00.000000",
+      "updated_at": "2026-12-23T13:38:20.000000",
+      "collection_info": {
+        "uuid": "00000000-0000-4000-8000-0000000000c1",
+        "title": "Test project",
+        "slug": "00000000-0000-4000-8000-0000000000c1",
+        "emoji": "1f4c1"
+      },
+      "mode": "t"
+    }
+  }
+}

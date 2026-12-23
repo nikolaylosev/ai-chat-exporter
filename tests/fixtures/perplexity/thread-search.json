@@ -1,0 +1,232 @@
+{
+  "slug": "00000000-0000-4000-8000-0000000000a1",
+  "thread": {
+    "background_entries": [],
+    "entries": [
+      {
+        "backend_uuid": "00000000-0000-4000-8000-00000000101b",
+        "context_uuid": "00000000-0000-4000-8000-0000000000f0",
+        "uuid": "00000000-0000-4000-8000-000000000101",
+        "status": "COMPLETED",
+        "thread_title": "Test. What is the latest stable version of Python?",
+        "display_model": "turbo",
+        "mode": "COPILOT",
+        "query_str": "Test. What is the latest stable version of Python?",
+        "updated_datetime": "2026-12-23T13:33:40.100000+00:00",
+        "entry_created_datetime": "2026-12-23T13:33:14.357134+00:00",
+        "entry_updated_datetime": "2026-12-23T13:33:14.357134+00:00",
+        "blocks": [
+          {
+            "intended_usage": "plan",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [
+                {
+                  "id": "1",
+                  "description": "Searching",
+                  "final": false
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "ask_text",
+            "markdown_block": {
+              "progress": "DONE",
+              "chunks": [
+                "The latest stable version is **Python 3.15.3**, released on December 8, 2026.[1][2]\n\n| Version | Status |\n|---|---|\n| 3.15 | Bugfix [1] |\n| 3.14 | Supported [2][3] |\n\nRun `python3 -c 'print([1][0])'` to check.\n\n```python\nitems = [1][0]\n```"
+              ],
+              "chunk_starting_offset": 0,
+              "answer": "The latest stable version is **Python 3.15.3**, released on December 8, 2026.[1][2]\n\n| Version | Status |\n|---|---|\n| 3.15 | Bugfix [1] |\n| 3.14 | Supported [2][3] |\n\nRun `python3 -c 'print([1][0])'` to check.\n\n```python\nitems = [1][0]\n```"
+            }
+          },
+          {
+            "intended_usage": "pro_search_steps",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [],
+              "steps": [
+                {
+                  "uuid": "",
+                  "step_type": "INITIAL_QUERY",
+                  "initial_query_content": {
+                    "query": "x"
+                  }
+                },
+                {
+                  "uuid": "",
+                  "step_type": "SEARCH_WEB",
+                  "search_web_content": {
+                    "queries": [
+                      {
+                        "engine": "web",
+                        "query": "latest Python version"
+                      },
+                      {
+                        "engine": "web",
+                        "query": "Python release schedule"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "web_results",
+            "web_result_block": {
+              "progress": "DONE",
+              "web_results": [
+                {
+                  "name": "Download Python | Python.org",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://www.python.org/downloads/",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                },
+                {
+                  "name": "Status of Python versions",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://devguide.python.org/versions/",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                },
+                {
+                  "name": "History of Python - Wikipedia",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://en.wikipedia.org/wiki/History_of_Python",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                }
+              ]
+            }
+          }
+        ],
+        "related_query_items": [
+          {
+            "text": "Next?",
+            "type": "DEFAULT"
+          }
+        ],
+        "featured_images": []
+      },
+      {
+        "backend_uuid": "00000000-0000-4000-8000-00000000102b",
+        "context_uuid": "00000000-0000-4000-8000-0000000000f0",
+        "uuid": "00000000-0000-4000-8000-000000000102",
+        "status": "COMPLETED",
+        "thread_title": "And which of them is no longer supported? Give the area of a circle too.",
+        "display_model": "turbo",
+        "mode": "COPILOT",
+        "query_str": "And which of them is no longer supported? Give the area of a circle too.",
+        "updated_datetime": "2026-12-23T13:34:00.100000+00:00",
+        "entry_created_datetime": "2026-12-23T13:34:00.100000+00:00",
+        "entry_updated_datetime": "2026-12-23T13:34:00.100000+00:00",
+        "blocks": [
+          {
+            "intended_usage": "plan",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [
+                {
+                  "id": "1",
+                  "description": "Searching",
+                  "final": false
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "ask_text",
+            "markdown_block": {
+              "progress": "DONE",
+              "chunks": [
+                "Python 3.10 reached its end of life.[3]\n\n## Area of a circle\n\n\\[ A = \\pi r^2 \\]\n\nHere \\(r\\) is the radius. A note [9] that cites nothing."
+              ],
+              "chunk_starting_offset": 0,
+              "answer": "Python 3.10 reached its end of life.[3]\n\n## Area of a circle\n\n\\[ A = \\pi r^2 \\]\n\nHere \\(r\\) is the radius. A note [9] that cites nothing."
+            }
+          },
+          {
+            "intended_usage": "pro_search_steps",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [],
+              "steps": [
+                {
+                  "uuid": "",
+                  "step_type": "INITIAL_QUERY",
+                  "initial_query_content": {
+                    "query": "And which of them is no longer supported? Give the area of a circle too."
+                  }
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "web_results",
+            "web_result_block": {
+              "progress": "DONE",
+              "web_results": [
+                {
+                  "name": "Download Python | Python.org",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://www.python.org/downloads/",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                },
+                {
+                  "name": "Status of Python versions",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://devguide.python.org/versions/",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                },
+                {
+                  "name": "History of Python - Wikipedia",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://en.wikipedia.org/wiki/History_of_Python",
+                  "is_attachment": false,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                }
+              ]
+            }
+          }
+        ],
+        "related_query_items": [
+          {
+            "text": "Next?",
+            "type": "DEFAULT"
+          }
+        ],
+        "featured_images": []
+      }
+    ],
+    "has_next_page": false,
+    "next_cursor": null,
+    "status": "success",
+    "thread_metadata": {
+      "title": "Test. What is the latest stable version of Python?",
+      "created_at": "2026-12-23T13:33:14.314359",
+      "updated_at": "2026-12-23T13:34:41.684996",
+      "collection_info": null,
+      "mode": "t"
+    }
+  }
+}

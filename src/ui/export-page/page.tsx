@@ -1311,10 +1311,11 @@ const PLATFORMS: Platform[] = [
   'qwen',
   'alice',
   'gigachat',
+  'perplexity',
 ];
 
 /** Platforms with a Projects tab. */
-const PROJECTS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'qwen'];
+const PROJECTS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'qwen', 'perplexity'];
 
 /** The platform in `?platform=`; Claude when it is missing or unknown. */
 function platformFromQuery(value: string | null): Platform {
@@ -1348,7 +1349,7 @@ export function ExportPage() {
   // GigaChat (documents there) are not read.
   const tabs: Tab[] = PROJECTS.includes(platform) ? ['chats', 'projects'] : ['chats'];
   const shown: Tab = tabs.includes(tab) ? tab : 'chats';
-  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat): its list waits for the access.
+  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat, Perplexity): its list waits for the access.
   const access = usePlatformAccess(platform);
 
   const showJob = Boolean(job && job.id !== dismissedJob);

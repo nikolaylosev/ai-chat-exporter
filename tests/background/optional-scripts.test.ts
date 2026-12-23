@@ -5,14 +5,14 @@ type Script = chrome.scripting.RegisteredContentScript;
 /**
  * chrome.permissions and chrome.scripting, as far as the registration uses them.
  * `allowed` is the access to DeepSeek's sites; Qwen's is given with `grantQwen`,
- * Alice AI's with `grantAlice`, GigaChat's with `grantGigachat`.
+ * Alice AI's with `grantAlice`, GigaChat's with `grantGigachat`, Perplexity's with `grantPerplexity`.
  */
 function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Script[] }) {
   let scripts = registered.map((s) => ({ ...s }));
   const onAdded: ((p: chrome.permissions.Permissions) => void)[] = [];
   const onRemoved: (() => void)[] = [];
   const injected: [number, string][] = [];
-  const state = { allowed, qwen: false, alice: false, gigachat: false };
+  const state = { allowed, qwen: false, alice: false, gigachat: false, perplexity: false };
   vi.stubGlobal('chrome', {
     permissions: {
       contains: ({ origins = [] }: chrome.permissions.Permissions) =>
@@ -24,7 +24,9 @@ function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Scr
                 ? state.alice
                 : o.includes('giga.chat')
                   ? state.gigachat
-                  : state.allowed,
+                  : o.includes('perplexity') || o.includes('amazonaws')
+                    ? state.perplexity
+                    : state.allowed,
           ),
         ),
       onAdded: { addListener: (l: (p: chrome.permissions.Permissions) => void) => onAdded.push(l) },
@@ -58,7 +60,9 @@ function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Scr
                 ? [{ id: 8 }]
                 : url === 'https://giga.chat/*'
                   ? [{ id: 9 }]
-                  : [],
+                  : url === 'https://www.perplexity.ai/*'
+                    ? [{ id: 10 }]
+                    : [],
         ),
     },
   });
@@ -84,6 +88,10 @@ function stub({ allowed, registered = [] }: { allowed: boolean; registered?: Scr
     grantGigachat: () => {
       state.gigachat = true;
       onAdded.forEach((l) => l({ origins: ['https://giga.chat/*', 'https://gc.cdn.giga.chat/*'] }));
+    },
+    grantPerplexity: () => {
+      state.perplexity = true;
+      onAdded.forEach((l) => l({ origins: ['https://www.perplexity.ai/*'] }));
     },
     revoke: () => {
       state.allowed = false;
@@ -166,6 +174,18 @@ describe('optional content scripts', () => {
     await vi.waitFor(() => expect(chrome.injected).toEqual([[9, 'gigachat']]));
     expect(chrome.scripts().map((s) => [s.id, s.matches])).toEqual([
       ['gigachat', ['https://giga.chat/*']],
+    ]);
+  });
+
+  it("registers Perplexity's script on its own access", async () => {
+    const chrome = stub({ allowed: false });
+    const { watchOptionalAccess, syncOptionalScripts } = await load();
+    watchOptionalAccess(chrome.inject);
+    await syncOptionalScripts();
+    chrome.grantPerplexity();
+    await vi.waitFor(() => expect(chrome.injected).toEqual([[10, 'perplexity']]));
+    expect(chrome.scripts().map((s) => [s.id, s.matches])).toEqual([
+      ['perplexity', ['https://www.perplexity.ai/*']],
     ]);
   });
 

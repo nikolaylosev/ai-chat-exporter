@@ -126,6 +126,32 @@ describe('export page: GigaChat', () => {
   });
 });
 
+describe('export page: Perplexity', () => {
+  it('asks for access, then lists the chats and has a Projects tab', async () => {
+    history.replaceState(null, '', '?platform=perplexity');
+    const { requested } = stubChrome({
+      granted: false,
+      background: (type) => (type === 'platform:tab' ? { tabId: 7, opened: false } : null),
+      tab: (type) =>
+        type === 'conversations:list'
+          ? { conversations: [{ ...chat('a'), platform: 'perplexity' }] }
+          : null,
+    });
+    render(<ExportPage />);
+    await screen.findByText('accessNeeded(Perplexity)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    await waitFor(() => expect(rows()).toBe(1));
+    expect(requested).toEqual([
+      [
+        'https://www.perplexity.ai/*',
+        'https://ppl-ai-file-upload.s3.amazonaws.com/*',
+        'https://user-gen-media-assets.s3.amazonaws.com/*',
+      ],
+    ]);
+    expect(screen.getByRole('tab', { name: 'exportTabProjects' })).toBeTruthy();
+  });
+});
+
 describe('export page: DeepSeek', () => {
   it('has no Projects tab, even when the address asks for it', async () => {
     history.replaceState(null, '', '?platform=deepseek&tab=projects');

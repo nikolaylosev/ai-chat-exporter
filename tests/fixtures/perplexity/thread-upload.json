@@ -1,0 +1,108 @@
+{
+  "slug": "00000000-0000-4000-8000-0000000000a3",
+  "thread": {
+    "background_entries": [],
+    "entries": [
+      {
+        "backend_uuid": "00000000-0000-4000-8000-00000000301b",
+        "context_uuid": "00000000-0000-4000-8000-0000000000f0",
+        "uuid": "00000000-0000-4000-8000-000000000301",
+        "status": "COMPLETED",
+        "thread_title": "Test. What is in this picture? Answer in one sentence.",
+        "display_model": "turbo",
+        "mode": "COPILOT",
+        "query_str": "Test. What is in this picture? Answer in one sentence.",
+        "updated_datetime": "2026-12-23T13:40:00.000000+00:00",
+        "entry_created_datetime": "2026-12-23T13:40:00.000000+00:00",
+        "entry_updated_datetime": "2026-12-23T13:40:00.000000+00:00",
+        "blocks": [
+          {
+            "intended_usage": "plan",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [
+                {
+                  "id": "1",
+                  "description": "Searching",
+                  "final": false
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "ask_text",
+            "markdown_block": {
+              "progress": "DONE",
+              "chunks": [
+                "The picture shows a solid red circle on a plain white background.[1]"
+              ],
+              "chunk_starting_offset": 0,
+              "answer": "The picture shows a solid red circle on a plain white background.[1]"
+            }
+          },
+          {
+            "intended_usage": "pro_search_steps",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [],
+              "steps": [
+                {
+                  "uuid": "",
+                  "step_type": "INITIAL_QUERY",
+                  "initial_query_content": {
+                    "query": "Test. What is in this picture? Answer in one sentence."
+                  }
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "web_results",
+            "web_result_block": {
+              "progress": "DONE",
+              "web_results": [
+                {
+                  "name": "red-circle.jpg",
+                  "snippet": "A snippet.",
+                  "timestamp": "2026-12-08T00:00:00",
+                  "url": "https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/images/1000000000/00000000-0000-4000-8000-0000000000e1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261223T133552Z&X-Amz-Expires=1297&X-Amz-Signature=0000",
+                  "is_attachment": true,
+                  "is_image": false,
+                  "is_code_interpreter": false
+                }
+              ]
+            }
+          }
+        ],
+        "related_query_items": [
+          {
+            "text": "Next?",
+            "type": "DEFAULT"
+          }
+        ],
+        "featured_images": [],
+        "attachments": [
+          "https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/images/1000000000/00000000-0000-4000-8000-0000000000e1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261223T133552Z&X-Amz-Expires=1297&X-Amz-Signature=0000"
+        ],
+        "attachment_dimensions": [
+          {
+            "width": 128,
+            "height": 128
+          }
+        ]
+      }
+    ],
+    "has_next_page": false,
+    "next_cursor": null,
+    "status": "success",
+    "thread_metadata": {
+      "title": "Test. What is in this picture?",
+      "created_at": "2026-12-23T13:40:00.000000",
+      "updated_at": "2026-12-23T13:40:10.000000",
+      "collection_info": null,
+      "mode": "t"
+    }
+  }
+}

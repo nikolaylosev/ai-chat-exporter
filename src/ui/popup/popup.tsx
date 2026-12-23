@@ -4,6 +4,7 @@ import { geminiConversationId, geminiNotebookId } from '../../adapters/gemini/ur
 import { chatgptConversationId, chatgptProjectId } from '../../adapters/chatgpt/urls';
 import { aliceConversationId } from '../../adapters/alice/urls';
 import { gigachatConversationId } from '../../adapters/gigachat/urls';
+import { perplexityConversationId, perplexityProjectId } from '../../adapters/perplexity/urls';
 import { deepseekConversationId } from '../../adapters/deepseek/urls';
 import { qwenConversationId, qwenProjectId } from '../../adapters/qwen/urls';
 import { grokConversationId, grokProjectId } from '../../adapters/grok/urls';
@@ -57,7 +58,8 @@ function useActiveTab(): ActiveTab | null | undefined {
         (platform === 'deepseek' && deepseekConversationId(active.url) !== null) ||
         (platform === 'qwen' && qwenConversationId(active.url) !== null) ||
         (platform === 'alice' && aliceConversationId(active.url) !== null) ||
-        (platform === 'gigachat' && gigachatConversationId(active.url) !== null);
+        (platform === 'gigachat' && gigachatConversationId(active.url) !== null) ||
+        (platform === 'perplexity' && perplexityConversationId(active.url) !== null);
       // A project's page; a chat inside a project counts as a chat (its project is asked for).
       const isProject =
         !isChat &&
@@ -65,7 +67,8 @@ function useActiveTab(): ActiveTab | null | undefined {
           (platform === 'gemini' && geminiNotebookId(active.url) !== null) ||
           (platform === 'chatgpt' && chatgptProjectId(active.url) !== null) ||
           (platform === 'grok' && grokProjectId(active.url) !== null) ||
-          (platform === 'qwen' && qwenProjectId(active.url) !== null));
+          (platform === 'qwen' && qwenProjectId(active.url) !== null) ||
+          (platform === 'perplexity' && perplexityProjectId(active.url) !== null));
       setTab({ id: active.id, platform, isChat, isProject });
     });
   }, []);
@@ -146,7 +149,7 @@ export function Popup() {
   const [settings, updateSettings] = useSettings();
   const job = useJob();
   const [state, setState] = useState<ExportState>({ status: 'idle' });
-  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat): nothing works until they do.
+  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat, Perplexity): nothing works until they do.
   const access = usePlatformAccess(tab?.platform);
   const locked = access === false;
   const project = useTabProject(locked ? null : tab);
