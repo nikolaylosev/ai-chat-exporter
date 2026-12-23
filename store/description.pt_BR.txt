@@ -20,6 +20,7 @@ COMO USAR
 • O chat que você está lendo: clique no ícone e em "Save this chat", ou pressione Alt+Shift+S (Option+Shift+S no Mac). "Copy" coloca o chat na área de transferência em Markdown.
 • Só algumas mensagens: "Choose messages…" lista as mensagens do chat; marque as que quiser (ou só as suas, ou só as respostas da IA) e salve ou copie apenas elas.
 • Muitos chats ou projetos: abra a página de exportação, filtre por data, projeto ou título, marque os que quiser ou todos, e salve. Roda em segundo plano, pode ser cancelado e gera um relatório do que falhou.
+• Sua memória e instruções personalizadas: um botão na página de exportação salva o que o serviço lembra sobre você e as instruções que você deu, em uma nota ao lado dos seus chats.
 • Em Downloads, um chat com seus arquivos chega como um único .zip, e só o texto como um arquivo. Ou direto em uma pasta que você escolher, arquivo por arquivo.
 • Direto no Obsidian: escolha seu cofre como pasta ou conecte o plugin Local REST API do Obsidian. As notas seguem as configurações do cofre para anexos e links, as imagens aparecem na nota, e salvar um chat de novo atualiza a nota e mantém as propriedades e anotações que você adicionou.
 • Busca nas conversas salvas: "Search the archive" pesquisa de uma vez em todas as conversas salvas de todos os serviços, no seu computador, inclusive no texto dos arquivos delas.

@@ -20,6 +20,7 @@ HOW YOU USE IT
 • The chat you are reading: click the icon and "Save this chat", or press Alt+Shift+S (Option+Shift+S on a Mac). "Copy" puts the chat on the clipboard as Markdown instead.
 • Only some messages: "Choose messages…" lists the chat's messages; tick the ones you want (or only yours, or only the AI's replies) and save or copy just them.
 • Many chats or projects: open the export page, filter by date, project or title, tick the ones you want or all of them, and save. It runs in the background, can be cancelled, and writes a report of anything that failed.
+• Your memory and custom instructions: one button on the export page saves what the service remembers about you and the instructions you gave it, as one note beside your chats.
 • Into Downloads, a chat with its files comes as one .zip, and its text alone as one file. Or straight into a folder you choose, file by file.
 • Straight into Obsidian: choose your vault as the folder, or connect Obsidian's Local REST API plugin. Notes follow the vault's settings for attachments and links, images show in the note, and saving a chat again updates its note and keeps the properties and notes you added.
 • Search your saved chats: "Search the archive" searches every saved chat of every service at once, on your computer, with the text of their files.
