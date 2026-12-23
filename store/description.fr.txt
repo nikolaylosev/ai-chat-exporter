@@ -40,6 +40,7 @@ SERVICES PRIS EN CHARGE
 • DeepSeek : chats avec le raisonnement et les sources de recherche.
 • Qwen : chats et projets avec les images générées.
 • Alice AI : chats avec les images générées et les sources de recherche.
+• GigaChat : chats avec les sources de recherche, le code exécuté et les images générées.
 Interface en anglais et en russe.
 
 Ce projet est non officiel et indépendant. Il n'est ni affilié, ni approuvé, ni sponsorisé par les entreprises à l'origine de ces services. Les noms de produits sont des marques de leurs propriétaires. L'extension utilise les interfaces web internes des services, qui peuvent changer à tout moment ; vous êtes responsable de l'utiliser conformément aux conditions de chaque service.

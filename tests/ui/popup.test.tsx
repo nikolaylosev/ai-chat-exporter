@@ -94,6 +94,19 @@ describe('popup on Alice AI', () => {
   });
 });
 
+describe('popup on GigaChat', () => {
+  it('asks for access to the site and its files, then saves the chat', async () => {
+    const url = 'https://giga.chat/sessions/00000000-0000-4000-8000-0000000000b1';
+    const { requested } = stubChrome({ activeTab: { id: 3, url }, granted: false });
+    render(<Popup />);
+    await screen.findByText('accessNeeded(GigaChat)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    const save = screen.getByRole<HTMLButtonElement>('button', { name: 'popupSaveChat' });
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    expect(requested).toEqual([['https://giga.chat/*', 'https://gc.cdn.giga.chat/*']]);
+  });
+});
+
 describe('popup on a Gemini notebook', () => {
   it('offers to save the notebook with its chats', async () => {
     stubChrome({

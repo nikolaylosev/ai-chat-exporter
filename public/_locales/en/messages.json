@@ -18,7 +18,7 @@
     "message": "Untitled notebook"
   },
   "popupUnsupported": {
-    "message": "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai or alice.yandex.ru to export it."
+    "message": "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru or giga.chat to export it."
   },
   "popupDetected": {
     "message": "$ARG1$ chat is open.",
@@ -825,7 +825,7 @@
     }
   },
   "error_unsupported_page": {
-    "message": "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen or Alice AI chat first."
+    "message": "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Alice AI or GigaChat chat first."
   },
   "error_tab_not_loaded": {
     "message": "The site did not open in a background tab. Open it in a tab, wait until it loads, and try again."

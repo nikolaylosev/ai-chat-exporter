@@ -98,6 +98,7 @@ export default defineManifest({
         'https://chat.deepseek.com/*',
         'https://chat.qwen.ai/*',
         'https://alice.yandex.ru/*',
+        'https://giga.chat/*',
       ],
     }),
   ],

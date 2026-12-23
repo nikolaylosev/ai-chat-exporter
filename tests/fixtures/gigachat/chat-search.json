@@ -1,0 +1,196 @@
+{
+  "session": {
+    "id": "00000000-0000-4000-8000-0000000000b1",
+    "type": "DEFAULT",
+    "status": "READY",
+    "name": "Latest Python versions",
+    "agent": "00000000-0000-4000-8000-000000000a00",
+    "favorite": false,
+    "createdAt": "2026-12-23T13:35:43.000000+0300",
+    "lastMessageAt": "2026-12-23T13:35:58.000000+0300",
+    "model": "GigaChat-4-708B-A41B",
+    "suggestions": [],
+    "agentData": {
+      "version": 1
+    },
+    "settings": {},
+    "surface": "WEB",
+    "usedTools": [
+      "websearch"
+    ]
+  },
+  "messages": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "role": "USER",
+      "status": "ACTIVE",
+      "value": "Test. Find the latest Python version and put the recent ones in a table.",
+      "createdAt": "2026-12-23T13:35:43.063166+0300",
+      "additionalData": {
+        "memory": {
+          "active": true
+        },
+        "xRequestId": "00000000-0000-4000-8000-00000000101f"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "role": "MODEL",
+      "status": "ACTIVE",
+      "value": "The latest stable version is **Python 3.15.3** (8 December 2026).\n\n## Branches\n\n| Branch | Status |\n|---|---|\n| 3.15 | bugfix |\n| 3.14 | bugfix |\n\nCheck the version with:\n\n```sh\npython3 --version\n```",
+      "requestId": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-12-23T13:35:43.076199+0300",
+      "contentTypes": [
+        "TEXT",
+        "FOOTNOTE"
+      ],
+      "additionalData": {
+        "markup": [
+          {
+            "key": "1",
+            "indexes": [
+              65,
+              145
+            ],
+            "title": "Python Releases",
+            "type": "FOOTNOTE",
+            "url": "https://www.python.org/downloads/"
+          },
+          {
+            "key": "2",
+            "indexes": [
+              65
+            ],
+            "title": "Status of Python versions",
+            "type": "FOOTNOTE",
+            "url": "https://devguide.python.org/versions/"
+          },
+          {
+            "key": "3",
+            "title": "A page found but not cited",
+            "type": "FOOTNOTE",
+            "url": "https://example.com/python",
+            "categories": [
+              "rkn_disclaimer"
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "name": "websearch",
+            "result": "success"
+          }
+        ]
+      },
+      "content": [
+        {
+          "id": "00000000-0000-4000-8000-000000000103",
+          "role": "FUNCTION_IN_PROGRESS",
+          "frontendData": {},
+          "createdAt": "2026-12-23T13:35:47.000000+0300",
+          "function": {
+            "name": "websearch",
+            "result": "success",
+            "data": {
+              "query": "latest Python version",
+              "result": {
+                "status": "success",
+                "search_results": [
+                  {
+                    "query": "latest Python version",
+                    "documents": [
+                      {
+                        "url": "https://www.python.org/downloads/",
+                        "title": "Python Releases",
+                        "cite_index": 1
+                      },
+                      {
+                        "url": "https://devguide.python.org/versions/",
+                        "title": "Status of Python versions",
+                        "cite_index": 2
+                      }
+                    ]
+                  },
+                  {
+                    "query": "Python release schedule",
+                    "documents": [
+                      {
+                        "url": "https://example.com/python",
+                        "title": "A page found but not cited",
+                        "cite_index": 3
+                      },
+                      {
+                        "url": "https://www.python.org/downloads/",
+                        "title": "Python Releases",
+                        "cite_index": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rephrase_queries": [
+                {
+                  "type": "deep",
+                  "query": "Python release schedule"
+                }
+              ]
+            },
+            "toolCallId": "00000000-0000-4000-8000-000000000103",
+            "eventType": "tool_done",
+            "entries": [
+              {
+                "id": "00000000-0000-4000-8000-000000001030",
+                "eventType": "tool_start",
+                "data": {},
+                "createdAt": "2026-12-23T13:35:47.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000001031",
+                "eventType": "tool_done",
+                "data": {},
+                "createdAt": "2026-12-23T13:35:47.000000+0300"
+              }
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000104",
+          "role": "ASSISTANT",
+          "value": "The latest stable version is **Python 3.15.3** (8 December 2026).\n\n## Branches\n\n| Branch | Status |\n|---|---|\n| 3.15 | bugfix |\n| 3.14 | bugfix |\n\nCheck the version with:\n\n```sh\npython3 --version\n```",
+          "createdAt": "2026-12-23T13:35:58.000000+0300",
+          "markup": [
+            {
+              "key": "1",
+              "indexes": [
+                65,
+                145
+              ],
+              "title": "Python Releases",
+              "type": "FOOTNOTE",
+              "url": "https://www.python.org/downloads/"
+            },
+            {
+              "key": "2",
+              "indexes": [
+                65
+              ],
+              "title": "Status of Python versions",
+              "type": "FOOTNOTE",
+              "url": "https://devguide.python.org/versions/"
+            },
+            {
+              "key": "3",
+              "title": "A page found but not cited",
+              "type": "FOOTNOTE",
+              "url": "https://example.com/python",
+              "categories": [
+                "rkn_disclaimer"
+              ]
+            }
+          ]
+        }
+      ],
+      "dataVersion": 2
+    }
+  ]
+}
