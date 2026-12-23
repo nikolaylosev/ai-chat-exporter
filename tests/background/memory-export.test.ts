@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  demote,
   memoryNotePath,
   renderMemoryMarkdown,
   type MemoryLabels,
@@ -107,6 +108,26 @@ describe('memory note', () => {
       'UTC',
     );
     expect(note).toContain('## Memory\n\n> Memory is off.\nNot shown.');
+  });
+
+  it('puts a summary under Memory with its headings two levels down, code untouched', () => {
+    expect(demote('# About\n\n## Work\n- x\n```\n# not a heading\n```\n#tag')).toBe(
+      '### About\n\n#### Work\n- x\n```\n# not a heading\n```\n#tag',
+    );
+    const note = renderMemoryMarkdown(
+      {
+        platform: 'grok',
+        memories: [],
+        summary: '# About\n- x',
+        memoryEnabled: false,
+        instructions: [],
+      },
+      labels,
+      at,
+      'UTC',
+    );
+    expect(note).toContain('## Memory\n\n> Memory is off.\n\n### About\n- x\n');
+    expect(note).not.toContain('Nothing is remembered.');
   });
 
   it("keeps a place for the user's notes in a vault", () => {

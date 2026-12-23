@@ -164,6 +164,10 @@ Seen on 2026-10-15 in one notebook with one pdf source and four chats. RPC names
 
 After **Redo**, the turn gets a new response id and the earlier answer is **no longer in the history**. Each turn keeps only its chosen candidate (an empty second candidate may appear, from a post-processor). **Branch in new chat** creates a separate conversation. The exporter exports what the user sees; there are no other branches to export.
 
+## Saved info
+
+"Your instructions for Gemini" at `/saved-info` (2026-12-23) come from `ZKcapf` with `[pageSize]`, then `[pageSize, token]`: the answer is `[[item…], nextToken]`, and `[]` after the last page. An item is `[id, text, [createdSec, nanos], null, [updatedSec, nanos], null, null, null, null, n, n]`; the id is an opaque token. The page also has an on/off switch for all of them; no request was found that reads it without changing it, so it is not saved. The extension saves each item with its date, as the memory note's list.
+
 ## 9. Open questions
 
 1. **Deep Research**: not tried (several minutes and the user's quota).

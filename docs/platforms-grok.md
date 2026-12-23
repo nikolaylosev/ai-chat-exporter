@@ -80,6 +80,10 @@ Seen on 2026-10-16 in one project with one chat. A project opens at `/project/<u
 
 A file the model wrote (here a pdf and a txt) is a card: the answer has `<grok:render card_id="…" card_type="rendered_file_card" type="render_file">`, and `cardAttachmentsJson` has `{ id, type: "render_file", cardType: "rendered_file_card", file_name, content_type, mime_type, file_size, url }` with `url` a key, `users/<id>/generated/<uuid>/<name>`. `https://assets.grok.com/<key>` returned both files byte for byte (`file_size` matched).
 
+## Memory
+
+(2026-12-23) `GET /rest/app-chat/user-memory-blurb` gives `memoryContent`: one Markdown text Grok writes about the user, with a `#` title, `##` sections and bullets. `GET /rest/user-settings` gives `enableMemory` and other switches (`excludeFromTraining`, `allowXPersonalization`, …) and `agentCustomizations` (custom agents; none seen, not saved). Settings → Customize has a response style (`Default`) and the agent library; no instructions text was found. The web app also has `memory_v2` and `memories_v2/{companionId}` requests, for companions. The extension saves the text and the switch.
+
 ## 7. Open questions
 
 1. **Think and DeepSearch**: only "Fast" is available on the free plan; `steps` holds short headers there.

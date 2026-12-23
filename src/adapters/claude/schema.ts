@@ -271,3 +271,21 @@ export function parseMessage(value: unknown, index = 0): RawMessage {
   const m = messageSchema.parse(value);
   return { ...m, index: m.index ?? index };
 }
+
+/** `GET /api/organizations/{org}/memory`: what Claude remembers, as one text it writes. */
+export const memorySchema = z.looseObject({
+  memory: z.string().nullish().catch(null),
+  /** The user's own edits to the memory, when they are text. */
+  controls: z.array(z.unknown()).nullish().catch([]),
+});
+
+/** `GET /api/organizations/{org}/memory/settings`: `enabled_saffron` is the memory switch. */
+export const memorySettingsSchema = z.looseObject({
+  enabled_saffron: z.boolean().nullish().catch(null),
+});
+
+/** `GET /api/account_profile`: what Claude should know about the user. */
+export const accountProfileSchema = z.looseObject({
+  work_function: z.string().nullish().catch(null),
+  conversation_preferences: z.string().nullish().catch(null),
+});

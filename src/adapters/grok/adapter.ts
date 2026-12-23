@@ -4,6 +4,7 @@ import type {
   ConversationList,
   ConversationSummary,
 } from '../../model/conversation';
+import type { UserMemory } from '../../model/memory';
 import type { Project, ProjectSummary } from '../../model/project';
 import { log } from '../../shared/logger';
 import { fetchJson, HttpError, type FetchLike } from '../../util/http';
@@ -26,6 +27,8 @@ import { toConversation, workspaceName } from './normalize';
 import {
   assetListSchema,
   conversationListSchema,
+  memoryBlurbSchema,
+  userSettingsSchema,
   conversationSchema,
   responseNodesSchema,
   responsesSchema,
@@ -81,6 +84,26 @@ export class GrokAdapter implements PlatformAdapter {
 
   private get(path: string): Promise<unknown> {
     return fetchJson(this.fetchFn, `${this.origin}${path}`);
+  }
+
+  /**
+   * What Grok remembers, as the Markdown text it keeps, and whether its memory
+   * is on. Grok's settings have no instructions field to read.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const [blurb, settings] = await Promise.all([
+      this.get('/rest/app-chat/user-memory-blurb'),
+      this.get('/rest/user-settings'),
+    ]);
+    const { memoryContent } = parseOrThrowFor('grok.com', memoryBlurbSchema, blurb, 'memory');
+    const { enableMemory } = parseOrThrowFor('grok.com', userSettingsSchema, settings, 'settings');
+    return {
+      platform: 'grok',
+      memories: [],
+      ...(memoryContent?.trim() ? { summary: memoryContent.trim() } : {}),
+      instructions: [],
+      ...(enableMemory === false ? { memoryEnabled: false } : {}),
+    };
   }
 
   getCurrentConversationId(): string | null {

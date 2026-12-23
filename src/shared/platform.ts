@@ -22,7 +22,14 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
 };
 
 /** Platforms whose memory and custom instructions the extension reads. */
-export const MEMORY_PLATFORMS: readonly Platform[] = ['chatgpt', 'gigachat', 'perplexity'];
+export const MEMORY_PLATFORMS: readonly Platform[] = [
+  'claude',
+  'gemini',
+  'grok',
+  'chatgpt',
+  'gigachat',
+  'perplexity',
+];
 
 const PLATFORM_HOSTS: Record<string, Platform> = {
   'claude.ai': 'claude',

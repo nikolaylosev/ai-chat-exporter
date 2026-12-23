@@ -57,6 +57,27 @@ export function memoryLabels(platform: Platform): MemoryLabels {
   };
 }
 
+/**
+ * A platform's own Markdown under the note's `## Memory`: its headings two
+ * levels down, so its `#` becomes `###`. Code is left as it is.
+ */
+export function demote(markdown: string): string {
+  let fence: string | null = null;
+  return markdown
+    .split('\n')
+    .map((line) => {
+      const open = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+      if (open && (!fence || open.startsWith(fence))) {
+        fence = fence ? null : open;
+        return line;
+      }
+      if (fence) return line;
+      const heading = /^(#{1,4})(\s)/.exec(line);
+      return heading ? `##${line}` : line;
+    })
+    .join('\n');
+}
+
 /** A memory as one list item; its later lines are indented under it. */
 function item(text: string, suffix: string): string {
   const [first, ...rest] = text.split('\n');
@@ -91,21 +112,26 @@ export function renderMemoryMarkdown(
   if (memory.instructionsEnabled === false && memory.instructions.length) {
     instructions.unshift(`> ${labels.instructionsOff}`);
   }
-  const memories = memory.memories.length
-    ? memory.memories.map((m) => {
-        const notes = [
-          m.updatedAt ?? '',
-          m.conversationUrl ? `[${escapeLinkText(labels.fromChat)}](${m.conversationUrl})` : '',
-        ].filter(Boolean);
-        return item(m.text, notes.length ? ` (${notes.join(', ')})` : '');
-      })
-    : [memory.memoriesShown === false ? labels.memoryNotShown : labels.noMemory];
-  if (memory.memoryEnabled === false) memories.unshift(`> ${labels.memoryOff}`);
+  const summary = memory.summary?.trim() ? demote(memory.summary.trim()) : '';
+  const list = memory.memories.map((m) => {
+    const notes = [
+      m.updatedAt ?? '',
+      m.conversationUrl ? `[${escapeLinkText(labels.fromChat)}](${m.conversationUrl})` : '',
+    ].filter(Boolean);
+    return item(m.text, notes.length ? ` (${notes.join(', ')})` : '');
+  });
+  const lead = [
+    ...(memory.memoryEnabled === false ? [`> ${labels.memoryOff}`] : []),
+    ...(!list.length && !summary
+      ? [memory.memoriesShown === false ? labels.memoryNotShown : labels.noMemory]
+      : []),
+  ];
+  const memories = [lead.join('\n'), summary, list.join('\n')].filter(Boolean).join('\n\n');
   const sections = [
     ['---', ...fields.map(([k, v]) => `${k}: ${v}`), '---'].join('\n'),
     `# ${labels.title}`,
     `## ${labels.instructions}\n\n${instructions.join('\n\n')}`,
-    `## ${labels.memory}\n\n${memories.join('\n')}`,
+    `## ${labels.memory}\n\n${memories}`,
     ...(vault ? [`## ${vault.myNotes}`, vault.keepLine] : []),
   ];
   return `${sections.join('\n\n')}\n`;

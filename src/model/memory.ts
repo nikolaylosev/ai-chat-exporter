@@ -8,6 +8,11 @@ export interface UserMemory {
   platform: Platform;
   /** What the platform remembers, in its order. */
   memories: MemoryEntry[];
+  /**
+   * What the platform remembers as one Markdown text it writes itself (Claude,
+   * Grok), when it keeps its memory so rather than as separate entries.
+   */
+  summary?: string;
   /** The user's instructions, field by field; only the filled ones. */
   instructions: Instruction[];
   /** False when the user turned the instructions off; they are kept, unused. */

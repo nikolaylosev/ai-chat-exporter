@@ -1,7 +1,7 @@
 // Gemini: chats saved through batchexecute; uploaded documents byte-identical; a
-// generated image saved; a Gem chat names its Gem.
+// generated image saved; a Gem chat names its Gem. Then the memory note from the export page.
 import assert from 'node:assert/strict';
-import { startStand } from '../harness.mjs';
+import { startStand, waitFor } from '../harness.mjs';
 import { fakeGemini, geminiChats } from '../fakes.mjs';
 
 export default {
@@ -40,6 +40,36 @@ export default {
         stand.read(all.find((f) => f.includes(needle) && f.endsWith('.md'))).toString();
       assert.match(note('Fruit Stand'), /project: "Brainstormer"/, 'the Gem is named');
       assert.ok(!note('Apple Document').includes('file-tag'), 'no file tags left');
+      const memoryPage = await stand.openTab(
+        `chrome-extension://${stand.extensionId}/src/ui/export-page/index.html?platform=gemini`,
+      );
+      await waitFor(
+        () => stand.ev(memoryPage, `!!document.querySelector('p.memory button')`),
+        60000,
+        'the memory button',
+      );
+
+      // Memory: one note from the export page's button.
+      await stand.ev(memoryPage, `document.querySelector('p.memory button').click()`);
+      await waitFor(
+        () =>
+          stand.ev(
+            memoryPage,
+            `!document.querySelector('p.memory button').disabled && !!document.querySelector('p.memory span')`,
+          ),
+        30000,
+        'the memory result',
+      );
+      const memoryPath = stand
+        .downloaded()
+        .find((f) => /Memory and instructions \(Gemini\)\.md$/.test(f));
+      const said = await stand.ev(
+        memoryPage,
+        `document.querySelector('p.memory span')?.textContent`,
+      );
+      assert.ok(memoryPath, `the memory note (the page said: ${said})`);
+      const memoryNote = stand.read(memoryPath).toString('utf8');
+      assert.match(memoryNote, /- Use tables\. \(2026-04-21T15:00:39\.000Z\)/);
     } finally {
       await stand.close();
     }

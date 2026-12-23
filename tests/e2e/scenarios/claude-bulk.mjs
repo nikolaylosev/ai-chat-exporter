@@ -1,6 +1,6 @@
 // Claude bulk export from the export page: five chats with uploads, files the
 // model made, branches, a published artifact and a project chat, each file byte
-// for byte; then a project with its knowledge base and its chat.
+// for byte; then a project with its knowledge base and its chat. Then the memory note from the export page.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -187,6 +187,37 @@ export default {
       const savedPaths = doc.conversation.messages.flatMap((m) => m.attachments).map((a) => a.path);
       assert.ok(savedPaths.includes('files/meeting-notes.docx'), JSON.stringify(savedPaths));
       assert.doesNotMatch(stand.read(data).toString(), /\/contents"/, 'no download links');
+      const memoryPage = await stand.openTab(
+        `chrome-extension://${stand.extensionId}/src/ui/export-page/index.html?platform=claude`,
+      );
+      await waitFor(
+        () => stand.ev(memoryPage, `!!document.querySelector('p.memory button')`),
+        60000,
+        'the memory button',
+      );
+
+      // Memory: one note from the export page's button.
+      await stand.ev(memoryPage, `document.querySelector('p.memory button').click()`);
+      await waitFor(
+        () =>
+          stand.ev(
+            memoryPage,
+            `!document.querySelector('p.memory button').disabled && !!document.querySelector('p.memory span')`,
+          ),
+        30000,
+        'the memory result',
+      );
+      const memoryPath = stand
+        .downloaded()
+        .find((f) => /Memory and instructions \(Claude\)\.md$/.test(f));
+      const said = await stand.ev(
+        memoryPage,
+        `document.querySelector('p.memory span')?.textContent`,
+      );
+      assert.ok(memoryPath, `the memory note (the page said: ${said})`);
+      const memoryNote = stand.read(memoryPath).toString('utf8');
+      assert.match(memoryNote, /### Your work\n\nSoftware engineering/);
+      assert.match(memoryNote, /\*\*Work context\*\*\n\nBuilds a test extension\./);
     } finally {
       await stand.close();
     }
