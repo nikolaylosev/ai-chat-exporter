@@ -105,6 +105,27 @@ describe('export page: Alice AI', () => {
   });
 });
 
+describe('export page: GigaChat', () => {
+  it('asks for access, then lists the chats without a Projects tab', async () => {
+    history.replaceState(null, '', '?platform=gigachat&tab=projects');
+    const { requested, sentToTabs } = stubChrome({
+      granted: false,
+      background: (type) => (type === 'platform:tab' ? { tabId: 7, opened: false } : null),
+      tab: (type) =>
+        type === 'conversations:list'
+          ? { conversations: [{ ...chat('a'), platform: 'gigachat' }] }
+          : null,
+    });
+    render(<ExportPage />);
+    await screen.findByText('accessNeeded(GigaChat)');
+    fireEvent.click(screen.getByRole('button', { name: 'accessAllow' }));
+    await waitFor(() => expect(rows()).toBe(1));
+    expect(requested).toEqual([['https://giga.chat/*', 'https://gc.cdn.giga.chat/*']]);
+    expect(screen.queryByRole('tab', { name: 'exportTabProjects' })).toBeNull();
+    expect(sentToTabs.map((m) => m.type)).not.toContain('projects:list');
+  });
+});
+
 describe('export page: DeepSeek', () => {
   it('has no Projects tab, even when the address asks for it', async () => {
     history.replaceState(null, '', '?platform=deepseek&tab=projects');

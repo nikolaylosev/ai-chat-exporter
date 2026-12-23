@@ -1,0 +1,131 @@
+{
+  "session": {
+    "id": "00000000-0000-4000-8000-0000000000b2",
+    "type": "DEFAULT",
+    "status": "READY",
+    "name": "A ginger cat at a laptop",
+    "agent": "00000000-0000-4000-8000-000000000a00",
+    "favorite": false,
+    "createdAt": "2026-12-23T13:36:13.000000+0300",
+    "lastMessageAt": "2026-12-23T13:36:58.000000+0300",
+    "model": "GigaChat-4-708B-A41B",
+    "suggestions": [],
+    "agentData": {
+      "version": 1
+    },
+    "settings": {},
+    "surface": "WEB",
+    "usedTools": [
+      "generate_image"
+    ]
+  },
+  "messages": [
+    {
+      "id": "00000000-0000-4000-8000-000000000201",
+      "role": "USER",
+      "status": "ACTIVE",
+      "value": "Test. Draw a ginger cat at a laptop.",
+      "createdAt": "2026-12-23T13:36:13.587406+0300",
+      "additionalData": {
+        "memory": {
+          "active": true
+        },
+        "xRequestId": "00000000-0000-4000-8000-00000000201f"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000202",
+      "role": "MODEL",
+      "status": "ACTIVE",
+      "value": "Done: a ginger cat at a laptop.",
+      "requestId": "00000000-0000-4000-8000-000000000201",
+      "createdAt": "2026-12-23T13:36:13.664647+0300",
+      "contentTypes": [
+        "TEXT",
+        "IMAGE"
+      ],
+      "additionalData": {
+        "functions": [
+          {
+            "name": "generate_image",
+            "result": "success"
+          }
+        ]
+      },
+      "content": [
+        {
+          "id": "00000000-0000-4000-8000-000000000203",
+          "role": "FUNCTION_IN_PROGRESS",
+          "frontendData": {},
+          "createdAt": "2026-12-23T13:36:15.000000+0300",
+          "function": {
+            "name": "generate_image",
+            "result": "success",
+            "data": {
+              "text": "The picture is being made, about 1 s left",
+              "query": "draw a ginger cat at a laptop",
+              "result": {
+                "status": "success",
+                "file_id": "00000000-0000-4000-8000-000000000c06",
+                "query_id": "00000000-0000-4000-8000-000000000c08"
+              }
+            },
+            "toolCallId": "00000000-0000-4000-8000-000000000203",
+            "eventType": "tool_done",
+            "entries": [
+              {
+                "id": "00000000-0000-4000-8000-000000002030",
+                "eventType": "tool_start",
+                "data": {},
+                "createdAt": "2026-12-23T13:36:15.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000002031",
+                "eventType": "tool_in_progress",
+                "data": {},
+                "createdAt": "2026-12-23T13:36:15.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000002032",
+                "eventType": "tool_in_progress",
+                "data": {},
+                "createdAt": "2026-12-23T13:36:15.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000002033",
+                "eventType": "tool_done",
+                "data": {},
+                "createdAt": "2026-12-23T13:36:15.000000+0300"
+              }
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000204",
+          "role": "ASSISTANT",
+          "value": "Done: a ginger cat at a laptop.",
+          "createdAt": "2026-12-23T13:36:58.000000+0300",
+          "fileIds": [
+            "00000000-0000-4000-8000-000000000c05"
+          ]
+        }
+      ],
+      "dataVersion": 2,
+      "files": [
+        {
+          "id": "00000000-0000-4000-8000-000000000c05",
+          "type": "MODEL_GENERATED",
+          "mimeType": "image/jpeg",
+          "storage": "ADVANCED",
+          "name": "00000000-0000-4000-8000-000000000c06.jpg",
+          "key": "00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000c07.jpg",
+          "url": "https://gc.cdn.giga.chat/00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000c07.jpg",
+          "access": "PUBLIC",
+          "bucket": "bucket",
+          "presentation": "default",
+          "size": 1234
+        }
+      ]
+    }
+  ]
+}

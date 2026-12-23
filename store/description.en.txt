@@ -40,6 +40,7 @@ SUPPORTED SERVICES
 • DeepSeek: chats with their reasoning and search sources.
 • Qwen: chats and projects with generated images.
 • Alice AI: chats with generated images and search sources.
+• GigaChat: chats with search sources, code it ran and generated images.
 Interface in English and Russian.
 
 This is an unofficial, independent project, not affiliated with, endorsed by, or sponsored by the companies behind these services. Product names are trademarks of their owners. The extension uses the services' internal web interfaces, which can change at any time; you are responsible for using it in line with each service's terms.

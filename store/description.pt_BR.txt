@@ -40,6 +40,7 @@ SERVIÇOS COMPATÍVEIS
 • DeepSeek: chats com o raciocínio e as fontes da busca.
 • Qwen: chats e projetos com imagens geradas.
 • Alice AI: chats com imagens geradas e as fontes da busca.
+• GigaChat: chats com as fontes da busca, o código executado e as imagens geradas.
 Interface em inglês e russo.
 
 Este é um projeto não oficial e independente. Não é afiliado, endossado nem patrocinado pelas empresas responsáveis por esses serviços. Os nomes dos produtos são marcas de seus proprietários. A extensão usa interfaces web internas dos serviços, que podem mudar a qualquer momento; você é responsável por usá-la de acordo com os termos de cada serviço.

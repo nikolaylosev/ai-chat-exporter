@@ -12,6 +12,7 @@ export const OPTIONAL_HOSTS: Partial<Record<Platform, readonly string[]>> = {
   deepseek: ['https://chat.deepseek.com/*', 'https://files.deepseeksvc.com/*'],
   qwen: ['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*'],
   alice: ['https://alice.yandex.ru/*'],
+  gigachat: ['https://giga.chat/*', 'https://gc.cdn.giga.chat/*'],
 };
 
 /**

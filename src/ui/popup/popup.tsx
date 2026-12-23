@@ -3,6 +3,7 @@ import { conversationIdFromUrl, projectIdFromUrl } from '../../adapters/claude/u
 import { geminiConversationId, geminiNotebookId } from '../../adapters/gemini/urls';
 import { chatgptConversationId, chatgptProjectId } from '../../adapters/chatgpt/urls';
 import { aliceConversationId } from '../../adapters/alice/urls';
+import { gigachatConversationId } from '../../adapters/gigachat/urls';
 import { deepseekConversationId } from '../../adapters/deepseek/urls';
 import { qwenConversationId, qwenProjectId } from '../../adapters/qwen/urls';
 import { grokConversationId, grokProjectId } from '../../adapters/grok/urls';
@@ -55,7 +56,8 @@ function useActiveTab(): ActiveTab | null | undefined {
         (platform === 'chatgpt' && chatgptConversationId(active.url) !== null) ||
         (platform === 'deepseek' && deepseekConversationId(active.url) !== null) ||
         (platform === 'qwen' && qwenConversationId(active.url) !== null) ||
-        (platform === 'alice' && aliceConversationId(active.url) !== null);
+        (platform === 'alice' && aliceConversationId(active.url) !== null) ||
+        (platform === 'gigachat' && gigachatConversationId(active.url) !== null);
       // A project's page; a chat inside a project counts as a chat (its project is asked for).
       const isProject =
         !isChat &&
@@ -144,7 +146,7 @@ export function Popup() {
   const [settings, updateSettings] = useSettings();
   const job = useJob();
   const [state, setState] = useState<ExportState>({ status: 'idle' });
-  // A platform the user allows later (DeepSeek, Qwen, Alice AI): nothing works until they do.
+  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat): nothing works until they do.
   const access = usePlatformAccess(tab?.platform);
   const locked = access === false;
   const project = useTabProject(locked ? null : tab);

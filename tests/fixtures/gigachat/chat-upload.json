@@ -1,0 +1,130 @@
+{
+  "session": {
+    "id": "00000000-0000-4000-8000-0000000000b3",
+    "type": "DEFAULT",
+    "status": "READY",
+    "name": "A file and a picture",
+    "agent": "00000000-0000-4000-8000-000000000a00",
+    "favorite": false,
+    "createdAt": "2026-12-23T13:37:44.000000+0300",
+    "lastMessageAt": "2026-12-23T13:37:50.000000+0300",
+    "model": "GigaChat-4-708B-A41B",
+    "suggestions": [],
+    "agentData": {
+      "version": 1
+    },
+    "settings": {},
+    "surface": "WEB",
+    "usedTools": [
+      "get_file_content"
+    ]
+  },
+  "messages": [
+    {
+      "id": "00000000-0000-4000-8000-000000000301",
+      "role": "USER",
+      "status": "ACTIVE",
+      "value": "Test. What does the file say and what is in the picture? Give the area of a circle as a formula and in Python.",
+      "createdAt": "2026-12-23T13:37:44.843652+0300",
+      "additionalData": {
+        "memory": {
+          "active": true
+        },
+        "xRequestId": "00000000-0000-4000-8000-00000000301f"
+      },
+      "files": [
+        {
+          "id": "00000000-0000-4000-8000-000000000d01",
+          "type": "USER_UPLOADED",
+          "mimeType": "image/png",
+          "storage": "ADVANCED",
+          "name": "red-circle.png",
+          "key": "00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000d02.png",
+          "url": "https://gc.cdn.giga.chat/00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000d02.png",
+          "image": {
+            "height": 128,
+            "width": 128
+          },
+          "access": "PRIVATE",
+          "bucket": "bucket",
+          "size": 584
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000d03",
+          "type": "USER_UPLOADED",
+          "mimeType": "text/plain",
+          "storage": "ADVANCED",
+          "name": "test-note.txt",
+          "key": "00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000d04.txt",
+          "url": "https://gc.cdn.giga.chat/00000000-0000-4000-8000-000000000900/00000000-0000-4000-8000-000000000d04.txt",
+          "access": "PRIVATE",
+          "bucket": "bucket",
+          "size": 46
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000302",
+      "role": "MODEL",
+      "status": "ACTIVE",
+      "value": "The file says: **Test note for the exporter: the answer is 42.**\n\nThe picture is a solid red circle on white.\n\nThe area of a circle:\n$S = \\pi r^2$\nwhere $r$ is its radius.\n\n```python\nimport math\n\ndef circle_area(r: float) -> float:\n    return math.pi * r ** 2\n```",
+      "requestId": "00000000-0000-4000-8000-000000000301",
+      "createdAt": "2026-12-23T13:37:45.098431+0300",
+      "contentTypes": [
+        "TEXT",
+        "CODE",
+        "LATEX"
+      ],
+      "additionalData": {
+        "functions": [
+          {
+            "name": "get_file_content",
+            "result": "success"
+          }
+        ]
+      },
+      "content": [
+        {
+          "id": "00000000-0000-4000-8000-000000000303",
+          "role": "FUNCTION_IN_PROGRESS",
+          "frontendData": {},
+          "createdAt": "2026-12-23T13:37:47.000000+0300",
+          "function": {
+            "name": "get_file_content",
+            "result": "success",
+            "data": {
+              "result": {
+                "status": "success",
+                "content": "Test note for the exporter: the answer is 42.\n"
+              },
+              "file_ref": "0000000000000000-test-note.txt"
+            },
+            "toolCallId": "00000000-0000-4000-8000-000000000303",
+            "eventType": "tool_done",
+            "entries": [
+              {
+                "id": "00000000-0000-4000-8000-000000003030",
+                "eventType": "tool_start",
+                "data": {},
+                "createdAt": "2026-12-23T13:37:47.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000003031",
+                "eventType": "tool_done",
+                "data": {},
+                "createdAt": "2026-12-23T13:37:47.000000+0300"
+              }
+            ]
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000304",
+          "role": "ASSISTANT",
+          "value": "The file says: **Test note for the exporter: the answer is 42.**\n\nThe picture is a solid red circle on white.\n\nThe area of a circle:\n$S = \\pi r^2$\nwhere $r$ is its radius.\n\n```python\nimport math\n\ndef circle_area(r: float) -> float:\n    return math.pi * r ** 2\n```",
+          "createdAt": "2026-12-23T13:37:50.000000+0300"
+        }
+      ],
+      "dataVersion": 2
+    }
+  ]
+}

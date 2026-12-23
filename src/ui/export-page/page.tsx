@@ -1302,7 +1302,19 @@ function ProjectsTab({ platform, settings, updateSettings, job, showJob, onStart
 type Tab = 'chats' | 'projects';
 
 /** Platforms the export page lists; Claude has projects and Gemini notebooks besides chats. */
-const PLATFORMS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'deepseek', 'qwen', 'alice'];
+const PLATFORMS: Platform[] = [
+  'claude',
+  'gemini',
+  'grok',
+  'chatgpt',
+  'deepseek',
+  'qwen',
+  'alice',
+  'gigachat',
+];
+
+/** Platforms with a Projects tab. */
+const PROJECTS: Platform[] = ['claude', 'gemini', 'grok', 'chatgpt', 'qwen'];
 
 /** The platform in `?platform=`; Claude when it is missing or unknown. */
 function platformFromQuery(value: string | null): Platform {
@@ -1332,11 +1344,11 @@ export function ExportPage() {
   useEffect(() => {
     document.title = t('exportTitle', PLATFORM_LABEL[platform]);
   }, [platform]);
-  // Gemini's projects are its notebooks; DeepSeek has none, and Alice AI's are not read.
-  const tabs: Tab[] =
-    platform === 'deepseek' || platform === 'alice' ? ['chats'] : ['chats', 'projects'];
+  // Gemini's projects are its notebooks; DeepSeek has none, and those of Alice AI and
+  // GigaChat (documents there) are not read.
+  const tabs: Tab[] = PROJECTS.includes(platform) ? ['chats', 'projects'] : ['chats'];
   const shown: Tab = tabs.includes(tab) ? tab : 'chats';
-  // A platform the user allows later (DeepSeek, Qwen, Alice AI): its list waits for the access.
+  // A platform the user allows later (DeepSeek, Qwen, Alice AI, GigaChat): its list waits for the access.
   const access = usePlatformAccess(platform);
 
   const showJob = Boolean(job && job.id !== dismissedJob);

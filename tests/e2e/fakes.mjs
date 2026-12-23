@@ -640,3 +640,66 @@ export function fakeAlice({ chats = [], files = {} } = {}) {
 export function aliceChats(names) {
   return names.map((name) => fixture('alice', `chat-${name}.json`));
 }
+
+/**
+ * giga.chat: the profile, the list and messages by pages of at most two, under
+ * /api/; files on gc.cdn.giga.chat, which allows any origin without cookies, as
+ * the real one does.
+ */
+export function fakeGigachat({ chats = [], files = {} } = {}) {
+  const PROJECT = uuid(0x900);
+  const state = { badHeaders: 0, fileRequests: [], messagePages: 0 };
+  const page = (items, url) => {
+    const size = Math.min(Number(url.searchParams.get('size') ?? 20), 2);
+    const number = Number(url.searchParams.get('page') ?? 0);
+    const content = items.slice(number * size, (number + 1) * size);
+    return {
+      content,
+      number,
+      totalElements: items.length,
+      totalPages: Math.ceil(items.length / size),
+    };
+  };
+  const handler = (req, res, url) => {
+    if (url.hostname === 'gc.cdn.giga.chat') {
+      state.fileRequests.push(url.pathname);
+      const body = files[url.pathname];
+      res.writeHead(body ? 200 : 404, {
+        'content-type': 'application/octet-stream',
+        'access-control-allow-origin': '*',
+      });
+      return res.end(body);
+    }
+    if (!url.pathname.startsWith('/api/')) return html(res, 'GigaChat');
+    if (!/^[0-9a-f-]{36}$/.test(req.headers['x-request-id'] ?? '')) {
+      state.badHeaders++;
+      return json(res, { code: 'SM-CGW-E100' }, 400);
+    }
+    if (url.pathname === '/api/profile/api/v0/users') return json(res, { gigachatId: PROJECT });
+    if (req.headers['x-project-id'] !== PROJECT) {
+      state.badHeaders++;
+      return json(res, { code: 'SM-CGW-E101' }, 403);
+    }
+    const path = url.pathname.replace('/api/giga-back-web/api/v0', '');
+    if (path === '/sessions')
+      return json(
+        res,
+        page(
+          chats.map((c) => c.session),
+          url,
+        ),
+      );
+    const match = /^\/sessions\/([^/]+)(\/messages)?$/.exec(path);
+    const chat = chats.find((c) => c.session.id === match?.[1]);
+    if (!match || !chat) return json(res, { code: 'GC-GB-E0002' }, 404);
+    if (!match[2]) return json(res, chat.session);
+    state.messagePages++;
+    return json(res, page(chat.messages, url));
+  };
+  return { hosts: ['giga.chat', 'gc.cdn.giga.chat'], handler, state };
+}
+
+/** The GigaChat fixture chats. */
+export function gigachatChats(names) {
+  return names.map((name) => fixture('gigachat', `chat-${name}.json`));
+}

@@ -13,6 +13,7 @@ const PLATFORM_ORIGIN: Record<Platform, string> = {
   deepseek: 'https://chat.deepseek.com',
   qwen: 'https://chat.qwen.ai',
   alice: 'https://alice.yandex.ru',
+  gigachat: 'https://giga.chat',
 };
 
 /** Content script files for a platform, as listed in the built manifest or registered later. */

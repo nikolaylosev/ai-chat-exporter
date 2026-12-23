@@ -1,6 +1,6 @@
 # Stands (end-to-end tests)
 
-Each stand runs the built extension in Chrome for Testing against a fake platform: a local HTTPS server answers as claude.ai, chatgpt.com, gemini.google.com, grok.com, chat.deepseek.com, chat.qwen.ai or alice.yandex.ru from `tests/fixtures/`, and Chrome is pointed at it with `--host-resolver-rules`. The extension is driven over the DevTools protocol the way a user would: a chat tab and the shortcut's export, or the export page and its buttons. Each scenario asserts what was saved: names, bytes, folders, the job's counts, what the page shows.
+Each stand runs the built extension in Chrome for Testing against a fake platform: a local HTTPS server answers as claude.ai, chatgpt.com, gemini.google.com, grok.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru or giga.chat from `tests/fixtures/`, and Chrome is pointed at it with `--host-resolver-rules`. The extension is driven over the DevTools protocol the way a user would: a chat tab and the shortcut's export, or the export page and its buttons. Each scenario asserts what was saved: names, bytes, folders, the job's counts, what the page shows.
 
 ```sh
 npm run e2e                 # every scenario
@@ -37,5 +37,6 @@ Needs Chrome for Testing (`npx playwright install chromium`, or `CHROME_PATH=/pa
 | `deepseek-current`  | DeepSeek chats with the page's token; a document byte for byte, an image as its JPEG preview, from a host without CORS; citations as links; old uploads named; every chat from the export page                                          |
 | `qwen-current`      | Qwen chats with the page's token; a generated image and uploads byte for byte from cdn.qwenlm.ai without the token; thinking, code and search with citations as links; a project chat with its project; every chat from the export page |
 | `alice-current`     | Alice AI chats with cookies only: a generated picture in its place and an uploaded one byte for byte, a document only named, search with citations as links, formulas, no advertising; every chat from the export page                  |
+| `gigachat-current`  | GigaChat chats with cookies, a request id and the user's id: a generated picture in its place, uploads byte for byte from gc.cdn.giga.chat, search with citations as links, the code the sandbox ran; every chat from the export page   |
 
 The Claude stand has no sandbox or timeline stream: chats whose files are only in the sandbox are covered by unit tests on recorded responses.

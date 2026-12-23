@@ -1,0 +1,141 @@
+{
+  "session": {
+    "id": "00000000-0000-4000-8000-0000000000b4",
+    "type": "DEFAULT",
+    "status": "READY",
+    "name": "Python code test",
+    "agent": "00000000-0000-4000-8000-000000000a00",
+    "favorite": false,
+    "createdAt": "2026-12-23T13:40:00.000000+0300",
+    "lastMessageAt": "2026-12-23T13:41:00.000000+0300",
+    "model": "GigaChat-4-708B-A41B",
+    "suggestions": [],
+    "agentData": {
+      "version": 1
+    },
+    "settings": {},
+    "surface": "WEB",
+    "usedTools": [
+      "code_sandbox"
+    ]
+  },
+  "messages": [
+    {
+      "id": "00000000-0000-4000-8000-000000000401",
+      "role": "USER",
+      "status": "ACTIVE",
+      "value": "Test. Run Python and compute 2 to the power of 100.",
+      "createdAt": "2026-12-23T13:40:00.000000+0300",
+      "additionalData": {
+        "memory": {
+          "active": true
+        },
+        "xRequestId": "00000000-0000-4000-8000-00000000401f"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000402",
+      "role": "MODEL",
+      "status": "ACTIVE",
+      "value": "$2^{100} = 1267650600228229401496703205376$\n\n```python\nresult = 2 ** 100\nprint(result)\n```",
+      "requestId": "00000000-0000-4000-8000-000000000401",
+      "createdAt": "2026-12-23T13:40:00.100000+0300",
+      "contentTypes": [
+        "TEXT",
+        "CODE",
+        "LATEX"
+      ],
+      "additionalData": {
+        "functions": [
+          {
+            "name": "code_sandbox",
+            "result": "success"
+          }
+        ]
+      },
+      "content": [
+        {
+          "id": "00000000-0000-4000-8000-000000000403",
+          "role": "FUNCTION_IN_PROGRESS",
+          "frontendData": {},
+          "createdAt": "2026-12-23T13:40:02.000000+0300",
+          "function": {
+            "name": "code_sandbox",
+            "result": "success",
+            "data": {
+              "code": "# 2 to the power of 100\nresult = 2 ** 100\nprint(result)",
+              "result": {
+                "status": "success",
+                "stdout": "1267650600228229401496703205376\n"
+              },
+              "hide_generated_files": false
+            },
+            "toolCallId": "00000000-0000-4000-8000-000000000403",
+            "eventType": "tool_done",
+            "entries": [
+              {
+                "id": "00000000-0000-4000-8000-000000004030",
+                "eventType": "tool_start",
+                "data": {},
+                "createdAt": "2026-12-23T13:40:02.000000+0300"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000004031",
+                "eventType": "tool_done",
+                "data": {},
+                "createdAt": "2026-12-23T13:40:02.000000+0300"
+              }
+            ],
+            "code": "# 2 to the power of 100\nresult = 2 ** 100\nprint(result)"
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000404",
+          "role": "ASSISTANT",
+          "value": "$2^{100} = 1267650600228229401496703205376$\n\n```python\nresult = 2 ** 100\nprint(result)\n```",
+          "createdAt": "2026-12-23T13:40:05.000000+0300"
+        }
+      ],
+      "dataVersion": 2
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000405",
+      "role": "USER",
+      "status": "ACTIVE",
+      "value": "And with two items in the boat?",
+      "createdAt": "2026-12-23T13:41:00.000000+0300",
+      "additionalData": {
+        "memory": {
+          "active": true
+        },
+        "xRequestId": "00000000-0000-4000-8000-00000000405f"
+      },
+      "featureFlags": [
+        "REASONING"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000406",
+      "role": "MODEL",
+      "status": "ACTIVE",
+      "value": "Three trips are the least.",
+      "requestId": "00000000-0000-4000-8000-000000000405",
+      "createdAt": "2026-12-23T13:41:00.100000+0300",
+      "contentTypes": [
+        "TEXT"
+      ],
+      "featureFlags": [
+        "REASONING"
+      ],
+      "content": [
+        {
+          "id": "00000000-0000-4000-8000-000000000407",
+          "role": "ASSISTANT",
+          "value": "Three trips are the least.",
+          "createdAt": "2026-12-23T13:41:09.000000+0300"
+        }
+      ],
+      "dataVersion": 2
+    }
+  ]
+}
