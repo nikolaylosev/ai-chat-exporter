@@ -6,7 +6,7 @@ import { locationLabel } from '../../shared/location';
 import { send, sendToTab } from '../../shared/messages';
 import { localDateTime } from '../../util/dates';
 import type { ProjectSummary } from '../../model/project';
-import { PLATFORM_LABEL, type Platform } from '../../shared/platform';
+import { MEMORY_PLATFORMS, PLATFORM_LABEL, type Platform } from '../../shared/platform';
 import type { Settings } from '../../shared/settings';
 import {
   AccessRequest,
@@ -569,6 +569,54 @@ interface TabProps {
   onStarted: () => void;
 }
 
+type MemoryState =
+  | { status: 'idle' }
+  | { status: 'saving' }
+  | { status: 'done'; memoryCount: number; instructionCount: number; where: string }
+  | { status: 'error'; message: string };
+
+/** Saves what the platform remembers about the user and the user's instructions. */
+function MemoryBox({ platform }: { platform: Platform }) {
+  const [state, setState] = useState<MemoryState>({ status: 'idle' });
+  useEffect(() => setState({ status: 'idle' }), [platform]);
+  const save = async () => {
+    setState({ status: 'saving' });
+    try {
+      const result = await send('background', 'memory:export', { platform });
+      setState(
+        result.ok
+          ? {
+              status: 'done',
+              memoryCount: result.memoryCount,
+              instructionCount: result.instructionCount,
+              where: locationLabel(result.location),
+            }
+          : { status: 'error', message: result.message },
+      );
+    } catch (error) {
+      setState({
+        status: 'error',
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  };
+  return (
+    <p class="muted memory">
+      <button type="button" disabled={state.status === 'saving'} onClick={() => void save()}>
+        {state.status === 'saving' ? t('exportMemorySaving') : t('exportMemorySave')}
+      </button>{' '}
+      {state.status === 'idle' && <small class="hint">{t('exportMemoryHint')}</small>}
+      {state.status === 'done' && (
+        <span>
+          {t('exportMemoryDone', [String(state.memoryCount), String(state.instructionCount)])}{' '}
+          {state.where}
+        </span>
+      )}
+      {state.status === 'error' && <span class="error">{state.message}</span>}
+    </p>
+  );
+}
+
 function ChatsTab({ platform, settings, updateSettings, job, showJob, onStarted }: TabProps) {
   const { list, gone, reload, stop: stopList, stopping } = useConversations(platform);
   const loadedSoFar = useListProgress(platform);
@@ -981,6 +1029,8 @@ function ChatsTab({ platform, settings, updateSettings, job, showJob, onStarted 
           )}
         </div>
       )}
+
+      {MEMORY_PLATFORMS.includes(platform) && <MemoryBox platform={platform} />}
 
       {list.status === 'ready' && (
         <>

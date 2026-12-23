@@ -72,6 +72,13 @@ export function listHandlers(platform: Platform, adapter: PlatformAdapter) {
       stopped = true;
       return null;
     },
+    'memory:get': () =>
+      coded(async () => {
+        if (!adapter.getMemory) {
+          throw new CodedError('platform-not-ready', `No memory is read on ${platform}`);
+        }
+        return adapter.getMemory();
+      }),
     'conversation:file-link': ({
       conversationId,
       attachmentId,
