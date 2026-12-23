@@ -128,6 +128,90 @@ export function explicitSize(svg: Element): PngSize | null {
 }
 
 /**
+ * How many elements the browser may have to draw, counting every copy. 100,000
+ * nested `<use>` copies take Chrome about 1.5 seconds, a million more than 10.
+ */
+const MAX_DRAWN = 100_000;
+
+/** Elements that are only drawn where something refers to them. */
+const DRAWN_BY_REFERENCE = new Set([
+  'clipPath',
+  'defs',
+  'filter',
+  'linearGradient',
+  'marker',
+  'mask',
+  'pattern',
+  'radialGradient',
+  'symbol',
+]);
+
+/** Shapes and text: what a rule in a `<style>` can give a pattern, a marker, a mask or a clip. */
+const SHAPES = new Set([
+  'circle',
+  'ellipse',
+  'line',
+  'path',
+  'polygon',
+  'polyline',
+  'rect',
+  'text',
+  'use',
+]);
+
+/** A reference to another element of the drawing, as in `fill="url(#dots)"`. */
+const URL_REFERENCE = /url\(\s*["']?#([^"')]+)["']?\s*\)/g;
+
+/**
+ * How many elements the browser draws for `root`, counting every copy. A few
+ * lines can stand for billions: ten `<use>` of a group that holds ten `<use>`
+ * of another, and so on, or patterns, masks, clips and markers that use one
+ * another the same way. The browser works through all of them at once, and
+ * nothing can stop it, so the drawing is counted first.
+ *
+ * A pattern or mask set on a group is counted for each element in the group,
+ * which can be more than the browser draws, never less. Gradients draw nothing
+ * themselves. A reference back to an element it is part of counts as nothing;
+ * browsers ignore those.
+ */
+export function drawnElements(root: Element): number {
+  const byId = new Map<string, Element>();
+  let styles = '';
+  for (const el of [root, ...root.querySelectorAll('*')]) {
+    const id = el.getAttribute('id');
+    if (id && !byId.has(id)) byId.set(id, el);
+    if (el.localName === 'style') styles += el.textContent ?? '';
+  }
+  const idsIn = (text: string) => [...text.matchAll(URL_REFERENCE)].map((m) => m[1] ?? '');
+  const styled = idsIn(styles);
+  /** Finished counts; 0 while an element is still being counted, which ends a circle. */
+  const counts = new Map<Element, number>();
+  const countId = (id: string): number => {
+    const target = byId.get(id);
+    return target ? count(target) : 0;
+  };
+  const count = (el: Element): number => {
+    const known = counts.get(el);
+    if (known !== undefined) return known;
+    counts.set(el, 0);
+    if (el.localName === 'linearGradient' || el.localName === 'radialGradient') return 0;
+    let drawn = 1;
+    for (const child of el.children)
+      if (!DRAWN_BY_REFERENCE.has(child.localName)) drawn += count(child);
+    let painted = 1;
+    for (const { name, value } of el.attributes) {
+      if ((name === 'href' || name === 'xlink:href') && value.trim().startsWith('#'))
+        drawn += countId(value.trim().slice(1));
+      else for (const id of idsIn(value)) painted += countId(id);
+    }
+    if (SHAPES.has(el.localName)) for (const id of styled) painted += countId(id);
+    counts.set(el, drawn * painted);
+    return drawn * painted;
+  };
+  return count(root);
+}
+
+/**
  * A PNG of `svgText` as a `data:` URL, on the `colors` background, with the
  * default ink that `toValidSvg` supplied swapped for `colors.ink` (a colour the
  * drawing chose itself is kept). Throws when the SVG does not parse or load.
@@ -149,6 +233,7 @@ export async function svgToPngDataUrl(
   if (root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) {
     throw new Error('The drawing is not valid SVG');
   }
+  if (drawnElements(root) > MAX_DRAWN) throw new Error('The drawing has too many copies to draw');
   const natural = explicitSize(root) ?? drawingSize(root);
   const size = pngSize(natural.width, natural.height, longEdge);
   if (!root.getAttribute('viewBox') && natural.width && natural.height) {
