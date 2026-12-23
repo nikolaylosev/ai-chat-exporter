@@ -1,9 +1,11 @@
 import type { Conversation, ConversationList, ConversationSummary } from '../../model/conversation';
+import type { MemoryEntry, UserMemory } from '../../model/memory';
 import { fetchJson, HttpError, type FetchLike } from '../../util/http';
 import { ChatNotFoundError, parseOrThrowFor } from '../errors';
 import type { PlatformAdapter } from '../types';
 import { isoDate, toConversation } from './normalize';
 import {
+  factsSchema,
   messagePageSchema,
   profileSchema,
   sessionPageSchema,
@@ -18,6 +20,8 @@ const API = '/api/giga-back-web/api/v0';
 const PAGE = 100;
 const MAX_LIST_PAGES = 500;
 const MAX_MESSAGE_PAGES = 1000;
+/** What the web app asks for at a time. */
+const FACTS_PAGE = 20;
 
 const parse = <T>(
   schema: Parameters<typeof parseOrThrowFor<T>>[1],
@@ -118,6 +122,41 @@ export class GigachatAdapter implements PlatformAdapter {
       }
       throw error;
     }
+  }
+
+  /**
+   * The facts GigaChat remembers, page by page, and whether it uses them. GigaChat
+   * has no custom instructions.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const projectId = await this.user();
+    const profile = parse(
+      profileSchema,
+      await this.request('/api/profile/api/v0/users'),
+      'profile',
+    );
+    const memories: MemoryEntry[] = [];
+    const seen = new Set<string>();
+    for (let page = 0; page < MAX_LIST_PAGES; page++) {
+      const raw = await this.request(
+        `/api/giga-proxy/api/v0/memory/facts?offset=${seen.size}&limit=${FACTS_PAGE}`,
+        projectId,
+      );
+      const { facts, total } = parse(factsSchema, raw, 'memory');
+      const fresh = (facts ?? []).filter((f) => !seen.has(f.id) && seen.add(f.id));
+      for (const f of fresh) {
+        if (f.value.trim()) {
+          memories.push({ id: f.id, text: f.value.trim(), updatedAt: isoDate(f.updatedAt) });
+        }
+      }
+      if (!fresh.length || seen.size >= (total ?? 0)) break;
+    }
+    return {
+      platform: 'gigachat',
+      memories,
+      instructions: [],
+      ...(profile.settings?.memory === false ? { memoryEnabled: false } : {}),
+    };
   }
 
   /** The chat's messages, oldest first, page by page. */

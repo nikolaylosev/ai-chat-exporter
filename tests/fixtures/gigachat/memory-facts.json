@@ -1,0 +1,21 @@
+{
+  "facts": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000f1",
+      "updatedAt": "2026-12-07T10:24:00.000Z",
+      "value": "The user's name is Tester."
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000f2",
+      "updatedAt": "2026-12-07T10:25:00.000Z",
+      "value": "Greet the user by name in a new chat."
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000f3",
+      "updatedAt": "2026-12-08T09:00:00.000Z",
+      "value": "Likes short answers."
+    }
+  ],
+  "factsLimit": 100,
+  "total": 3
+}

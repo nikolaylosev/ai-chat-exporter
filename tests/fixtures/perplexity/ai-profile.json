@@ -1,0 +1,83 @@
+{
+  "has_profile": true,
+  "disabled": false,
+  "bio": "Test bio: likes tables.",
+  "occupation": "Engineer",
+  "company_name": "Example Inc.",
+  "date_of_birth": "2000-01-01",
+  "gender": "other",
+  "location": "Test City",
+  "language": "en-US",
+  "response_language": "en-US",
+  "location_lat": 1.5,
+  "location_lng": 2.5,
+  "location_city": "Test City",
+  "location_region": null,
+  "location_country": "Testland",
+  "location_updated_at": null,
+  "prefers_metric": true,
+  "use_memory": true,
+  "use_search_history": true,
+  "answer_styling_preferences": {
+    "preference_metadata": {
+      "RESPONSE_LENGTH": {
+        "selected_option": "SHORT",
+        "default_option": "DEFAULT",
+        "label": "Response Length",
+        "translated_label": "Response Length",
+        "options": [
+          {
+            "id": "DEFAULT",
+            "value": "Default",
+            "description": "",
+            "translated_value": "Default",
+            "translated_description": ""
+          },
+          {
+            "id": "SHORT",
+            "value": "Short",
+            "description": "",
+            "translated_value": "Short",
+            "translated_description": ""
+          },
+          {
+            "id": "LONG",
+            "value": "Long",
+            "description": "",
+            "translated_value": "Long",
+            "translated_description": ""
+          }
+        ]
+      },
+      "HEADERS_AND_LISTS": {
+        "selected_option": "DEFAULT",
+        "default_option": "DEFAULT",
+        "label": "Headers and Lists",
+        "translated_label": "Headers and Lists",
+        "options": [
+          {
+            "id": "DEFAULT",
+            "value": "Default",
+            "description": "",
+            "translated_value": "Default",
+            "translated_description": ""
+          },
+          {
+            "id": "FEWER",
+            "value": "Fewer",
+            "description": "",
+            "translated_value": "Fewer",
+            "translated_description": ""
+          },
+          {
+            "id": "MORE",
+            "value": "More",
+            "description": "",
+            "translated_value": "More",
+            "translated_description": ""
+          }
+        ]
+      }
+    }
+  }
+}

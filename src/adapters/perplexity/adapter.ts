@@ -1,10 +1,12 @@
 import type { Conversation, ConversationList, ConversationSummary } from '../../model/conversation';
+import type { Instruction, UserMemory } from '../../model/memory';
 import type { Project, ProjectSummary } from '../../model/project';
 import { fetchJson, HttpError, type FetchLike } from '../../util/http';
 import { ChatNotFoundError, parseOrThrowFor } from '../errors';
 import type { PlatformAdapter } from '../types';
 import { isoDate, toConversation } from './normalize';
 import {
+  aiProfileSchema,
   authSchema,
   collectionAnswerSchema,
   collectionListSchema,
@@ -181,6 +183,43 @@ export class PerplexityAdapter implements PlatformAdapter {
       cursor = thread.next_cursor;
     }
     return { thread: first ?? { entries: [] }, entries, complete: false };
+  }
+
+  /**
+   * The personalization settings as instructions. Perplexity shows no list of
+   * what it remembers on the plan seen, so the note says so. Birth date, gender
+   * and location are left out: they are not instructions.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const profile = parse(
+      aiProfileSchema,
+      await this.request('/rest/user/get_user_ai_profile'),
+      'profile',
+    );
+    const instructions: Instruction[] = [];
+    const add = (field: Instruction['field'], value: string | null | undefined) => {
+      if (value?.trim()) instructions.push({ field, text: value.trim() });
+    };
+    add('occupation', profile.occupation);
+    add('company', profile.company_name);
+    add('about', profile.bio);
+    // A style the user changed from Perplexity's default, as "Response length: Short".
+    for (const pref of Object.values(
+      profile.answer_styling_preferences?.preference_metadata ?? {},
+    )) {
+      if (!pref?.selected_option || pref.selected_option === pref.default_option) continue;
+      const option = pref.options?.find((o) => o.id === pref.selected_option);
+      const value = option?.value || pref.selected_option;
+      add('style', pref.label ? `${pref.label}: ${value}` : value);
+    }
+    return {
+      platform: 'perplexity',
+      memories: [],
+      memoriesShown: false,
+      instructions,
+      ...(profile.disabled === true ? { instructionsEnabled: false } : {}),
+      ...(profile.use_memory === false ? { memoryEnabled: false } : {}),
+    };
   }
 
   /** A link signed again for a file of a chat read before. */

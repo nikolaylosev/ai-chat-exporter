@@ -2,7 +2,7 @@
 // stand has it given, see buildExtension); chats read with cookies, a request id
 // and the user's id, page by page; a generated picture shown in its place and the
 // uploads, byte for byte from gc.cdn.giga.chat; search with citations as links,
-// the code the sandbox ran; then every chat from the export page in one job.
+// the code the sandbox ran; then every chat from the export page in one job, and the memory note.
 import assert from 'node:assert/strict';
 import { runBulkJob, startStand, waitFor } from '../harness.mjs';
 import { fakeGigachat, gigachatChats, uuid } from '../fakes.mjs';
@@ -92,6 +92,27 @@ export default {
       await stand.ev(page, `document.querySelector('thead input[type=checkbox]').click()`);
       const job = await runBulkJob(stand, page);
       assert.deepEqual(job.counts, { done: 4 });
+
+      // Memory: one note from the export page's button.
+      await stand.ev(page, `document.querySelector('p.memory button').click()`);
+      await waitFor(
+        () =>
+          stand.ev(
+            page,
+            `!document.querySelector('p.memory button').disabled && !!document.querySelector('p.memory span')`,
+          ),
+        30000,
+        'the memory result',
+      );
+      const memoryPath = stand
+        .downloaded()
+        .find((f) => /Memory and instructions \(GigaChat\)\.md$/.test(f));
+      const said = await stand.ev(page, `document.querySelector('p.memory span')?.textContent`);
+      assert.ok(memoryPath, `the memory note (the page said: ${said})`);
+      const memoryNote = stand.read(memoryPath).toString('utf8');
+      assert.match(memoryNote, /- Likes short answers\. \(2026-12-08T09:00:00\.000Z\)/);
+      assert.match(memoryNote, /memories: 3/);
+      assert.match(memoryNote, /No instructions\./);
     } finally {
       await stand.close();
     }

@@ -1008,6 +1008,15 @@
   "mdMemoryFromChat": {
     "message": "из чата"
   },
+  "mdMemoryOff": {
+    "message": "Выключена в настройках: в чатах сервис её не использует."
+  },
+  "mdMemoryNotShown": {
+    "message": "Сервис не показывает, что он запомнил."
+  },
+  "mdFieldCompany": {
+    "message": "Компания"
+  },
   "mdFieldName": {
     "message": "Как к вам обращаться"
   },

@@ -2,7 +2,7 @@
 // stand has it given, see buildExtension); threads read with cookies, an entry a
 // page; a generated picture in its place and an upload byte for byte from Amazon
 // S3, the upload's link refused once as expired and signed again; citations as
-// links and formulas with dollar signs; then every chat from the export page, and
+// links and formulas with dollar signs; then every chat from the export page, the memory note, and
 // the project with its instructions and chat from the Projects tab.
 import assert from 'node:assert/strict';
 import { runBulkJob, startStand, waitFor } from '../harness.mjs';
@@ -89,6 +89,28 @@ export default {
       await stand.ev(page, `document.querySelector('thead input[type=checkbox]').click()`);
       const job = await runBulkJob(stand, page);
       assert.deepEqual(job.counts, { done: 4 });
+
+      // Memory: one note from the export page's button.
+      await stand.ev(page, `document.querySelector('p.memory button').click()`);
+      await waitFor(
+        () =>
+          stand.ev(
+            page,
+            `!document.querySelector('p.memory button').disabled && !!document.querySelector('p.memory span')`,
+          ),
+        30000,
+        'the memory result',
+      );
+      const memoryPath = stand
+        .downloaded()
+        .find((f) => /Memory and instructions \(Perplexity\)\.md$/.test(f));
+      const said = await stand.ev(page, `document.querySelector('p.memory span')?.textContent`);
+      assert.ok(memoryPath, `the memory note (the page said: ${said})`);
+      const memoryNote = stand.read(memoryPath).toString('utf8');
+      assert.match(memoryNote, /### Company\n\nExample Inc\./);
+      assert.match(memoryNote, /Response Length: Short/);
+      assert.match(memoryNote, /does not show what it remembers/);
+      assert.doesNotMatch(memoryNote, /Test City|2000-01-01/, 'no location or birth date');
 
       const projects = await stand.openTab(
         `chrome-extension://${stand.extensionId}/src/ui/export-page/index.html?platform=perplexity&tab=projects`,

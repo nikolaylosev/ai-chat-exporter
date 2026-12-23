@@ -14,10 +14,13 @@ const labels: MemoryLabels = {
   noMemory: 'Nothing is remembered.',
   noInstructions: 'No instructions.',
   instructionsOff: 'Turned off.',
+  memoryOff: 'Memory is off.',
+  memoryNotShown: 'Not shown.',
   fromChat: 'from a chat',
   fields: {
     name: 'What to call you',
     occupation: 'Your work',
+    company: 'Company',
     about: 'About you',
     style: 'How to answer',
     personality: 'Personality',
@@ -88,6 +91,22 @@ describe('memory note', () => {
     expect(empty).toContain('## Memory\n\nNothing is remembered.');
     const off = renderMemoryMarkdown({ ...memory, instructionsEnabled: false }, labels, at, 'UTC');
     expect(off).toContain('## Custom instructions\n\n> Turned off.\n\n### What to call you');
+  });
+
+  it('says when the memory is off, and when the service shows no list', () => {
+    const note = renderMemoryMarkdown(
+      {
+        platform: 'perplexity',
+        memories: [],
+        memoriesShown: false,
+        memoryEnabled: false,
+        instructions: [],
+      },
+      labels,
+      at,
+      'UTC',
+    );
+    expect(note).toContain('## Memory\n\n> Memory is off.\nNot shown.');
   });
 
   it("keeps a place for the user's notes in a vault", () => {

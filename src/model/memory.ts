@@ -12,6 +12,10 @@ export interface UserMemory {
   instructions: Instruction[];
   /** False when the user turned the instructions off; they are kept, unused. */
   instructionsEnabled?: boolean;
+  /** False when the user turned the memory off. */
+  memoryEnabled?: boolean;
+  /** False when the platform keeps a memory but shows no list of it (Perplexity's free plan). */
+  memoriesShown?: boolean;
 }
 
 export interface MemoryEntry {
@@ -32,6 +36,8 @@ export type InstructionField =
   | 'name'
   /** The user's work or role. */
   | 'occupation'
+  /** Where the user works. */
+  | 'company'
   /** Anything else about the user. */
   | 'about'
   /** How the model should answer. */

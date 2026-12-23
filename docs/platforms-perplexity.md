@@ -51,4 +51,8 @@ A search step with queries (`search_web_content.queries[]`) is **unverified**: t
 ## 4. Not saved yet
 
 - A project's files ("Sources"): the account had none, because of the upload limit, and no request for them was found.
-- Computer mode, Automations, Teammates, Artifacts, and memory.
+- Computer mode, Automations, Teammates and Artifacts.
+
+## 5. Memory and personalization
+
+Saved since 2026-12-23. `GET /rest/user/get_user_ai_profile` gives the personalization: `bio` (the custom instructions), `occupation`, `company_name`, `disabled`, `use_memory`, `use_search_history`, and `answer_styling_preferences.preference_metadata` (`RESPONSE_LENGTH`, `HEADERS_AND_LISTS`, each with `selected_option`, `default_option`, `label` and `options[]`). It also holds `date_of_birth`, `gender` and the location, which are not saved. The free plan's Memory settings show only the two switches; no list of what Perplexity remembers was found (`/rest/computer/memory/dream-settings` belongs to Computer mode).

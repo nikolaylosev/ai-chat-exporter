@@ -388,3 +388,41 @@ describe('GigachatAdapter.getConversation', () => {
     expect(seen.slice(1).every((h) => h.get('x-project-id') === PROJECT)).toBe(true);
   });
 });
+
+describe('GigachatAdapter.getMemory', () => {
+  it('reads every fact page by page; GigaChat has no instructions', async () => {
+    const { giga, server } = adapter({ pageCap: 2 });
+    expect(await giga.getMemory()).toEqual({
+      platform: 'gigachat',
+      memories: [
+        { id: id('f1'), text: "The user's name is Tester.", updatedAt: '2026-12-07T10:24:00.000Z' },
+        {
+          id: id('f2'),
+          text: 'Greet the user by name in a new chat.',
+          updatedAt: '2026-12-07T10:25:00.000Z',
+        },
+        { id: id('f3'), text: 'Likes short answers.', updatedAt: '2026-12-08T09:00:00.000Z' },
+      ],
+      instructions: [],
+    });
+    expect(server.requests.filter((r) => r.includes('/memory/facts'))).toEqual([
+      '/api/giga-proxy/api/v0/memory/facts?offset=0&limit=20',
+      '/api/giga-proxy/api/v0/memory/facts?offset=2&limit=20',
+    ]);
+  });
+
+  it('says when the memory is off, and when there is none', async () => {
+    const { giga } = adapter({ memoryOff: true, facts: [] });
+    expect(await giga.getMemory()).toEqual({
+      platform: 'gigachat',
+      memories: [],
+      instructions: [],
+      memoryEnabled: false,
+    });
+  });
+
+  it('says the user is signed out', async () => {
+    const { giga } = adapter({ guest: true });
+    await expect(giga.getMemory()).rejects.toMatchObject({ status: 401 });
+  });
+});
