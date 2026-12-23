@@ -528,6 +528,10 @@ Discovery ([`docs/platforms-perplexity.md`](platforms-perplexity.md)) found a JS
 - **Projects** with their description, instructions and chats. Their files are not read yet: none was at hand, and no request for them was found.
 - **Access asked for**, as for Qwen: the optional host `www.perplexity.ai` and its two file hosts, the content script registered once allowed.
 
+### Memory and custom instructions
+
+What a platform keeps about the user beyond the chats is read by the adapter's optional `getMemory()` (`model/memory.ts`): its memories, each with a date and the chat it came from when the platform says, and the user's instructions under fields of the extension's own (`name`, `occupation`, `about`, `style`, `personality`), so a note reads the same whatever the platform calls them. The export page's Chats tab has a button for the platforms in `MEMORY_PLATFORMS` (`shared/platform.ts`; ChatGPT for now). The worker (`background/memory-export.ts`) reads the memory in a platform tab and writes one Markdown note, `Memory and instructions (<Platform>).md`, at the export root, or beside the platform's chats in a vault. The note is a snapshot: a later one replaces it, and in a vault the user's own properties and notes in it are kept, as for a chat. It is always Markdown, like a project's note.
+
 ## 8. Output layout and naming
 
 ```
@@ -798,3 +802,4 @@ Every new dependency is justified in its commit message.
 | 83  | Alice AI's advertising dropped from notes, unknown blocks named as unreadable                                                            | The advertising is not part of the answer; a block that is should not vanish silently                                                                                                                                                                                  |
 | 84  | GigaChat's citations put where the web app shows them, never inside fenced code                                                          | Its `indexes` count UTF-16 units, as JavaScript strings do; a link inside code would change the code                                                                                                                                                                   |
 | 85  | Perplexity's file id is its link without the signature                                                                                   | The links expire in about twenty minutes and are signed anew on each read; the id must stay the same to sign one again                                                                                                                                                 |
+| 86  | Memory and custom instructions as one note per platform, saved from a button                                                             | They belong to no chat; repeated in every note they would be noise, and the chats change far more often than they do                                                                                                                                                   |

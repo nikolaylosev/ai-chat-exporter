@@ -7,6 +7,7 @@ import { cancelJob, resumeJob, startJob } from './queue';
 import { detectPlatform } from '../shared/platform';
 import { registry } from './registry';
 import { watchOptionalAccess } from './optional-scripts';
+import { exportMemory } from './memory-export';
 import { ensureContentScript, WorkerTab } from './tabs';
 import { obsidianRest } from './vault';
 import { loadSettings } from '../shared/settings';
@@ -56,6 +57,7 @@ handle('background', {
     if (opened) await chrome.tabs.remove(tabId).catch(() => undefined);
     return null;
   },
+  'memory:export': ({ platform }) => exportMemory(platform),
   'projects:list': async ({ platform }) => {
     const tab = new WorkerTab(platform);
     try {

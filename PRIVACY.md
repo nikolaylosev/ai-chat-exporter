@@ -9,6 +9,7 @@ When you ask it to export, the extension reads, from the service you are signed 
 - your conversations: messages, their dates, the model's answers, thinking, searches and tool calls;
 - the files in them: your uploads, files the model created, images;
 - your projects (Gemini notebooks): their names, instructions, files and chats;
+- when you ask for it, what the service remembers about you and your custom instructions;
 - the list of your conversations and projects, to show them on the export page.
 
 It reads them through your existing session on that service, with the same requests the service's own web page makes. It does not ask for, read or store your passwords. The access token some services require is kept in memory only while the extension works, and is never saved or logged.

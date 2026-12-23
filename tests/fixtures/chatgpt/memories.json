@@ -1,0 +1,39 @@
+{
+  "memories": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000f1",
+      "content": "Prefers answers in Russian.",
+      "updated_at": "2025-05-04",
+      "gizmo_id": null,
+      "status": "warm",
+      "conversation_id": "00000000-0000-4000-8000-0000000000f9",
+      "created_timestamp": null,
+      "last_updated": null,
+      "labels": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000f2",
+      "content": "Works on a Chrome extension\nthat exports chats.",
+      "updated_at": "2024-11-18",
+      "gizmo_id": null,
+      "status": "warm",
+      "conversation_id": null,
+      "created_timestamp": null,
+      "last_updated": null,
+      "labels": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000f3",
+      "content": "  ",
+      "updated_at": "2024-11-18",
+      "gizmo_id": null,
+      "status": "warm",
+      "conversation_id": null,
+      "created_timestamp": null,
+      "last_updated": null,
+      "labels": null
+    }
+  ],
+  "memory_max_tokens": 10000,
+  "memory_num_tokens": 120
+}

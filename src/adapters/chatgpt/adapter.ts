@@ -5,6 +5,7 @@ import type {
   ConversationOptions,
   ConversationSummary,
 } from '../../model/conversation';
+import type { Instruction, InstructionField, UserMemory } from '../../model/memory';
 import type { Project, ProjectSummary } from '../../model/project';
 import { fetchJson, HttpError, type FetchLike } from '../../util/http';
 import { log } from '../../shared/logger';
@@ -14,7 +15,9 @@ import { toConversation, type FileRef } from './normalize';
 import {
   conversationListSchema,
   conversationSchema,
+  customInstructionsSchema,
   downloadSchema,
+  memoriesSchema,
   projectChatsSchema,
   projectDetailSchema,
   projectSidebarSchema,
@@ -478,6 +481,45 @@ export class ChatgptAdapter implements PlatformAdapter {
       updatedAt: p.updatedAt,
       url: `${this.origin}/g/${p.shortUrl}/project`,
       knowledgeCount: p.files.length,
+    };
+  }
+
+  /**
+   * What ChatGPT remembers about the user and the custom instructions, as the
+   * settings show them. A chat a memory came from is linked when ChatGPT says.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const [rawMemories, rawInstructions] = await Promise.all([
+      this.get('/backend-api/memories?include_memory_entries=true'),
+      this.get('/backend-api/user_system_messages'),
+    ]);
+    const { memories } = parse(memoriesSchema, rawMemories, 'memories');
+    const custom = parse(customInstructionsSchema, rawInstructions, 'custom instructions');
+    const instructions: Instruction[] = [];
+    const add = (field: InstructionField, value: string | null | undefined) => {
+      if (value?.trim()) instructions.push({ field, text: value.trim() });
+    };
+    add('name', custom.name_user_message);
+    add('occupation', custom.role_user_message);
+    add('about', custom.other_user_message);
+    // Fields of the older form, which ChatGPT still keeps.
+    add('about', custom.about_user_message);
+    add('style', custom.traits_model_message);
+    add('style', custom.about_model_message);
+    const personality = custom.personality_type_selection?.trim();
+    if (personality && personality !== 'default') add('personality', personality);
+    return {
+      platform: 'chatgpt',
+      memories: (memories ?? [])
+        .filter((m) => m.content.trim())
+        .map((m) => ({
+          id: m.id,
+          text: m.content.trim(),
+          updatedAt: m.updated_at ?? null,
+          ...(m.conversation_id ? { conversationUrl: this.chatUrl(m.conversation_id) } : {}),
+        })),
+      instructions,
+      ...(custom.enabled === false ? { instructionsEnabled: false } : {}),
     };
   }
 

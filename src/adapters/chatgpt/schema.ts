@@ -221,3 +221,28 @@ export type RawSearchEntry = z.infer<typeof searchEntrySchema>;
 export type RawWritingBlock = z.infer<typeof writingBlockSchema>;
 export type RawContentReference = z.infer<typeof contentReferenceSchema>;
 export type RawGenui = z.infer<typeof genuiSchema>;
+
+/** `GET /backend-api/memories`: what ChatGPT remembers about the user. */
+export const memoriesSchema = z.looseObject({
+  memories: list(
+    z.looseObject({
+      id: z.string(),
+      content: text,
+      /** A date, `YYYY-MM-DD`. */
+      updated_at: optionalText,
+      conversation_id: optionalText,
+    }),
+  ),
+});
+
+/** `GET /backend-api/user_system_messages`: the custom instructions. */
+export const customInstructionsSchema = z.looseObject({
+  enabled: z.boolean().nullish().catch(null),
+  name_user_message: optionalText,
+  role_user_message: optionalText,
+  about_user_message: optionalText,
+  other_user_message: optionalText,
+  about_model_message: optionalText,
+  traits_model_message: optionalText,
+  personality_type_selection: optionalText,
+});

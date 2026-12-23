@@ -1,4 +1,5 @@
 import type { Conversation, ConversationList, ConversationOptions } from '../model/conversation';
+import type { UserMemory } from '../model/memory';
 import type { Platform } from '../shared/platform';
 
 /**
@@ -25,4 +26,6 @@ export interface PlatformAdapter {
   getConversation(id: string, options?: ConversationOptions): Promise<Conversation>;
   /** A new link for a file of a conversation read before; for links that expire. */
   fileLink?(conversationId: string, attachmentId: string): Promise<string | null>;
+  /** What the platform remembers about the user and the user's instructions. */
+  getMemory?(): Promise<UserMemory>;
 }

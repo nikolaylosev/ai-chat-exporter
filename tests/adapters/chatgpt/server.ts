@@ -44,6 +44,9 @@ export interface ServerOptions {
   rateLimited?: number;
   /** File links always answer 429. */
   fileLinksRateLimited?: boolean;
+  /** `memories` and `user_system_messages` answers; the fixtures by default. */
+  memories?: unknown;
+  customInstructions?: unknown;
 }
 
 /**
@@ -89,6 +92,12 @@ export function chatgptServer(conversations: Record<string, unknown>, opts: Serv
       });
     }
     if (!authorized) return json({ detail: 'Unauthorized' }, 401);
+    if (u.pathname === '/backend-api/memories') {
+      return json(opts.memories ?? fixture('memories.json'));
+    }
+    if (u.pathname === '/backend-api/user_system_messages') {
+      return json(opts.customInstructions ?? fixture('user-system-messages.json'));
+    }
     if (u.pathname === '/backend-api/gizmos/snorlax/sidebar') {
       if (opts.sidebarBroken) return json({ items: 'nope' });
       const pages = opts.sidebarPages ?? [[]];

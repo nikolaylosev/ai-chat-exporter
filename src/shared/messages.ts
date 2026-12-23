@@ -4,6 +4,7 @@ import type {
   ConversationOptions,
   ConversationSummary,
 } from '../model/conversation';
+import type { UserMemory } from '../model/memory';
 import type { Project, ProjectSummary } from '../model/project';
 import type { SweepState } from '../adapters/gemini/search';
 import { errorCode, isUserOutcome, type ErrorCode } from './errors';
@@ -61,6 +62,11 @@ export type ExportResult =
       /** The Markdown file, or the archive when saving as ZIP. */
       location: SavedLocation;
     }
+  | { ok: false; code: ErrorCode; message: string };
+
+/** The memory note of a platform: how many entries it holds and where it went. */
+export type MemoryExportResult =
+  | { ok: true; memoryCount: number; instructionCount: number; location: SavedLocation }
   | { ok: false; code: ErrorCode; message: string };
 
 /** The open chat's note, without its files, for the clipboard. */
@@ -131,6 +137,8 @@ interface Contract {
     /** Closes a tab from `platform:tab` if the extension opened it. */
     'platform:tab-done': { request: { tabId: number; opened: boolean }; response: null };
     'projects:list': { request: { platform: Platform }; response: ProjectSummary[] };
+    /** Saves the platform's memory and the user's instructions as one note. */
+    'memory:export': { request: { platform: Platform }; response: MemoryExportResult };
     /** The project of a tab's page or chat, injecting the content script if needed. */
     'project:of-tab': {
       request: { tabId: number };
@@ -208,6 +216,8 @@ interface Contract {
     'project:get': { request: { id: string }; response: Project };
     /** The project of the open page or chat, if any. */
     'project:current': { request: Empty; response: { id: string; name: string } | null };
+    /** The platform's memory and the user's instructions (`MEMORY_PLATFORMS` in shared/platform). */
+    'memory:get': { request: Empty; response: UserMemory };
     'panel:show': { request: PanelView; response: null };
     'conversation:current-id': { request: Empty; response: { id: string | null } };
     'conversation:get': {

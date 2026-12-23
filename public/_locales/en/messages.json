@@ -496,6 +496,26 @@
   "exportTabProjects": {
     "message": "Projects"
   },
+  "exportMemorySave": {
+    "message": "Save memory and instructions"
+  },
+  "exportMemorySaving": {
+    "message": "Saving memory…"
+  },
+  "exportMemoryHint": {
+    "message": "What the service remembers about you and your custom instructions, as one note beside the chats."
+  },
+  "exportMemoryDone": {
+    "message": "Memory saved: $ARG1$ entries, $ARG2$ instructions.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
   "exportTabNotebooks": {
     "message": "Notebooks"
   },
@@ -961,6 +981,47 @@
   },
   "mdMyNotes": {
     "message": "My notes"
+  },
+  "mdMemoryTitle": {
+    "message": "Memory and instructions ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMemory": {
+    "message": "Memory"
+  },
+  "mdInstructions": {
+    "message": "Custom instructions"
+  },
+  "mdNoMemory": {
+    "message": "Nothing is remembered."
+  },
+  "mdNoInstructions": {
+    "message": "No instructions."
+  },
+  "mdInstructionsOff": {
+    "message": "Turned off in the settings: kept, but not used in chats."
+  },
+  "mdMemoryFromChat": {
+    "message": "from a chat"
+  },
+  "mdFieldName": {
+    "message": "What to call you"
+  },
+  "mdFieldOccupation": {
+    "message": "Your work"
+  },
+  "mdFieldAbout": {
+    "message": "About you"
+  },
+  "mdFieldStyle": {
+    "message": "How to answer"
+  },
+  "mdFieldPersonality": {
+    "message": "Personality"
   },
   "mdKeepNotes": {
     "message": "Write below this line: it is kept when the chat is saved again."

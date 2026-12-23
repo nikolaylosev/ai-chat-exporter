@@ -21,6 +21,9 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
   perplexity: 'Perplexity',
 };
 
+/** Platforms whose memory and custom instructions the extension reads. */
+export const MEMORY_PLATFORMS: readonly Platform[] = ['chatgpt'];
+
 const PLATFORM_HOSTS: Record<string, Platform> = {
   'claude.ai': 'claude',
   'gemini.google.com': 'gemini',

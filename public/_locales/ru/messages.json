@@ -496,6 +496,26 @@
   "exportTabProjects": {
     "message": "Проекты"
   },
+  "exportMemorySave": {
+    "message": "Сохранить память и инструкции"
+  },
+  "exportMemorySaving": {
+    "message": "Сохраняю память…"
+  },
+  "exportMemoryHint": {
+    "message": "Что сервис запомнил о вас и ваши пользовательские инструкции — одной заметкой рядом с чатами."
+  },
+  "exportMemoryDone": {
+    "message": "Память сохранена: записей — $ARG1$, инструкций — $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
   "exportTabNotebooks": {
     "message": "Блокноты"
   },
@@ -961,6 +981,47 @@
   },
   "mdMyNotes": {
     "message": "Мои заметки"
+  },
+  "mdMemoryTitle": {
+    "message": "Память и инструкции ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMemory": {
+    "message": "Память"
+  },
+  "mdInstructions": {
+    "message": "Пользовательские инструкции"
+  },
+  "mdNoMemory": {
+    "message": "Ничего не запомнено."
+  },
+  "mdNoInstructions": {
+    "message": "Инструкций нет."
+  },
+  "mdInstructionsOff": {
+    "message": "Выключены в настройках: сохранены, но в чатах не используются."
+  },
+  "mdMemoryFromChat": {
+    "message": "из чата"
+  },
+  "mdFieldName": {
+    "message": "Как к вам обращаться"
+  },
+  "mdFieldOccupation": {
+    "message": "Чем вы занимаетесь"
+  },
+  "mdFieldAbout": {
+    "message": "О вас"
+  },
+  "mdFieldStyle": {
+    "message": "Как отвечать"
+  },
+  "mdFieldPersonality": {
+    "message": "Личность"
   },
   "mdKeepNotes": {
     "message": "Пишите ниже этой строки: это сохранится, когда чат будет сохранён снова."

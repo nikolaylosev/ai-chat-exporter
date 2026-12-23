@@ -1,0 +1,14 @@
+{
+  "object": "user_system_message_detail",
+  "enabled": true,
+  "name_user_message": "Tester",
+  "role_user_message": "Engineer",
+  "about_user_message": "",
+  "other_user_message": "Lives in a test city.",
+  "about_model_message": "Answer briefly.",
+  "traits_model_message": "Be direct.",
+  "personality_type_selection": "default",
+  "disabled_tools": [],
+  "traits_enabled": true,
+  "personality_traits": {}
+}

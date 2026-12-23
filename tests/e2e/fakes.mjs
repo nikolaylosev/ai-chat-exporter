@@ -72,6 +72,11 @@ export function fakeChatgpt({
         ? json(res, { items: [] })
         : json(res, { detail: 'Unauthorized' }, 401);
     }
+    if (url.pathname === '/backend-api/memories')
+      return json(res, fixture('chatgpt', 'memories.json'));
+    if (url.pathname === '/backend-api/user_system_messages') {
+      return json(res, fixture('chatgpt', 'user-system-messages.json'));
+    }
     let m;
     if (url.pathname === '/backend-api/conversations') {
       const all = url.searchParams.get('is_archived') === 'true' ? archived : history;
