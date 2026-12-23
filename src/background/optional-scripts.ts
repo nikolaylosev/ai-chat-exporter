@@ -1,5 +1,6 @@
 import aliceScript from '../content/alice.ts?script';
 import gigachatScript from '../content/gigachat.ts?script';
+import perplexityScript from '../content/perplexity.ts?script';
 import deepseekScript from '../content/deepseek.ts?script';
 import qwenScript from '../content/qwen.ts?script';
 import { log } from '../shared/logger';
@@ -29,6 +30,7 @@ const SCRIPTS: Partial<Record<Platform, chrome.scripting.RegisteredContentScript
   qwen: script(qwenScript, 'qwen', 'https://chat.qwen.ai/*'),
   alice: script(aliceScript, 'alice', 'https://alice.yandex.ru/*'),
   gigachat: script(gigachatScript, 'gigachat', 'https://giga.chat/*'),
+  perplexity: script(perplexityScript, 'perplexity', 'https://www.perplexity.ai/*'),
 };
 
 /** The platform's registered script files, when it has one. */

@@ -24,8 +24,8 @@ STRINGS = {
     "untitledNotebook": ("Untitled notebook", "Блокнот без названия"),
     # Popup
     "popupUnsupported": (
-        "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru or giga.chat to export it.",
-        "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru или giga.chat, чтобы сохранить его.",
+        "Open a chat on claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru, giga.chat or perplexity.ai to export it.",
+        "Откройте чат на claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru, giga.chat или perplexity.ai, чтобы сохранить его.",
     ),
     "popupDetected": ("$1 chat is open.", "Открыт чат $1."),
     "popupNotAChat": (
@@ -287,8 +287,8 @@ STRINGS = {
     ),
     # Errors (error_<code>, see src/shared/errors.ts)
     "error_unsupported_page": (
-        "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Alice AI or GigaChat chat first.",
-        "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Алисы AI или GigaChat.",
+        "Open a Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Alice AI, GigaChat or Perplexity chat first.",
+        "Сначала откройте чат Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Алисы AI, GigaChat или Perplexity.",
     ),
     "error_tab_not_loaded": (
         "The site did not open in a background tab. Open it in a tab, wait until it loads, and try again.",

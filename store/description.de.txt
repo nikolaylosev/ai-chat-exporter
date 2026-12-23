@@ -41,6 +41,7 @@ UNTERSTÜTZTE DIENSTE
 • Qwen: Chats und Projekte mit erzeugten Bildern.
 • Alice AI: Chats mit erzeugten Bildern und Suchquellen.
 • GigaChat: Chats mit Suchquellen, ausgeführtem Code und erzeugten Bildern.
+• Perplexity: Chats und Projekte mit ihren Quellen, erzeugten Bildern und Uploads.
 Oberfläche auf Englisch und Russisch.
 
 Dies ist ein inoffizielles, unabhängiges Projekt. Es steht in keiner Verbindung zu den Unternehmen hinter diesen Diensten und wird von ihnen weder unterstützt noch gesponsert. Produktnamen sind Marken ihrer Inhaber. Die Erweiterung nutzt interne Webschnittstellen der Dienste, die sich jederzeit ändern können; Sie sind dafür verantwortlich, sie im Einklang mit den Nutzungsbedingungen jedes Dienstes zu verwenden.

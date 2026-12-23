@@ -1,10 +1,10 @@
 # Architecture
 
-CodingCat AI Chat Exporter is a Chrome extension (Manifest V3) that saves conversations from **claude.ai**, **gemini.google.com**, **grok.com**, **chatgpt.com**, **chat.deepseek.com**, **chat.qwen.ai**, **alice.yandex.ru** and **giga.chat** to the local disk. Each conversation becomes a folder with a Markdown file and all of its attachments in their original formats. Projects are exported with their instructions, files and chats on every platform that has them (Gemini's are its notebooks; DeepSeek has none, and those of Alice AI and GigaChat are not read yet).
+CodingCat AI Chat Exporter is a Chrome extension (Manifest V3) that saves conversations from **claude.ai**, **gemini.google.com**, **grok.com**, **chatgpt.com**, **chat.deepseek.com**, **chat.qwen.ai**, **alice.yandex.ru**, **giga.chat** and **www.perplexity.ai** to the local disk. Each conversation becomes a folder with a Markdown file and all of its attachments in their original formats. Projects are exported with their instructions, files and chats on every platform that has them (Gemini's are its notebooks; DeepSeek has none, and those of Alice AI and GigaChat are not read yet).
 
 This document describes how the extension is built and why. It is meant for anyone who reads or changes the code.
 
-> **Status:** all eight platforms are built; version 1.0 is being stabilized. This document describes the code as it is. What each platform's internal API returns is recorded, from real traffic, in [`platforms-claude.md`](platforms-claude.md), [`platforms-gemini.md`](platforms-gemini.md), [`platforms-grok.md`](platforms-grok.md), [`platforms-chatgpt.md`](platforms-chatgpt.md), [`platforms-deepseek.md`](platforms-deepseek.md), [`platforms-qwen.md`](platforms-qwen.md), [`platforms-alice.md`](platforms-alice.md) and [`platforms-gigachat.md`](platforms-gigachat.md).
+> **Status:** all nine platforms are built; version 1.0 is being stabilized. This document describes the code as it is. What each platform's internal API returns is recorded, from real traffic, in [`platforms-claude.md`](platforms-claude.md), [`platforms-gemini.md`](platforms-gemini.md), [`platforms-grok.md`](platforms-grok.md), [`platforms-chatgpt.md`](platforms-chatgpt.md), [`platforms-deepseek.md`](platforms-deepseek.md), [`platforms-qwen.md`](platforms-qwen.md), [`platforms-alice.md`](platforms-alice.md), [`platforms-gigachat.md`](platforms-gigachat.md) and [`platforms-perplexity.md`](platforms-perplexity.md).
 
 ## Contents
 
@@ -37,7 +37,7 @@ This document describes how the extension is built and why. It is meant for anyo
 - Show progress, allow cancellation, and write an error report for bulk exports.
 - A keyboard shortcut (`Alt+Shift+S`, `Option+Shift+S` on macOS) exports the current chat.
 - A settings page.
-- Platforms: claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru and giga.chat.
+- Platforms: claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru, giga.chat and www.perplexity.ai.
 
 ### Not in version 1.0
 
@@ -69,7 +69,7 @@ src/
     outline.ts              a chat's messages as the messages page lists them (pure)
     export-conversation.ts  one conversation: sink choice, registry, write
     tabs.ts                 content script injection, background platform tab for bulk work
-    optional-scripts.ts     content scripts of platforms allowed later (DeepSeek, Qwen, Alice AI, GigaChat), registered once allowed
+    optional-scripts.ts     content scripts of platforms allowed later (DeepSeek, Qwen, Alice AI, GigaChat, Perplexity), registered once allowed
     report.ts               bulk export report (pure)
     project-export.ts       project folder plan and project note (pure)
     project-job.ts          a project in a bulk job: knowledge files, its chats, the note
@@ -95,6 +95,7 @@ src/
                             registered at run time, like DeepSeek's
     alice.ts                content script for alice.yandex.ru (isolated world): cookies only, no token
     gigachat.ts             content script for giga.chat (isolated world): cookies only, no token
+    perplexity.ts           content script for www.perplexity.ai (isolated world): cookies only, no token
   adapters/
     types.ts                PlatformAdapter interface
     errors.ts               PlatformFormatError (the field that changed), PlatformBusyError
@@ -150,6 +151,11 @@ src/
       normalize.ts          messages -> model: parts in order, citations at their places, tools, pictures in place
       urls.ts               chat id from a URL, file links
       adapter.ts            PlatformAdapter for giga.chat: the user's id for x-project-id, list and messages by pages
+    perplexity/
+      schema.ts             zod schemas of the answers: only ids are strict
+      normalize.ts          entries -> model: question and answer, citations, formulas, searches, pictures
+      urls.ts               chat and project ids from a URL, file hosts, file ids without the signature
+      adapter.ts            PlatformAdapter for www.perplexity.ai: lists by offsets, entries by cursor, projects, links signed again
   model/
     conversation.ts         normalized data model
     project.ts              Claude Project: instructions, knowledge base, chats
@@ -188,7 +194,7 @@ src/
     job.ts                  bulk export state shared by the worker and the export page
     location.ts             "Saved to …" labels
     platform.ts             platform detection by URL
-    optional-hosts.ts       platforms read only once the user allows them (DeepSeek, Qwen, Alice AI, GigaChat): hosts, check, request
+    optional-hosts.ts       platforms read only once the user allows them (DeepSeek, Qwen, Alice AI, GigaChat, Perplexity): hosts, check, request
     list-cache.ts           Gemini's chat list as last read, remembered between visits
     search-cache.ts         chats found by Gemini's search and where it stopped, remembered between visits
     i18n.ts, logger.ts
@@ -278,7 +284,16 @@ For every platform the adapter runs in a platform tab: an open one, or one the e
 
 ```ts
 interface PlatformAdapter {
-  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen' | 'alice' | 'gigachat';
+  platform:
+    | 'claude'
+    | 'gemini'
+    | 'grok'
+    | 'chatgpt'
+    | 'deepseek'
+    | 'qwen'
+    | 'alice'
+    | 'gigachat'
+    | 'perplexity';
   getCurrentConversationId(): string | null;
   // onProgress: chats read so far, for a list that loads slowly
   listConversations(onProgress?: (loaded: number) => void): Promise<ConversationList>;
@@ -316,7 +331,16 @@ Every adapter has project methods (`listProjects`, `getProject` with instruction
 ```ts
 interface ConversationSummary {
   id: string;
-  platform: 'claude' | 'gemini' | 'grok' | 'chatgpt' | 'deepseek' | 'qwen' | 'alice' | 'gigachat';
+  platform:
+    | 'claude'
+    | 'gemini'
+    | 'grok'
+    | 'chatgpt'
+    | 'deepseek'
+    | 'qwen'
+    | 'alice'
+    | 'gigachat'
+    | 'perplexity';
   title: string;
   createdAt: string | null; // ISO 8601; null if the platform does not provide it
   updatedAt: string | null;
@@ -492,6 +516,18 @@ Discovery ([`docs/platforms-gigachat.md`](platforms-gigachat.md)) found a JSON A
 - **Access asked for**, as for Qwen: the optional hosts `giga.chat` and `gc.cdn.giga.chat`, the content script registered once allowed.
 - **Scope:** chats only. GigaChat's "projects" are documents and presentations, and its agents and memory are not read yet.
 
+### Perplexity
+
+Discovery ([`docs/platforms-perplexity.md`](platforms-perplexity.md)) found a JSON API under `/rest/`, so the adapter works like the others: same-origin `fetch` from the content script, zod schemas.
+
+- **Cookies only**, with the web app's `version` and `source` on every request. A guest gets empty lists with HTTP 200, so an empty first page of the list is followed by `/api/auth/session`: no user becomes the `401` of the other platforms.
+- **Lists** (chats, projects, a project's chats) by offsets, read until a page brings nothing new; the offset moves by what a page gave. Project chats are in the chat list too, with their project's name.
+- **Conversation** `rest/thread/<slug>` by `cursor`, oldest first: each entry becomes the question and its answer. `ask_text` is the answer's Markdown, `web_results` a web search (the queries from `pro_search_steps`), generated `media_items` pictures in place; pictures found on the web are left out, other blocks named as unreadable. An entry not `COMPLETED` is an answer that did not finish.
+- **Citations** `[N]` point to the N-th web result, uploads included. They become links named after the page; one pointing to an upload stays a number, since its link expires.
+- **Files** come from two Amazon S3 hosts by links signed for about twenty minutes. A file's id is its link without the signature, so `fileLink` reads the thread again and returns the newly signed link when a download is refused. Uploaded pictures are saved as Perplexity keeps them, re-encoded as JPEG, and marked so.
+- **Projects** with their description, instructions and chats. Their files are not read yet: none was at hand, and no request for them was found.
+- **Access asked for**, as for Qwen: the optional host `www.perplexity.ai` and its two file hosts, the content script registered once allowed.
+
 ## 8. Output layout and naming
 
 ```
@@ -511,6 +547,7 @@ Downloads/
     <Title> - <YYYY-MM-DD> (Qwen)/
     <Title> - <YYYY-MM-DD> (Alice AI)/
     <Title> - <YYYY-MM-DD> (GigaChat)/
+    <Title> - <YYYY-MM-DD> (Perplexity)/
     Projects/
       <Project name> (Claude)/                   also (ChatGPT), (Grok) and (Qwen)
         <Project name> (Claude).md               description, instructions, file and chat links
@@ -567,7 +604,7 @@ The output targets Obsidian but stays plain Markdown.
 
 - YAML frontmatter with `title`, `platform`, `conversation_id`, `url`, `created`, `updated`, `created_source`, `exported`, `model`, `project`, `message_count`, `attachments`, `tags`. Obsidian reads it as Properties.
 - One `##` heading per message: role and local time.
-- Model replies keep the platform's original Markdown (code blocks with languages, tables, lists, `$…$` / `$$…$$` math); all eight platforms give Markdown (Alice AI's `\[…\]` and `\(…\)` math is rewritten with dollar signs). Platform marks that mean nothing outside its page are removed or replaced: Gemini's `[cite: N]`, Grok's `<grok:render>` cards, DeepSeek's `[citation:N]`, Qwen's `[[N]]`, Alice AI's links labelled with a number in backticks, GigaChat's citation places, ChatGPT's `<Cite>`, `<Entity>`, `<FileCite>` and `<WritingBlock>`.
+- Model replies keep the platform's original Markdown (code blocks with languages, tables, lists, `$…$` / `$$…$$` math); all nine platforms give Markdown (the `\[…\]` and `\(…\)` math of Alice AI and Perplexity is rewritten with dollar signs). Platform marks that mean nothing outside its page are removed or replaced: Gemini's `[cite: N]`, Grok's `<grok:render>` cards, DeepSeek's `[citation:N]`, Qwen's `[[N]]`, Alice AI's links labelled with a number in backticks, GigaChat's citation places, Perplexity's `[N]`, ChatGPT's `<Cite>`, `<Entity>`, `<FileCite>` and `<WritingBlock>`.
 - A code fence a message leaves open (a reply that stopped inside a code block) is closed at the end of the message's text (`closeFences`); left open, it would turn the rest of the note into code. The archive search, reading notes saved before this, ends such a fence at the next message heading with its time or at a section heading of the note.
 - Thinking, web search results and tool calls become collapsible Obsidian callouts (`> [!note]-`, `> [!info]-`, `> [!abstract]-`). Each type can be turned off in settings. The thinking callout says how long the model thought when the platform tells: Claude from the block's `start_timestamp` and `stop_timestamp`, Grok from the response's `thinkingStartTime` and `thinkingEndTime`, ChatGPT from the turn's `reasoning_recap` (`finished_duration_sec`), DeepSeek from `elapsed_secs`; Gemini does not tell.
 - An answer that stopped before it was finished ends with a line in italics saying so.
@@ -626,7 +663,7 @@ The queue lives in the service worker.
 - `permissions` are added phase by phase, only when code starts using them. Current set: `downloads`, `storage`, `offscreen`, `activeTab`, `scripting`, `notifications`, `clipboardWrite` (the popup copies a chat's Markdown once the worker has read the chat, which can take longer than a click's activation lasts; the page button's copy goes through the offscreen document, created with the `CLIPBOARD` reason as well as `BLOBS`). `tabs` is not needed: `activeTab` and the platforms' host permissions give access to the tab URL. The README lists each permission with the reason.
 - `commands` for the keyboard shortcut. Users can rebind it in `chrome://extensions/shortcuts`; the options page shows the current binding.
 - `host_permissions`: `https://claude.ai/*`, `https://gemini.google.com/*`, and Gemini's file hosts `https://lh3.googleusercontent.com/*`, `https://lh3.google.com/*` (where the first one redirects some images) and `https://contribution.usercontent.google.com/*`, Gemini's script hosts `https://www.gstatic.com/*` and `https://gemini.gstatic.com/*` (read only to find the search query again, see [Gemini](#gemini)), `https://grok.com/*` with its file host `https://assets.grok.com/*`, and `https://chatgpt.com/*`, whose signed file links are on the same host. The file hosts are needed only when the offscreen document fetches files for a chosen folder or a ZIP, since `chrome.downloads` needs no permission. The list is kept minimal and each entry is justified in the README.
-- `optional_host_permissions`: `https://chat.deepseek.com/*` and its file host `https://files.deepseeksvc.com/*`; `https://chat.qwen.ai/*` and its file host `https://cdn.qwenlm.ai/*`; `https://alice.yandex.ru/*`; `https://giga.chat/*` and its file host `https://gc.cdn.giga.chat/*`; `https://images.openai.com/*`, where ChatGPT keeps its copies of the pictures an image search put in a reply, asked for on the options page (`PICTURE_HOSTS`). The ChatGPT adapter first reads such a picture on the chat page itself, as the page does to show it, and passes it on as a `data:` URL; only when the page may not read it does a sink fetch the URL, which needs this host wherever the note goes (an export with files into Downloads is a ZIP too). A host added to `host_permissions` in an update makes Chrome turn the extension off for every user until they accept it, so a platform added after the first release is optional (`shared/optional-hosts.ts`). The manifest cannot list its content script either, since a content script's sites count as required access. The popup and the export page show **Allow access** while the hosts are not granted and call `chrome.permissions.request` from that click (the worker cannot ask). The worker registers the content script with `chrome.scripting.registerContentScripts` when access is there, on every start (a new version's file has another name, so a kept registration is updated) and on `permissions.onAdded`, when the open tabs of the platform get the script at once; on `onRemoved` it unregisters it. Work started without access (the shortcut, a job) stops with the `platform-access` error. The e2e stand cannot answer Chrome's dialog, so its build turns the optional hosts into required ones (`buildExtension`); the registration is still the extension's.
+- `optional_host_permissions`: `https://chat.deepseek.com/*` and its file host `https://files.deepseeksvc.com/*`; `https://chat.qwen.ai/*` and its file host `https://cdn.qwenlm.ai/*`; `https://alice.yandex.ru/*`; `https://giga.chat/*` and its file host `https://gc.cdn.giga.chat/*`; `https://www.perplexity.ai/*` and its file hosts `https://ppl-ai-file-upload.s3.amazonaws.com/*` and `https://user-gen-media-assets.s3.amazonaws.com/*`; `https://images.openai.com/*`, where ChatGPT keeps its copies of the pictures an image search put in a reply, asked for on the options page (`PICTURE_HOSTS`). The ChatGPT adapter first reads such a picture on the chat page itself, as the page does to show it, and passes it on as a `data:` URL; only when the page may not read it does a sink fetch the URL, which needs this host wherever the note goes (an export with files into Downloads is a ZIP too). A host added to `host_permissions` in an update makes Chrome turn the extension off for every user until they accept it, so a platform added after the first release is optional (`shared/optional-hosts.ts`). The manifest cannot list its content script either, since a content script's sites count as required access. The popup and the export page show **Allow access** while the hosts are not granted and call `chrome.permissions.request` from that click (the worker cannot ask). The worker registers the content script with `chrome.scripting.registerContentScripts` when access is there, on every start (a new version's file has another name, so a kept registration is updated) and on `permissions.onAdded`, when the open tabs of the platform get the script at once; on `onRemoved` it unregisters it. Work started without access (the shortcut, a job) stops with the `platform-access` error. The e2e stand cannot answer Chrome's dialog, so its build turns the optional hosts into required ones (`buildExtension`); the registration is still the extension's.
 - No external servers. All data stays on the user's machine.
 - Test fixtures contain only anonymized data: message text, names, emails and organization ids are replaced.
 
@@ -760,3 +797,4 @@ Every new dependency is justified in its commit message.
 | 82  | Alice AI's empty answer checked against its sign-in state                                                                                | A guest gets `{}` with HTTP 200, so a lost sign-in would look like an account with no chats                                                                                                                                                                            |
 | 83  | Alice AI's advertising dropped from notes, unknown blocks named as unreadable                                                            | The advertising is not part of the answer; a block that is should not vanish silently                                                                                                                                                                                  |
 | 84  | GigaChat's citations put where the web app shows them, never inside fenced code                                                          | Its `indexes` count UTF-16 units, as JavaScript strings do; a link inside code would change the code                                                                                                                                                                   |
+| 85  | Perplexity's file id is its link without the signature                                                                                   | The links expire in about twenty minutes and are signed anew on each read; the id must stay the same to sign one again                                                                                                                                                 |

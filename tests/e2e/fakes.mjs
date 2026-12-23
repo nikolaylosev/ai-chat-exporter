@@ -703,3 +703,97 @@ export function fakeGigachat({ chats = [], files = {} } = {}) {
 export function gigachatChats(names) {
   return names.map((name) => fixture('gigachat', `chat-${name}.json`));
 }
+
+/**
+ * www.perplexity.ai: the session, the list and threads by cursor (one entry a
+ * page), projects; files on two Amazon S3 hosts by links signed anew on each
+ * read of a thread. A link from the first read of a thread is refused, as an
+ * expired one would be, for the files named in `stale`. `fileRequests` holds each
+ * file's path and the signature it came with.
+ */
+export function fakePerplexity({ threads = [], collections = [], files = {}, stale = [] } = {}) {
+  const state = { fileRequests: [], refused: 0, threadReads: {}, noVersion: 0 };
+  const sign = (value, n) =>
+    JSON.parse(JSON.stringify(value).replace(/X-Amz-Signature=[^"&]*/g, `X-Amz-Signature=s${n}`));
+  const item = (t) => ({
+    slug: t.slug,
+    title: t.thread.thread_metadata.title,
+    query_str: t.thread.entries[0]?.query_str,
+    last_query_datetime: t.thread.thread_metadata.updated_at,
+    collection: t.thread.thread_metadata.collection_info,
+  });
+  const handler = async (req, res, url) => {
+    if (url.hostname.endsWith('.s3.amazonaws.com')) {
+      const path = `${url.hostname}${url.pathname}`;
+      state.fileRequests.push(path + ' ' + url.searchParams.get('X-Amz-Signature'));
+      if (stale.includes(path) && url.searchParams.get('X-Amz-Signature') === 's1') {
+        state.refused++;
+        res.writeHead(403, { 'content-type': 'application/xml' });
+        return res.end('<Error><Code>AccessDenied</Code></Error>');
+      }
+      const body = files[path];
+      res.writeHead(body ? 200 : 404, { 'access-control-allow-origin': '*' });
+      return res.end(body);
+    }
+    if (url.pathname === '/api/auth/session') return json(res, { user: { id: uuid(0xe9) } });
+    if (!url.pathname.startsWith('/rest/')) return html(res, 'Perplexity');
+    if (!url.searchParams.get('version')) state.noVersion++;
+    if (url.pathname === '/rest/thread/list_ask_threads') {
+      let text = '';
+      for await (const part of req) text += part;
+      const { offset = 0 } = JSON.parse(text || '{}');
+      return json(res, threads.slice(offset, offset + 2).map(item));
+    }
+    const thread = /^\/rest\/thread\/([^/]+)$/.exec(url.pathname);
+    if (thread) {
+      const found = threads.find((t) => t.slug === thread[1]);
+      if (!found) return json(res, { detail: { error_code: 'THREAD_NOT_FOUND' } }, 404);
+      const from = Number(url.searchParams.get('cursor') ?? 0);
+      if (from === 0) state.threadReads[found.slug] = (state.threadReads[found.slug] ?? 0) + 1;
+      const more = from + 1 < found.thread.entries.length;
+      return json(
+        res,
+        sign(
+          {
+            ...found.thread,
+            entries: found.thread.entries.slice(from, from + 1),
+            has_next_page: more,
+            next_cursor: more ? String(from + 1) : null,
+          },
+          state.threadReads[found.slug],
+        ),
+      );
+    }
+    if (url.pathname === '/rest/collections/list_user_collections') {
+      return json(res, Number(url.searchParams.get('offset')) ? [] : collections);
+    }
+    if (url.pathname === '/rest/collections/get_collection') {
+      const found = collections.find((c) => c.uuid === url.searchParams.get('collection_slug'));
+      return json(res, found ? { status: 'completed', ...found } : { status: 'failed' });
+    }
+    if (url.pathname === '/rest/collections/list_collection_threads') {
+      const slug = url.searchParams.get('collection_slug');
+      const inside = threads.filter((t) => t.thread.thread_metadata.collection_info?.uuid === slug);
+      return json(res, Number(url.searchParams.get('offset')) ? [] : inside.map(item));
+    }
+    res.writeHead(404);
+    res.end('{}');
+  };
+  return {
+    hosts: [
+      'www.perplexity.ai',
+      'ppl-ai-file-upload.s3.amazonaws.com',
+      'user-gen-media-assets.s3.amazonaws.com',
+    ],
+    handler,
+    state,
+  };
+}
+
+/** The Perplexity fixture threads and projects. */
+export function perplexityThreads(names) {
+  return names.map((name) => fixture('perplexity', `thread-${name}.json`));
+}
+export function perplexityCollections() {
+  return fixture('perplexity', 'collections.json');
+}

@@ -13,6 +13,11 @@ export const OPTIONAL_HOSTS: Partial<Record<Platform, readonly string[]>> = {
   qwen: ['https://chat.qwen.ai/*', 'https://cdn.qwenlm.ai/*'],
   alice: ['https://alice.yandex.ru/*'],
   gigachat: ['https://giga.chat/*', 'https://gc.cdn.giga.chat/*'],
+  perplexity: [
+    'https://www.perplexity.ai/*',
+    'https://ppl-ai-file-upload.s3.amazonaws.com/*',
+    'https://user-gen-media-assets.s3.amazonaws.com/*',
+  ],
 };
 
 /**

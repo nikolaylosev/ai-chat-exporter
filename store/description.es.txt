@@ -41,6 +41,7 @@ SERVICIOS COMPATIBLES
 • Qwen: chats y proyectos con imágenes generadas.
 • Alice AI: chats con imágenes generadas y las fuentes de búsqueda.
 • GigaChat: chats con las fuentes de búsqueda, el código ejecutado y las imágenes generadas.
+• Perplexity: chats y proyectos con sus fuentes, imágenes generadas y archivos subidos.
 Interfaz en inglés y ruso.
 
 Este es un proyecto no oficial e independiente. No está afiliado, respaldado ni patrocinado por las empresas responsables de estos servicios. Los nombres de los productos son marcas de sus propietarios. La extensión usa interfaces web internas de los servicios, que pueden cambiar en cualquier momento; eres responsable de usarla de acuerdo con los términos de cada servicio.

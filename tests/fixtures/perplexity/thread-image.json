@@ -1,0 +1,105 @@
+{
+  "slug": "00000000-0000-4000-8000-0000000000a2",
+  "thread": {
+    "background_entries": [],
+    "entries": [
+      {
+        "backend_uuid": "00000000-0000-4000-8000-00000000201b",
+        "context_uuid": "00000000-0000-4000-8000-0000000000f0",
+        "uuid": "00000000-0000-4000-8000-000000000201",
+        "status": "COMPLETED",
+        "thread_title": "Test. Draw a picture of a ginger cat sitting at a laptop.",
+        "display_model": "turbo",
+        "mode": "COPILOT",
+        "query_str": "Test. Draw a picture of a ginger cat sitting at a laptop.",
+        "updated_datetime": "2026-12-23T13:35:52.452786+00:00",
+        "entry_created_datetime": "2026-12-23T13:35:52.452786+00:00",
+        "entry_updated_datetime": "2026-12-23T13:35:52.452786+00:00",
+        "blocks": [
+          {
+            "intended_usage": "plan",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [
+                {
+                  "id": "1",
+                  "description": "Searching",
+                  "final": false
+                }
+              ],
+              "final": true
+            }
+          },
+          {
+            "intended_usage": "ask_text",
+            "markdown_block": {
+              "progress": "DONE",
+              "chunks": [
+                ""
+              ],
+              "chunk_starting_offset": 0,
+              "answer": ""
+            }
+          },
+          {
+            "intended_usage": "pro_search_steps",
+            "plan_block": {
+              "progress": "DONE",
+              "goals": [],
+              "steps": [
+                {
+                  "uuid": "",
+                  "step_type": "INITIAL_QUERY",
+                  "initial_query_content": {
+                    "query": "Test. Draw a picture of a ginger cat sitting at a laptop."
+                  }
+                }
+              ],
+              "final": true
+            }
+          }
+        ],
+        "related_query_items": [
+          {
+            "text": "Next?",
+            "type": "DEFAULT"
+          }
+        ],
+        "featured_images": [],
+        "media_items": [
+          {
+            "medium": "image",
+            "image": "https://user-gen-media-assets.s3.amazonaws.com/seedream_images/00000000-0000-4000-8000-0000000000d1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261223T133552Z&X-Amz-Expires=1297&X-Amz-Signature=0000",
+            "image_width": 1024,
+            "image_height": 1024,
+            "url": "https://user-gen-media-assets.s3.amazonaws.com/seedream_images/00000000-0000-4000-8000-0000000000d1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261223T133552Z&X-Amz-Expires=1297&X-Amz-Signature=0000",
+            "name": "A ginger cat at a laptop",
+            "source": "generation",
+            "thumbnail": "https://user-gen-media-assets.s3.amazonaws.com/seedream_images/00000000-0000-4000-8000-0000000000d1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261223T133552Z&X-Amz-Expires=1297&X-Amz-Signature=0000",
+            "generated_media_metadata": {
+              "prompt": "a ginger cat sitting at a laptop",
+              "model_str": "seedream"
+            }
+          },
+          {
+            "medium": "image",
+            "image": "https://example.com/found.jpg",
+            "url": "https://example.com/page",
+            "name": "A picture found on the web",
+            "source": "web"
+          }
+        ]
+      }
+    ],
+    "has_next_page": false,
+    "next_cursor": null,
+    "status": "success",
+    "thread_metadata": {
+      "title": "Test. Draw a picture of a ginger cat sitting at a laptop.",
+      "created_at": "2026-12-23T13:35:52.400000",
+      "updated_at": "2026-12-23T13:36:56.000000",
+      "collection_info": null,
+      "mode": "t"
+    }
+  }
+}

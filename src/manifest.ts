@@ -99,6 +99,7 @@ export default defineManifest({
         'https://chat.qwen.ai/*',
         'https://alice.yandex.ru/*',
         'https://giga.chat/*',
+        'https://www.perplexity.ai/*',
       ],
     }),
   ],

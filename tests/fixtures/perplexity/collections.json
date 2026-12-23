@@ -1,0 +1,19 @@
+[
+  {
+    "uuid": "00000000-0000-4000-8000-0000000000c1",
+    "slug": "00000000-0000-4000-8000-0000000000c1",
+    "url": "https://www.perplexity.ai/projects/00000000-0000-4000-8000-0000000000c1",
+    "title": "Test project",
+    "description": "A project for the tests.",
+    "instructions": "Test. Always answer in one short paragraph.",
+    "emoji": "1f4c1",
+    "thread_count": 1,
+    "updated_datetime": "2026-12-23T13:37:00.000000",
+    "owner_user": {
+      "username": "tester",
+      "email": "tester@example.com",
+      "id": "00000000-0000-4000-8000-0000000000e9"
+    },
+    "suggested_queries": []
+  }
+]
