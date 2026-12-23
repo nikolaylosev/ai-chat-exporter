@@ -190,6 +190,8 @@ Fixtures: [`project.json`](../tests/fixtures/claude/project.json), [`project-doc
 - Project uuids are version-7 UUIDs (`xxxxxxxx-xxxx-7xxx-…`); other ids are version 4.
 - **Not yet seen in a real account:** a project list longer than one page, and the fields of a list item. The extension reads 50 per page until `pagination.has_more` is false and needs only `uuid` and `name` from each item; counts and dates are used when present.
 
+**Memory and the user's profile** (2026-12-23). `GET /api/organizations/{org}/memory` gives `memory` (one text Claude writes about the user, in Markdown with bold section titles), `controls` (the user's own edits to it; none seen), `updated_at`, `project_import` and `project_memory_mode`. `GET /api/organizations/{org}/memory/settings` gives `enabled_saffron` (the memory switch), `enabled_saffron_search` (searching past chats), `memory_mode` (`melange`) and when an old memory was imported. `GET /api/account_profile` gives `work_function` and `conversation_preferences` (the personal preferences of the settings), `cowork_global_instructions` (for Cowork, not saved), and the avatar and locale. The extension saves the memory text, edits that are plain text, the work function and the preferences.
+
 ## 9. Open questions
 
 1. **Older-chat artifacts:** resolved by rebuilding the file from the chat (section 7). Fetching the published file would need a way to map `claude.ai/artifact/<shortId>` to the artifact uuid without a session; not needed so far.

@@ -226,6 +226,11 @@ export function fakeGemini({
           res.writeHead(200, { 'content-type': 'application/json' });
           return res.end(`)]}'\n\n${line.length}\n${line}\n`);
         }
+        if (rpc === 'ZKcapf') {
+          payload = args[1]
+            ? []
+            : [[['saved-1', 'Use tables.', [1776781714, 0], null, [1776783639, 0]]], 'END'];
+        }
         if (rpc === 'hNvQHb') {
           state.history++;
           const history = chats[args[0].slice(2)]?.history ?? [];
@@ -305,6 +310,15 @@ export function fakeClaude({ chats = {}, list = [], projects = [], files = {}, a
     const path = url.pathname;
     let m;
     if (path === '/api/organizations') return json(res, [{ uuid: ORG }]);
+    if (path === '/api/account_profile') {
+      return json(res, { work_function: 'Software engineering', conversation_preferences: null });
+    }
+    if (path === `/api/organizations/${ORG}/memory`) {
+      return json(res, { memory: '**Work context**\n\nBuilds a test extension.', controls: [] });
+    }
+    if (path === `/api/organizations/${ORG}/memory/settings`) {
+      return json(res, { enabled_saffron: true });
+    }
     if ((m = /\/files\/([0-9a-f-]{36})\/contents$/.exec(path))) {
       state.files++;
       if (!files[m[1]]) {
@@ -399,6 +413,10 @@ export function fakeGrok({ chats = {}, pages = null, assets = {}, bots = null } 
       return res.end(assets[key]);
     }
     let m;
+    if (url.pathname === '/rest/app-chat/user-memory-blurb') {
+      return json(res, { memoryContent: '# About the user\n\n## Work\n- Builds a test extension' });
+    }
+    if (url.pathname === '/rest/user-settings') return json(res, { enableMemory: true });
     if (url.pathname === '/rest/app-chat/conversations') {
       state.list++;
       if (!pages) return json(res, fixture('grok', 'conversations-list.json'));

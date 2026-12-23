@@ -65,6 +65,11 @@ export class ClaudeApi {
     return fetchJson(this.fetchFn, `${this.origin}${path}`, headers ? { headers } : {});
   }
 
+  /** An answer as it is, for the few requests the adapter reads itself (memory). */
+  read(path: string): Promise<unknown> {
+    return this.get(path);
+  }
+
   async organizations(): Promise<string[]> {
     if (!this.orgIds) {
       const raw = await this.get('/api/organizations');

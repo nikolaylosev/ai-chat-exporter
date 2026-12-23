@@ -111,3 +111,11 @@ export const responsesSchema = z.looseObject({ responses: z.array(responseSchema
 export type RawConversationMeta = z.infer<typeof conversationMetaSchema>;
 export type RawResponse = z.infer<typeof responseSchema>;
 export type RawResponseNode = z.infer<typeof responseNodesSchema>['responseNodes'][number];
+
+/** `GET /rest/app-chat/user-memory-blurb`: what Grok remembers, as one Markdown text. */
+export const memoryBlurbSchema = z.looseObject({ memoryContent: z.string().nullish().catch(null) });
+
+/** `GET /rest/user-settings`: `enableMemory` is the memory switch. */
+export const userSettingsSchema = z.looseObject({
+  enableMemory: z.boolean().nullish().catch(null),
+});

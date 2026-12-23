@@ -1,8 +1,10 @@
 import type { Conversation, ConversationList, ConversationSummary } from '../../model/conversation';
+import type { MemoryEntry, UserMemory } from '../../model/memory';
 import type { Project, ProjectSummary } from '../../model/project';
 import { ChatNotFoundError, PlatformBusyError } from '../errors';
 import type { PlatformAdapter } from '../types';
 import { BatchExecute } from './batchexecute';
+import { parseSavedInfoPage, SAVED_INFO_PATH, SAVED_INFO_RPC } from './saved-info';
 import { toConversation } from './normalize';
 import {
   at,
@@ -299,6 +301,30 @@ export class GeminiAdapter implements PlatformAdapter {
     // In the order asked.
     const conversations = ids.flatMap((id) => found.get(id) ?? []);
     return { conversations, missing, failed };
+  }
+
+  /**
+   * Gemini's saved info ("Your instructions for Gemini"): what the user asked
+   * Gemini to remember, each with its date. Whether it is switched on is not
+   * read: no request was found that says so without changing it.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const memories: MemoryEntry[] = [];
+    const seen = new Set<string>();
+    let token: string | null = null;
+    for (let page = 0; page < 50; page++) {
+      const raw = await this.rpc.call(
+        SAVED_INFO_RPC,
+        token ? [100, token] : [100],
+        SAVED_INFO_PATH,
+      );
+      const { items, token: next } = parseSavedInfoPage(raw);
+      const fresh = items.filter((m) => !seen.has(m.id) && seen.add(m.id));
+      memories.push(...fresh);
+      if (!fresh.length || !next) break;
+      token = next;
+    }
+    return { platform: 'gemini', memories, instructions: [] };
   }
 
   async getConversation(id: string): Promise<Conversation> {

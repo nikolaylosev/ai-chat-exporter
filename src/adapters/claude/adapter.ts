@@ -6,10 +6,14 @@ import type {
   ConversationSummary,
   Message,
 } from '../../model/conversation';
+import type { Instruction, UserMemory } from '../../model/memory';
 import type { Project, ProjectSummary } from '../../model/project';
+import { HttpError } from '../../util/http';
+import { parseOrThrowFor } from '../errors';
 import type { FetchLike } from '../../util/http';
 import type { PlatformAdapter } from '../types';
 import { ClaudeApi } from './api';
+import { accountProfileSchema, memorySchema, memorySettingsSchema } from './schema';
 import {
   artifactFileName,
   findArtifactPublications,
@@ -176,6 +180,60 @@ export class ClaudeAdapter implements PlatformAdapter {
     const { orgId, raw } = await this.api.conversation(conversationId);
     if (!raw.project_uuid) return null;
     return { id: raw.project_uuid, name: await this.api.projectName(orgId, raw.project_uuid) };
+  }
+
+  /**
+   * What Claude remembers, as the text it keeps, and what the user wrote about
+   * themselves in the settings. A user in several organizations gets the memory
+   * of the first one that has it.
+   */
+  async getMemory(): Promise<UserMemory> {
+    const parse = <T>(schema: Parameters<typeof parseOrThrowFor<T>>[1], raw: unknown, at: string) =>
+      parseOrThrowFor('claude.ai', schema, raw, at);
+    const profile = parse(
+      accountProfileSchema,
+      await this.api.read('/api/account_profile'),
+      'profile',
+    );
+    const instructions: Instruction[] = [];
+    if (profile.work_function?.trim()) {
+      instructions.push({ field: 'occupation', text: profile.work_function.trim() });
+    }
+    if (profile.conversation_preferences?.trim()) {
+      instructions.push({ field: 'style', text: profile.conversation_preferences.trim() });
+    }
+    let memory: UserMemory = { platform: 'claude', memories: [], instructions };
+    for (const org of await this.api.organizations()) {
+      let raw: unknown;
+      try {
+        raw = await this.api.read(`/api/organizations/${org}/memory`);
+      } catch (error) {
+        // An organization without memory (a team that turned it off) is skipped.
+        if (error instanceof HttpError && (error.status === 403 || error.status === 404)) continue;
+        throw error;
+      }
+      const { memory: text, controls } = parse(memorySchema, raw, 'memory');
+      const settings = parse(
+        memorySettingsSchema,
+        await this.api.read(`/api/organizations/${org}/memory/settings`).catch(() => ({})),
+        'memory settings',
+      );
+      const edits = (controls ?? []).filter(
+        (c): c is string => typeof c === 'string' && !!c.trim(),
+      );
+      memory = {
+        ...memory,
+        ...(text?.trim() ? { summary: text.trim() } : {}),
+        memories: edits.map((c, i) => ({
+          id: `control-${i + 1}`,
+          text: c.trim(),
+          updatedAt: null,
+        })),
+        ...(settings.enabled_saffron === false ? { memoryEnabled: false } : {}),
+      };
+      if (text?.trim() || edits.length) break;
+    }
+    return memory;
   }
 
   async getConversation(id: string, options = DEFAULT_OPTIONS): Promise<Conversation> {
