@@ -34,6 +34,9 @@ export interface ServerOptions {
   guest?: boolean;
   /** The most items the server gives on a page, whatever was asked for. */
   pageCap?: number;
+  /** The memory facts; `memory-facts.json` by default. Off: the profile says memory is off. */
+  facts?: { id: string; value: string; updatedAt?: string }[];
+  memoryOff?: boolean;
 }
 
 const json = (body: unknown, status = 200) =>
@@ -72,10 +75,26 @@ export function gigachatServer(options: ServerOptions = {}) {
     }
     if (options.guest) return error(401, 'Unauthorized');
     if (url.pathname === '/api/profile/api/v0/users') {
-      return json({ gigachatId: PROJECT, createdAt: '2025-11-07T12:22:48.789039+0300' });
+      return json({
+        gigachatId: PROJECT,
+        createdAt: '2025-11-07T12:22:48.789039+0300',
+        settings: { memory: !options.memoryOff },
+      });
     }
     if (headers.get('x-project-id') !== PROJECT) {
       return error(403, 'can not find X-Project-Id header in request');
+    }
+    if (url.pathname === '/api/giga-proxy/api/v0/memory/facts') {
+      const all =
+        options.facts ??
+        (
+          JSON.parse(readFileSync(join(DIR, 'memory-facts.json'), 'utf8')) as {
+            facts: { id: string; value: string }[];
+          }
+        ).facts;
+      const offset = Number(url.searchParams.get('offset') ?? 0);
+      const limit = Math.min(Number(url.searchParams.get('limit') ?? 20), cap);
+      return json({ facts: all.slice(offset, offset + limit), factsLimit: 100, total: all.length });
     }
     const path = url.pathname.replace('/api/giga-back-web/api/v0', '');
     if (path === '/sessions') {

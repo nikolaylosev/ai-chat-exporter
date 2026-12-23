@@ -20,7 +20,20 @@ const page = <T extends z.ZodType>(item: T) =>
   });
 
 /** `GET /api/profile/api/v0/users`: the id the API wants in `x-project-id`. */
-export const profileSchema = z.looseObject({ gigachatId: optionalText });
+export const profileSchema = z.looseObject({
+  gigachatId: optionalText,
+  /** `memory`: whether GigaChat uses its memory in chats. */
+  settings: z
+    .looseObject({ memory: z.boolean().nullish().catch(null) })
+    .nullish()
+    .catch(null),
+});
+
+/** `GET /api/giga-proxy/api/v0/memory/facts?offset&limit`: what GigaChat remembers. */
+export const factsSchema = z.looseObject({
+  facts: z.array(z.looseObject({ id: z.string(), value: text, updatedAt: optionalText })).nullish(),
+  total: optionalNumber,
+});
 
 export const sessionSchema = z.looseObject({
   id: z.string(),

@@ -36,6 +36,8 @@ export interface ServerOptions {
   guest?: boolean;
   /** The most items the server gives at a time, whatever was asked for. */
   pageCap?: number;
+  /** The personalization answer; `ai-profile.json` by default. */
+  aiProfile?: unknown;
   /** Signs file links with this word, as the real one signs them anew on each read. */
   signature?: () => string;
 }
@@ -104,6 +106,11 @@ export function perplexityServer(options: ServerOptions = {}) {
           has_next_page: more,
           next_cursor: more ? String(from + size) : null,
         }),
+      );
+    }
+    if (url.pathname === '/rest/user/get_user_ai_profile') {
+      return json(
+        options.aiProfile ?? JSON.parse(readFileSync(join(DIR, 'ai-profile.json'), 'utf8')),
       );
     }
     if (url.pathname === '/rest/collections/list_user_collections') {

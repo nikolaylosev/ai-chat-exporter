@@ -680,10 +680,17 @@ export function fakeGigachat({ chats = [], files = {} } = {}) {
       state.badHeaders++;
       return json(res, { code: 'SM-CGW-E100' }, 400);
     }
-    if (url.pathname === '/api/profile/api/v0/users') return json(res, { gigachatId: PROJECT });
+    if (url.pathname === '/api/profile/api/v0/users') {
+      return json(res, { gigachatId: PROJECT, settings: { memory: true } });
+    }
     if (req.headers['x-project-id'] !== PROJECT) {
       state.badHeaders++;
       return json(res, { code: 'SM-CGW-E101' }, 403);
+    }
+    if (url.pathname === '/api/giga-proxy/api/v0/memory/facts') {
+      const { facts } = fixture('gigachat', 'memory-facts.json');
+      const offset = Number(url.searchParams.get('offset') ?? 0);
+      return json(res, { facts: facts.slice(offset, offset + 2), total: facts.length });
     }
     const path = url.pathname.replace('/api/giga-back-web/api/v0', '');
     if (path === '/sessions')
@@ -768,6 +775,9 @@ export function fakePerplexity({ threads = [], collections = [], files = {}, sta
           state.threadReads[found.slug],
         ),
       );
+    }
+    if (url.pathname === '/rest/user/get_user_ai_profile') {
+      return json(res, fixture('perplexity', 'ai-profile.json'));
     }
     if (url.pathname === '/rest/collections/list_user_collections') {
       return json(res, Number(url.searchParams.get('offset')) ? [] : collections);

@@ -127,6 +127,31 @@ export const collectionAnswerSchema = z.looseObject({
   error_code: optionalText,
 });
 
+const stylePreference = z
+  .looseObject({
+    selected_option: optionalText,
+    default_option: optionalText,
+    label: optionalText,
+    options: list(z.looseObject({ id: optionalText, value: optionalText })),
+  })
+  .nullish()
+  .catch(null);
+
+/** `GET /rest/user/get_user_ai_profile`: the personalization settings. */
+export const aiProfileSchema = z.looseObject({
+  disabled: z.boolean().nullish().catch(null),
+  bio: optionalText,
+  occupation: optionalText,
+  company_name: optionalText,
+  use_memory: z.boolean().nullish().catch(null),
+  answer_styling_preferences: z
+    .looseObject({
+      preference_metadata: z.record(z.string(), stylePreference).nullish().catch(null),
+    })
+    .nullish()
+    .catch(null),
+});
+
 export type RawThreadItem = z.infer<typeof threadItemSchema>;
 export type RawWebResult = z.infer<typeof webResultSchema>;
 export type RawBlock = z.infer<typeof blockSchema>;

@@ -59,4 +59,4 @@ The thoughtful mode kept no reasoning text in the chat seen.
 
 - "Проекты" are documents and presentations (`/api/giga-doc/api/v0/giga-docs`, `folders`), not folders of chats.
 - "Мой контент", "Видео", and agents on the "Ассистент" tab (`/api/giga-back-web/api/v0/agents`).
-- Memory, which the user can turn on per message (`additionalData.memory.active`).
+- Memory is saved (2026-12-23): `GET /api/giga-proxy/api/v0/memory/facts?offset&limit=20` with the usual two headers gives `facts[]` (`id`, `value`, `updatedAt` in UTC), `factsLimit` and `total`. Whether it is on is `settings.memory` in `/api/profile/api/v0/users`. GigaChat has no custom instructions. A message also says whether memory was on for it (`additionalData.memory.active`).

@@ -29,6 +29,8 @@ export interface MemoryLabels {
   noMemory: string;
   noInstructions: string;
   instructionsOff: string;
+  memoryOff: string;
+  memoryNotShown: string;
   fromChat: string;
   fields: Record<InstructionField, string>;
 }
@@ -41,10 +43,13 @@ export function memoryLabels(platform: Platform): MemoryLabels {
     noMemory: t('mdNoMemory'),
     noInstructions: t('mdNoInstructions'),
     instructionsOff: t('mdInstructionsOff'),
+    memoryOff: t('mdMemoryOff'),
+    memoryNotShown: t('mdMemoryNotShown'),
     fromChat: t('mdMemoryFromChat'),
     fields: {
       name: t('mdFieldName'),
       occupation: t('mdFieldOccupation'),
+      company: t('mdFieldCompany'),
       about: t('mdFieldAbout'),
       style: t('mdFieldStyle'),
       personality: t('mdFieldPersonality'),
@@ -94,7 +99,8 @@ export function renderMemoryMarkdown(
         ].filter(Boolean);
         return item(m.text, notes.length ? ` (${notes.join(', ')})` : '');
       })
-    : [labels.noMemory];
+    : [memory.memoriesShown === false ? labels.memoryNotShown : labels.noMemory];
+  if (memory.memoryEnabled === false) memories.unshift(`> ${labels.memoryOff}`);
   const sections = [
     ['---', ...fields.map(([k, v]) => `${k}: ${v}`), '---'].join('\n'),
     `# ${labels.title}`,

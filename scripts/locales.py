@@ -407,6 +407,15 @@ STRINGS = {
         "Выключены в настройках: сохранены, но в чатах не используются.",
     ),
     "mdMemoryFromChat": ("from a chat", "из чата"),
+    "mdMemoryOff": (
+        "Turned off in the settings: the service does not use it in chats.",
+        "Выключена в настройках: в чатах сервис её не использует.",
+    ),
+    "mdMemoryNotShown": (
+        "The service does not show what it remembers.",
+        "Сервис не показывает, что он запомнил.",
+    ),
+    "mdFieldCompany": ("Company", "Компания"),
     "mdFieldName": ("What to call you", "Как к вам обращаться"),
     "mdFieldOccupation": ("Your work", "Чем вы занимаетесь"),
     "mdFieldAbout": ("About you", "О вас"),

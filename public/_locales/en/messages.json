@@ -1008,6 +1008,15 @@
   "mdMemoryFromChat": {
     "message": "from a chat"
   },
+  "mdMemoryOff": {
+    "message": "Turned off in the settings: the service does not use it in chats."
+  },
+  "mdMemoryNotShown": {
+    "message": "The service does not show what it remembers."
+  },
+  "mdFieldCompany": {
+    "message": "Company"
+  },
   "mdFieldName": {
     "message": "What to call you"
   },

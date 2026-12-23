@@ -334,3 +334,37 @@ describe('PerplexityAdapter projects', () => {
     expect((t.thread.thread_metadata.collection_info as { uuid: string }).uuid).toBe(PROJECT);
   });
 });
+
+describe('PerplexityAdapter.getMemory', () => {
+  it('reads the personalization as instructions, a changed style among them', async () => {
+    const { pp } = adapter();
+    expect(await pp.getMemory()).toEqual({
+      platform: 'perplexity',
+      memories: [],
+      memoriesShown: false,
+      instructions: [
+        { field: 'occupation', text: 'Engineer' },
+        { field: 'company', text: 'Example Inc.' },
+        { field: 'about', text: 'Test bio: likes tables.' },
+        { field: 'style', text: 'Response Length: Short' },
+      ],
+    });
+  });
+
+  it('leaves out birth date, gender and location', async () => {
+    const { pp } = adapter();
+    expect(JSON.stringify(await pp.getMemory())).not.toMatch(/2000-01-01|Test City|Testland|other/);
+  });
+
+  it('says when the personalization or the memory is off', async () => {
+    const { pp } = adapter({ aiProfile: { disabled: true, use_memory: false, bio: 'Hi.' } });
+    expect(await pp.getMemory()).toEqual({
+      platform: 'perplexity',
+      memories: [],
+      memoriesShown: false,
+      instructions: [{ field: 'about', text: 'Hi.' }],
+      instructionsEnabled: false,
+      memoryEnabled: false,
+    });
+  });
+});
