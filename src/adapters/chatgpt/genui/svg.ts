@@ -20,6 +20,7 @@
  */
 import {
   boundedFrom,
+  chargeNames,
   drawingBudget,
   ExprError,
   evalExpr,
@@ -70,11 +71,15 @@ const BLOCK_TAG = /^([#:/])(\w+)\s*([\s\S]*)$/;
 /** The `if …` after `:else`, which makes it an `{:else if …}`. */
 const ELSE_IF = /^if\s+([\s\S]+)$/;
 
-/** The attribute name at the end of the text before an expression, as in `cx=` before `{x}`. */
-const ATTRIBUTE_BEFORE = /([\w:-]+)=\s*$/;
+/**
+ * The attribute name at the end of the text before an expression, as in `cx=`
+ * before `{x}`. A match may only start where a name does: tried from every
+ * letter of a long word, the search takes the square of the word's length.
+ */
+const ATTRIBUTE_BEFORE = /(?<![\w:-])([\w:-]+)=\s*$/;
 
-/** A key in parentheses at the end of an `#each` head, `(item.id)`, which only matters for re-rendering. */
-const EACH_KEY = /\(.*\)\s*$/;
+/** A character that ends a line, as `.` in a pattern sees it. */
+const LINE_BREAK = /[\n\r\u2028\u2029]/;
 
 /** A JSX comment, `{/* … *\/}`, which shows nothing. */
 const JSX_COMMENT = /^\/\*[\s\S]*\*\/$/;
@@ -105,6 +110,21 @@ function stepTag(state: TagState, ch: string): void {
 }
 
 /**
+ * An `#each` head's names without the key in parentheses at the end,
+ * `(item.id)`, which only matters for re-rendering. The key starts at the first
+ * `(` of the last line. Found by looking once from each end, not with a
+ * pattern, which tries every `(` in turn and takes the square of the length.
+ */
+function withoutKey(names: string): string {
+  const trimmed = names.trimEnd();
+  if (!trimmed.endsWith(')')) return names;
+  let lineStart = trimmed.length;
+  while (lineStart > 0 && !LINE_BREAK.test(trimmed[lineStart - 1] ?? '')) lineStart--;
+  const open = trimmed.indexOf('(', lineStart);
+  return open < 0 ? names : names.slice(0, open);
+}
+
+/**
  * The parts of an `#each` head, `EXPR as item, index`: the list's expression,
  * the item's name and the index's name (null when there is none). The last
  * ` as ` is the separator, since the expression itself could contain one in a
@@ -113,9 +133,7 @@ function stepTag(state: TagState, ch: string): void {
 function eachHead(head: string): { src: string; item: string; index: string | null } {
   const at = head.lastIndexOf(' as ');
   if (at < 0) throw new ExprError(`Bad #each: ${head}`);
-  const [item, index] = head
-    .slice(at + 4)
-    .replace(EACH_KEY, '')
+  const [item, index] = withoutKey(head.slice(at + 4))
     .split(',')
     .map((s) => s.trim());
   if (!item) throw new ExprError(`Bad #each: ${head}`);
@@ -361,8 +379,11 @@ function render(nodes: TemplateNode[], scope: Scope, budget: Budget, out: Writer
       const items: unknown[] = Array.isArray(list)
         ? (list as unknown[])
         : boundedFrom(budget)(list);
+      // Each round copies the names around it, and its own two, into its scope.
+      const names = Object.keys(scope).length + 2;
       for (const [i, item] of items.entries()) {
         spend(budget);
+        chargeNames(budget, names);
         const inner: Scope = Object.assign(Object.create(null) as Scope, scope, { [n.item]: item });
         if (n.index) inner[n.index] = i;
         render(n.body, inner, budget, out);
@@ -455,9 +476,10 @@ const svgAttributeName = (name: string) =>
  * An opening or self-closing tag: its name, then its attributes, then an
  * optional `/`. A quoted value is taken whole, so a `>` inside one (a title
  * like "a > b") does not end the tag. Closing tags (`</g>`) do not match, as
- * they have no attributes to rename.
+ * they have no attributes to rename. The name is always taken whole: a shorter
+ * one would be tried for every letter of a long name that never closes.
  */
-const TAG = /<([a-zA-Z][\w:-]*)((?:[^<>"']|"[^"]*"|'[^']*')*?)(\/?)>/g;
+const TAG = /<([a-zA-Z][\w:-]*)(?![\w:-])((?:[^<>"']|"[^"]*"|'[^']*')*?)(\/?)>/g;
 
 /**
  * One whole attribute: a space, its name, then its quoted value kept as it

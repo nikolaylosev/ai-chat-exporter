@@ -54,6 +54,14 @@ const BLOCKED = new Set([
 ]);
 
 /**
+ * The names JavaScript looks for when it turns an object into text, a number or
+ * JSON. A drawing's object may not hold a function under one of them: `join`,
+ * a template literal or `JSON.stringify` would call it once per item, and one
+ * long text returned a thousand times is built before it can be charged.
+ */
+const CONVERSIONS = new Set(['toString', 'valueOf', 'toJSON']);
+
+/**
  * The inherited methods an expression may call on an array, a string or a
  * number: ones that only read their value and make a new one. Nothing that
  * changes a value in place (`push`, `sort`, `splice`) and nothing that
@@ -145,6 +153,10 @@ const MAX_NESTING = 200;
  * was paid for.
  */
 const SIZES = new WeakMap<object, number>();
+
+/** What a function held in an array or object counts for: as text it is its source, hundreds of characters. */
+const FUNCTION_SIZE = 32;
+
 function logicalSize(v: Value): number {
   if (typeof v === 'string') return v.length;
   if (v === null || typeof v !== 'object') return 1;
@@ -152,7 +164,7 @@ function logicalSize(v: Value): number {
   if (known !== undefined) return known;
   let size = 1;
   for (const item of Array.isArray(v) ? (v as Value[]) : Object.values(v))
-    size += logicalSize(item);
+    size += typeof item === 'function' ? FUNCTION_SIZE : logicalSize(item);
   SIZES.set(v, size);
   return size;
 }
@@ -174,6 +186,31 @@ export function spend(budget: Budget, size = 0): void {
 }
 
 /**
+ * How many characters a built-in may compare, search or read as a number for
+ * one unit of `size`. It does that natively, far faster than an expression
+ * makes characters, so an ordinary label costs nothing extra; only long text
+ * looked at over and over adds up.
+ */
+const CHARS_PER_UNIT = 64;
+
+/** Charges looking at `chars` characters without making any, before it happens. */
+function chargeScan(budget: Budget, chars: number): void {
+  if (chars >= CHARS_PER_UNIT) spend(budget, Math.floor(chars / CHARS_PER_UNIT));
+}
+
+/** How many names may be copied into a new scope for one unit of `size`; real drawings have a few. */
+const NAMES_PER_UNIT = 8;
+
+/**
+ * Charges copying `names` names into the scope of a function call or a loop
+ * round, before it happens: a function may have hundreds of thousands of
+ * parameters, and then every call copies them all.
+ */
+export function chargeNames(budget: Budget, names: number): void {
+  if (names >= NAMES_PER_UNIT) spend(budget, Math.floor(names / NAMES_PER_UNIT));
+}
+
+/**
  * `Array.from` for one drawing: the length is charged to the budget before
  * anything is allocated, so `Array.from({length: 1e9})` is refused at once.
  * The length is read once and that number is the one used: a `length` with its
@@ -188,12 +225,58 @@ export function boundedFrom(budget: Budget) {
         : Number((value as { length?: unknown }).length ?? 0);
     if (!Number.isSafeInteger(length) || length < 0) throw new ExprError('Bad Array.from length');
     spend(budget, length);
-    const source: ArrayLike<Value> =
-      typeof value === 'string' || Array.isArray(value) ? value : { ...value, length };
-    const items = Array.from(source);
+    // Only the items up to `length` are read: copying the object would cost all its other properties too.
+    const items: Value[] =
+      typeof value === 'string' || Array.isArray(value)
+        ? Array.from(value as ArrayLike<Value>)
+        : Array.from({ length }, (_, i) => (value as Record<number, Value>)[i]);
     if (map === undefined) return items;
     if (typeof map !== 'function') throw new ExprError('Array.from needs a function');
     return items.map((item, index) => (map as (v: Value, i: number) => Value)(item, index));
+  };
+}
+
+/** The most spaces or characters `JSON.stringify` indents by, whatever it is asked for. */
+const MAX_INDENT = 10;
+
+/**
+ * `JSON.stringify` for one drawing: everything it writes is charged just before
+ * it is written, because four things can make its text far longer than its
+ * value, or take far longer to write: a replacer that returns the same long text for every item, a long key
+ * on an object that appears many times, indentation, which grows with the
+ * depth, and a long list of keys, each looked up in every object. The text is what `JSON.stringify` itself gives for the same arguments.
+ */
+export function boundedStringify(budget: Budget) {
+  return (value: Value, replacer?: Value, space?: Value): string | undefined => {
+    const indent =
+      typeof space === 'number'
+        ? Math.min(MAX_INDENT, Math.max(0, Math.trunc(space) || 0))
+        : typeof space === 'string'
+          ? Math.min(MAX_INDENT, space.length)
+          : 0;
+    /** How deep each array or object being written is; `JSON.stringify` visits a holder before its items. */
+    const depths = new WeakMap<object, number>();
+    /** Charges one value, after giving it to the drawing's own replacer when that is a function. */
+    function charge(this: object, key: string, item: Value): Value {
+      const written =
+        typeof replacer === 'function'
+          ? (replacer as (k: string, v: Value) => Value)(key, item)
+          : item;
+      const depth = (depths.get(this) ?? -1) + 1;
+      if (written !== null && typeof written === 'object') depths.set(written, depth);
+      const keyLength = Array.isArray(this) ? 0 : key.length;
+      const textLength = typeof written === 'string' ? written.length : 0;
+      // An array or object is indented twice: where it opens and where it closes.
+      spend(budget, keyLength + textLength + 2 * indent * depth);
+      // Every key in a list is looked up in every object, whether the object has it or not.
+      if (Array.isArray(replacer) && written !== null && typeof written === 'object')
+        chargeNames(budget, replacer.length);
+      return written;
+    }
+    const indentWith = space as string | number | undefined;
+    const text = JSON.stringify(value, charge, indentWith);
+    // A list of keys only leaves some out, so its text is never longer than the one just charged.
+    return Array.isArray(replacer) ? JSON.stringify(value, replacer as string[], indentWith) : text;
   };
 }
 
@@ -218,19 +301,40 @@ const SAFE_GLOBALS: Scope = Object.freeze({
   NaN,
   undefined,
   Object: Object.freeze({ keys: Object.keys, values: Object.values, entries: Object.entries }),
-  JSON: Object.freeze({ stringify: JSON.stringify }),
 });
+
+/** The functions of `Array` that need no charge of their own; `from` is made per drawing. */
+const ARRAY_FUNCTIONS = Object.freeze({ isArray: Array.isArray, of: Array.of });
+
+/** The built-in functions that use every argument they are given; the others ignore the extra ones. */
+const VARIADIC = new Set<Value>([
+  Math.max,
+  Math.min,
+  Math.hypot,
+  String.fromCharCode,
+  String.fromCodePoint,
+  Array.of,
+]);
+
+/** Every built-in function an expression can name and so hand to a method such as `map`. */
+const BUILT_INS = new Set<Value>(
+  [SAFE_GLOBALS, Math, Number, String, SAFE_GLOBALS['Object'] as object, ARRAY_FUNCTIONS]
+    .flatMap((owner) => Object.values(Object.getOwnPropertyDescriptors(owner)))
+    .map((property) => property.value as Value)
+    .filter((value) => typeof value === 'function'),
+);
 
 /** Each drawing's globals, made once per budget rather than at every name an expression reads. */
 const GLOBALS = new WeakMap<Budget, Scope>();
 
-/** The safe globals with an `Array` whose `from` is charged to this drawing's budget. */
+/** The safe globals with the `Array.from` and `JSON.stringify` that are charged to this drawing's budget. */
 function globalsFor(budget: Budget): Scope {
   let globals = GLOBALS.get(budget);
   if (!globals) {
     globals = Object.freeze({
       ...SAFE_GLOBALS,
-      Array: Object.freeze({ from: boundedFrom(budget), isArray: Array.isArray, of: Array.of }),
+      Array: Object.freeze({ from: boundedFrom(budget), ...ARRAY_FUNCTIONS }),
+      JSON: Object.freeze({ stringify: boundedStringify(budget) }),
     });
     GLOBALS.set(budget, globals);
   }
@@ -500,14 +604,18 @@ const BINARY: Record<string, number> = {
  *
  * The parser is recursive descent: each inner function reads one level of
  * JavaScript's grammar and calls the next tighter level for its operands.
+ *
+ * The source's length is charged to `budget` first. A template literal's `${…}`
+ * is parsed, and charged, again inside it, so nesting them costs what it takes.
  */
-export function parseExpr(src: string): Node {
+export function parseExpr(src: string, budget: Budget): Node {
+  spend(budget, src.length);
   if (++nesting > MAX_NESTING) {
     nesting--;
     throw new ExprError('The expression is nested too deeply');
   }
   try {
-    return parseTokens(tokenize(src));
+    return parseTokens(tokenize(src), budget);
   } finally {
     nesting--;
   }
@@ -534,7 +642,7 @@ function deeper<T>(read: () => T): T {
 }
 
 /** The syntax tree of an expression's tokens (see `parseExpr`). */
-function parseTokens(toks: Token[]): Node {
+function parseTokens(toks: Token[], budget: Budget): Node {
   /** Index of the next token to read. */
   let k = 0;
   /** The token `offset` places ahead, without reading it. */
@@ -707,7 +815,11 @@ function parseTokens(toks: Token[]): Node {
       case 'str':
         return { type: 'lit', v: tok.v };
       case 'tpl':
-        return { type: 'tpl', quasis: tok.quasis, exprs: tok.exprs.map(parseExpr) };
+        return {
+          type: 'tpl',
+          quasis: tok.quasis,
+          exprs: tok.exprs.map((expr) => parseExpr(expr, budget)),
+        };
       case 'id':
         if (tok.v === 'true') return { type: 'lit', v: true };
         if (tok.v === 'false') return { type: 'lit', v: false };
@@ -767,7 +879,8 @@ function lookup(name: string, scope: Scope, budget: Budget): Value {
 const known = (name: string, scope: Scope) =>
   Object.prototype.hasOwnProperty.call(scope, name) ||
   Object.prototype.hasOwnProperty.call(SAFE_GLOBALS, name) ||
-  name === 'Array';
+  name === 'Array' ||
+  name === 'JSON';
 
 /**
  * `obj[key]`, from the allowlist: an own property (an item, a `length`,
@@ -826,7 +939,9 @@ function spreadable(v: Value, budget: Budget): Value[] {
  * `JSON.stringify` or `join` over a large value is refused before it starts,
  * not after. `join` is the one allowed method whose result can be far larger
  * than what it walks (every item gets the separator), so it is charged its
- * items times the separator's length as well.
+ * items times the separator's length as well. A text search is charged for the
+ * worst case, comparing what it looks for at every position (`chargeScan`'s
+ * rate): `lastIndexOf` really does that when the text nearly matches everywhere.
  */
 function callCost(fn: Value, self: Value, args: Value[]): number {
   let size = logicalSize(self);
@@ -838,7 +953,59 @@ function callCost(fn: Value, self: Value, args: Value[]): number {
       sep === undefined ? 1 : typeof sep === 'string' ? sep.length : 24 * logicalSize(sep);
     size += self.length * sepLength;
   }
+  if (typeof self === 'string' && TEXT_SEARCHES.has(fn)) {
+    const wanted = args[0];
+    const wantedLength = typeof wanted === 'string' ? wanted.length : 24 * logicalSize(wanted);
+    size += Math.floor((self.length * wantedLength) / CHARS_PER_UNIT);
+  }
   return size;
+}
+
+/** The string methods that look for one text inside another. */
+const TEXT_SEARCHES = new Set<Value>(
+  ['includes', 'indexOf', 'lastIndexOf', 'split'].map(
+    (name) => (String.prototype as unknown as Record<string, Value>)[name],
+  ),
+);
+
+/** The array methods that call a function they are given, once per item. */
+const CALLS_BACK = new Set<Value>([
+  Array.prototype.every,
+  Array.prototype.filter,
+  Array.prototype.find,
+  Array.prototype.findIndex,
+  Array.prototype.flatMap,
+  Array.prototype.map,
+  Array.prototype.reduce,
+  Array.prototype.some,
+]);
+
+/**
+ * The arguments for `fn`, with a function it calls back made to pay for each
+ * call. An arrow function already does, step by step, but a built-in does not:
+ * `items.map(Math.max)` also hands over `items` itself every time, and turns
+ * the whole of it into a number once per item. `flatMap` also copies every
+ * array it is given back, so those are charged as they come.
+ */
+function chargedCallback(fn: Value, args: Value[], budget: Budget): Value[] {
+  const [callback, ...others] = args;
+  if (!CALLS_BACK.has(fn) || typeof callback !== 'function') return args;
+  const isBuiltIn = BUILT_INS.has(callback);
+  const isFlatMap = fn === Array.prototype.flatMap;
+  if (!isBuiltIn && !isFlatMap) return args;
+  const charged = (...given: Value[]): Value => {
+    const result = isBuiltIn
+      ? callNative(
+          callback,
+          undefined,
+          VARIADIC.has(callback) ? given : given.slice(0, callback.length),
+          budget,
+        )
+      : (callback as (...a: Value[]) => Value)(...given);
+    if (isFlatMap && Array.isArray(result)) spend(budget, result.length);
+    return result;
+  };
+  return [charged, ...others];
 }
 
 /**
@@ -855,7 +1022,7 @@ function callNative(fn: Value, self: Value, args: Value[], budget: Budget): Valu
   spend(budget, callCost(fn, self, args));
   let result: Value;
   try {
-    result = (fn as (...a: Value[]) => Value).apply(self, args);
+    result = (fn as (...a: Value[]) => Value).apply(self, chargedCallback(fn, args, budget));
   } catch (error) {
     if (error instanceof ExprError) throw error;
     throw new ExprError(error instanceof Error ? error.message : 'A function failed');
@@ -867,6 +1034,29 @@ function callNative(fn: Value, self: Value, args: Value[], budget: Budget): Valu
 
 /** A value used as a number. JavaScript converts it at the operator, as it would here. */
 const toNum = (v: Value) => v as number;
+
+/**
+ * Charges what an operator does to its operands before it runs: an array is
+ * turned into text (`chargeCoercion`), and text is compared, or read as a
+ * number, character by character. `+` makes a text and is charged by its
+ * length, and `===` never converts anything.
+ */
+function chargeOperands(op: string, a: Value, b: Value, budget: Budget): void {
+  if (op !== '===' && op !== '!==') {
+    chargeCoercion(budget, a);
+    chargeCoercion(budget, b);
+  }
+  if (op === '+') return;
+  if (typeof a === 'string' && typeof b === 'string' && COMPARISONS.has(op))
+    chargeScan(budget, Math.min(a.length, b.length));
+  else {
+    if (typeof a === 'string') chargeScan(budget, a.length);
+    if (typeof b === 'string') chargeScan(budget, b.length);
+  }
+}
+
+/** The operators that compare two texts as text, up to the end of the shorter one. */
+const COMPARISONS = new Set(['===', '!==', '==', '!=', '<', '>', '<=', '>=']);
 
 /** A binary operator applied to two values already evaluated (not `&&`, `||`, `??`, which short-circuit). */
 function binaryOp(op: string, a: Value, b: Value): Value {
@@ -912,6 +1102,13 @@ const SKIP = Symbol('skip');
 /** Whether a value is null or undefined, where `?.` stops a chain. */
 const isNullish = (v: Value) => v === null || v === undefined;
 
+/** The key of a member access, with turning it into a property's name charged: an array becomes text. */
+function propertyKey(prop: Node, scope: Scope, budget: Budget): Value {
+  const key = evaluate(prop, scope, budget);
+  chargeCoercion(budget, key);
+  return key;
+}
+
 /**
  * One link of a member/call chain, or `SKIP` when an earlier `?.` met null or
  * undefined: `a?.b.c`, `a?.b()`, `f?.()` and `o.missing?.()` are all undefined
@@ -922,7 +1119,7 @@ function chainLink(node: Node, scope: Scope, budget: Budget): Value {
   if (node.type === 'member') {
     const obj = chainLink(node.obj, scope, budget);
     if (obj === SKIP || (node.optional && isNullish(obj))) return SKIP;
-    return getProp(obj, evaluate(node.prop, scope, budget));
+    return getProp(obj, propertyKey(node.prop, scope, budget));
   }
   if (node.type === 'call') {
     let self: Value;
@@ -930,7 +1127,7 @@ function chainLink(node: Node, scope: Scope, budget: Budget): Value {
     if (node.callee.type === 'member') {
       self = chainLink(node.callee.obj, scope, budget);
       if (self === SKIP || (node.callee.optional && isNullish(self))) return SKIP;
-      fn = getProp(self, evaluate(node.callee.prop, scope, budget), true);
+      fn = getProp(self, propertyKey(node.callee.prop, scope, budget), true);
     } else {
       fn = chainLink(node.callee, scope, budget);
       if (fn === SKIP) return SKIP;
@@ -951,7 +1148,8 @@ function chainLink(node: Node, scope: Scope, budget: Budget): Value {
  * node. Each node spends a step of the budget, and each string it builds is
  * charged by its length. An arrow function becomes a real function that
  * evaluates its body in a new scope holding its parameters, refused past
- * `MAX_DEPTH` nested calls.
+ * `MAX_DEPTH` nested calls. Each call is charged for the names it copies into
+ * that scope (`chargeNames`).
  */
 function evaluate(node: Node, scope: Scope, budget: Budget): Value {
   spend(budget);
@@ -984,7 +1182,10 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
       const o: Scope = {};
       for (const [key, v] of node.props) {
         if (BLOCKED.has(key)) throw new ExprError(`Blocked key ${key}`);
-        o[key] = evaluate(v, scope, budget);
+        const value = evaluate(v, scope, budget);
+        if (CONVERSIONS.has(key) && typeof value === 'function')
+          throw new ExprError(`Blocked key ${key}`);
+        o[key] = value;
       }
       spend(budget, logicalSize(o));
       return o;
@@ -995,7 +1196,10 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
       if (node.op === 'typeof' && node.arg.type === 'id' && !known(node.arg.name, scope))
         return 'undefined';
       const v = evaluate(node.arg, scope, budget);
-      if (node.op === '-' || node.op === '+') chargeCoercion(budget, v);
+      if (node.op === '-' || node.op === '+') {
+        chargeCoercion(budget, v);
+        if (typeof v === 'string') chargeScan(budget, v.length);
+      }
       if (node.op === '-') return -toNum(v);
       if (node.op === '+') return +toNum(v);
       if (node.op === '!') return !v;
@@ -1010,11 +1214,7 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
         return evaluate(node.left, scope, budget) ?? evaluate(node.right, scope, budget);
       const left = evaluate(node.left, scope, budget);
       const right = evaluate(node.right, scope, budget);
-      // `===` and `!==` compare without converting; every other operator may turn an array into text.
-      if (node.op !== '===' && node.op !== '!==') {
-        chargeCoercion(budget, left);
-        chargeCoercion(budget, right);
-      }
+      chargeOperands(node.op, left, right, budget);
       const v = binaryOp(node.op, left, right);
       if (typeof v === 'string') spend(budget, v.length);
       return v;
@@ -1028,10 +1228,14 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
       const v = chainLink(node, scope, budget);
       return v === SKIP ? undefined : v;
     }
-    case 'arrow':
+    case 'arrow': {
+      /** How many names a call copies; the scope around the function no longer changes. */
+      let names: number | undefined;
       return (...vals: Value[]) => {
         if (++budget.depth > MAX_DEPTH) throw new ExprError('Calls nested too deeply');
         try {
+          names ??= Object.keys(scope).length + node.params.length;
+          chargeNames(budget, names);
           const inner: Scope = Object.assign(Object.create(null) as Scope, scope);
           node.params.forEach((p, i) => (inner[p] = vals[i]));
           return evaluate(node.body, inner, budget);
@@ -1039,7 +1243,23 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
           budget.depth--;
         }
       };
+    }
   }
+}
+
+/**
+ * Each drawing's expressions already parsed, by their source, so one inside a
+ * loop is parsed, and charged, once and not on every round.
+ */
+const PARSED = new WeakMap<Budget, Map<string, Node>>();
+
+/** The syntax tree of `src`, parsed the first time this drawing uses it. */
+function parsedOnce(src: string, budget: Budget): Node {
+  let parsed = PARSED.get(budget);
+  if (!parsed) PARSED.set(budget, (parsed = new Map<string, Node>()));
+  let tree = parsed.get(src);
+  if (!tree) parsed.set(src, (tree = parseExpr(src, budget)));
+  return tree;
 }
 
 /**
@@ -1052,7 +1272,7 @@ function evaluate(node: Node, scope: Scope, budget: Budget): Value {
  */
 export function evalExpr(src: string, scope: Scope = {}, budget: Budget = drawingBudget()): Value {
   try {
-    return evaluate(parseExpr(src), scope, budget);
+    return evaluate(parsedOnce(src, budget), scope, budget);
   } catch (error) {
     if (error instanceof ExprError) throw error;
     throw new ExprError(error instanceof Error ? error.message : String(error));

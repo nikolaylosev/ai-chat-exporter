@@ -168,7 +168,11 @@ const URL_EXTENSION = /\.([a-z0-9]{3,4})(?:[?#]|$)/i;
 const ANY_TAG = /<[^>]*>/g;
 
 /** Text without tags and with its whitespace collapsed, for a caption or a title used as link text. */
-const plain = (s: string) => s.replace(ANY_TAG, '').replace(/\s+/g, ' ').trim();
+const plain = (s: string) => {
+  // Past the last `>` there is no tag to find, and looking for one from every `<` there takes the square of their number.
+  const end = s.lastIndexOf('>') + 1;
+  return (s.slice(0, end).replace(ANY_TAG, '') + s.slice(end)).replace(/\s+/g, ' ').trim();
+};
 
 /** Whether `value` is an address on images.openai.com with no user name or password in it. */
 export function isPictureUrl(value: string): boolean {
