@@ -1,6 +1,8 @@
-"""Source of truth for UI strings. Writes public/_locales/{en,ru}/messages.json,
-and for the Chrome Web Store listing's other languages only the name and the
-summary (LISTING); Chrome shows English for every other string there.
+"""Source of truth for UI strings. Writes public/_locales/<language>/messages.json
+for the eight languages of the interface and the Chrome Web Store listing:
+English and Russian from STRINGS here, the other six from
+scripts/translations/<language>.json, which must hold every key of STRINGS with
+the same $1, $2 substitutions.
 
 Run: python3 scripts/locales.py
 
@@ -878,15 +880,23 @@ def entry(text: str) -> dict:
     }
 
 
-# The store listing's other languages: the summary only (at most 132 characters).
-LISTING = {
-    "de": "Speichert Ihre KI-Chats und Projekte als Markdown mit allen Dateien auf Ihrem Computer. Ohne Konto, ohne Server, Open Source.",
-    "es": "Guarda tus chats y proyectos de IA en tu ordenador como Markdown, con todos sus archivos. Sin cuenta ni servidor, código abierto.",
-    "fr": "Enregistre vos chats et projets d'IA sur votre ordinateur en Markdown, avec tous leurs fichiers. Sans compte ni serveur.",
-    "pt_BR": "Salva seus chats e projetos de IA no seu computador em Markdown, com todos os arquivos. Sem conta nem servidor, código aberto.",
-    "ja": "AI とのチャットとプロジェクトを、すべてのファイルごと Markdown で自分のパソコンに保存。アカウント不要、サーバーなし、オープンソース。",
-    "zh_CN": "将你与 AI 的聊天和项目连同所有文件保存为 Markdown，存到你自己的电脑上。无需账号，无服务器，开源。",
-}
+# The other languages of the interface and the listing, translated from English.
+TRANSLATED = ("de", "es", "fr", "pt_BR", "ja", "zh_CN")
+
+
+def translation(locale: str) -> dict:
+    path = Path(__file__).resolve().parent / "translations" / f"{locale}.json"
+    text = json.loads(path.read_text(encoding="utf-8"))
+    missing = [key for key in STRINGS if key not in text]
+    extra = [key for key in text if key not in STRINGS]
+    assert not missing and not extra, (locale, missing, extra)
+    for key, pair in STRINGS.items():
+        wanted = sorted(set(re.findall(r"\$\d", pair[0])))
+        assert sorted(set(re.findall(r"\$\d", text[key]))) == wanted, (locale, key)
+        assert text[key].strip(), (locale, key)
+    # The store's summary takes at most 132 characters.
+    assert len(text["extDescription"]) <= 132, (locale, len(text["extDescription"]))
+    return text
 
 
 def write(locale: str, data: dict) -> None:
@@ -899,7 +909,7 @@ def write(locale: str, data: dict) -> None:
 root = Path(__file__).resolve().parent.parent / "public" / "_locales"
 for index, locale in enumerate(("en", "ru")):
     write(locale, {key: entry(pair[index]) for key, pair in STRINGS.items()})
-for locale, summary in LISTING.items():
-    assert len(summary) <= 132, (locale, len(summary))
-    write(locale, {"extName": entry(STRINGS["extName"][0]), "extDescription": entry(summary)})
+for locale in TRANSLATED:
+    text = translation(locale)
+    write(locale, {key: entry(text[key]) for key in STRINGS})
 assert all(len(pair[0]) <= 132 and len(pair[1]) <= 132 for pair in [STRINGS["extDescription"]])

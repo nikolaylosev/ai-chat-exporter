@@ -61,7 +61,7 @@ function notePage(name: string, bytes: Uint8Array, title: string): string {
   if (format === 'html') return strFromU8(bytes);
   const note = parseNote(name, bytes);
   const label = (role: 'user' | 'assistant') =>
-    role === 'user' ? 'User' : (note?.platform && PLATFORM_LABEL[note.platform]) || 'AI';
+    role === 'user' ? t('mdUser') : (note?.platform && PLATFORM_LABEL[note.platform]) || 'AI';
   const markdown = (note?.messages ?? [])
     .map((m) => `## ${label(m.role)}${m.time ? ` · ${m.time}` : ''}\n\n${m.text}`)
     .join('\n\n');
