@@ -4,5 +4,2026 @@
   },
   "extDescription": {
     "message": "Enregistre vos chats et projets d'IA sur votre ordinateur en Markdown, avec tous leurs fichiers. Sans compte ni serveur."
+  },
+  "commandExportCurrent": {
+    "message": "Enregistrer le chat en cours"
+  },
+  "untitledChat": {
+    "message": "Sans titre"
+  },
+  "untitledProject": {
+    "message": "Projet sans titre"
+  },
+  "untitledNotebook": {
+    "message": "Carnet sans titre"
+  },
+  "popupUnsupported": {
+    "message": "Ouvrez un chat sur claude.ai, gemini.google.com, grok.com, chatgpt.com, chat.deepseek.com, chat.qwen.ai, alice.yandex.ru, giga.chat ou perplexity.ai pour l'exporter."
+  },
+  "popupDetected": {
+    "message": "Un chat $ARG1$ est ouvert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotAChat": {
+    "message": "Ouvrez une conversation pour l'enregistrer."
+  },
+  "popupSaveChat": {
+    "message": "Enregistrer ce chat"
+  },
+  "popupSaving": {
+    "message": "Enregistrement…"
+  },
+  "popupDone": {
+    "message": "Terminé : $ARG1$ messages, $ARG2$ fichiers.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupDonePartial": {
+    "message": "$ARG1$ messages et $ARG2$ fichiers enregistrés ; $ARG3$ fichiers n'ont pas pu être enregistrés (signalés dans la note).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "savedToDownloads": {
+    "message": "Enregistré dans Téléchargements :"
+  },
+  "savedToFolder": {
+    "message": "Enregistré dans le dossier « $ARG1$ » :",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedTo": {
+    "message": "Enregistré dans :"
+  },
+  "savedToObsidian": {
+    "message": "Enregistré dans Obsidian :"
+  },
+  "savedToArchive": {
+    "message": "Dans l'archive « $ARG1$ » :",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWithFiles": {
+    "message": "Enregistrer avec les fichiers"
+  },
+  "noteFormat": {
+    "message": "Format de la note"
+  },
+  "noteFormatMarkdown": {
+    "message": "Markdown (.md)"
+  },
+  "noteFormatHtml": {
+    "message": "Page HTML (.html)"
+  },
+  "noteFormatJson": {
+    "message": "JSON (.json)"
+  },
+  "noteFormatDocx": {
+    "message": "Document Word (.docx)"
+  },
+  "popupCopyChat": {
+    "message": "Copier"
+  },
+  "popupCopyHint": {
+    "message": "Copier le chat dans le presse-papiers en Markdown, sans ses fichiers"
+  },
+  "popupCopying": {
+    "message": "Copie…"
+  },
+  "popupCopied": {
+    "message": "Copié dans le presse-papiers : $ARG1$ messages.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessNeeded": {
+    "message": "Autorisez l'extension à lire $ARG1$ : vos chats sur ce site et les fichiers qu'ils contiennent. Chrome le demande une fois.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessAllow": {
+    "message": "Autoriser l'accès"
+  },
+  "accessDenied": {
+    "message": "L'accès n'a pas été accordé. Sans lui, l'extension ne peut pas lire $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInObsidian": {
+    "message": "Ouvrir dans Obsidian"
+  },
+  "panelClose": {
+    "message": "Fermer"
+  },
+  "popupChooseChats": {
+    "message": "Choisir des chats…"
+  },
+  "popupChooseProjects": {
+    "message": "Choisir des projets…"
+  },
+  "popupChooseNotebooks": {
+    "message": "Choisir des carnets…"
+  },
+  "popupProjectPage": {
+    "message": "Page d'un projet Claude."
+  },
+  "popupNotebookPage": {
+    "message": "Page d'un carnet Gemini."
+  },
+  "popupProject": {
+    "message": "Projet : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotebook": {
+    "message": "Carnet : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSaveProject": {
+    "message": "Enregistrer le projet avec ses chats"
+  },
+  "popupSaveNotebook": {
+    "message": "Enregistrer le carnet avec ses chats"
+  },
+  "popupJobRunning": {
+    "message": "Export groupé : $ARG1$ sur $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupJobOpen": {
+    "message": "Ouvrir"
+  },
+  "exportTitle": {
+    "message": "Exporter depuis $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportPlatform": {
+    "message": "Plateforme"
+  },
+  "exportUpdatedFrom": {
+    "message": "Mis à jour à partir du"
+  },
+  "exportColGem": {
+    "message": "Gem"
+  },
+  "exportIntro": {
+    "message": "Choisissez les chats ou les projets à enregistrer. L'export continue en arrière-plan si vous fermez cet onglet."
+  },
+  "exportSearch": {
+    "message": "Rechercher"
+  },
+  "exportSearchPlaceholder": {
+    "message": "Titre ou projet"
+  },
+  "exportFrom": {
+    "message": "Créé à partir du"
+  },
+  "exportTo": {
+    "message": "au"
+  },
+  "exportLoading": {
+    "message": "Chargement de la liste des chats…"
+  },
+  "exportSearchMore": {
+    "message": "Trouver plus de chats avec la recherche de Gemini"
+  },
+  "exportSearchHint": {
+    "message": "La liste de Gemini s'arrête vers 1 000 chats. Sa recherche atteint les plus anciens, 20 par requête : cela prend quelques minutes et peut encore en manquer certains."
+  },
+  "exportSearchRunning": {
+    "message": "Recherche dans Gemini… $ARG1$ chats de plus trouvés, $ARG2$ requêtes.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchStop": {
+    "message": "Arrêter"
+  },
+  "exportSearchDone": {
+    "message": "La recherche a trouvé $ARG1$ chats de plus ($ARG2$ requêtes).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchAgain": {
+    "message": "Chercher encore"
+  },
+  "exportSources": {
+    "message": "Dans le tableau : $ARG1$ chats de la liste, $ARG2$ trouvés par la recherche, $ARG3$ issus de Takeout, $ARG4$ enregistrés auparavant.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutAdd": {
+    "message": "Ajouter des chats depuis Google Takeout…"
+  },
+  "exportTakeoutHint": {
+    "message": "Takeout renvoie à chaque chat, même très ancien. Dans Google Takeout, choisissez Mon activité avec seulement Applis Gemini, au format JSON, puis choisissez ici le .zip ou MyActivity.json. Le fichier n'est lu que sur cet ordinateur."
+  },
+  "exportTakeoutOpen": {
+    "message": "Ouvrir Google Takeout"
+  },
+  "exportSearchAfterTakeout": {
+    "message": "Les chats de Takeout sont dans le tableau et la liste de Gemini contient les plus récents : la recherche n'est donc utile que si beaucoup de chats ont été commencés après la création du fichier Takeout."
+  },
+  "exportTakeoutReading": {
+    "message": "Lecture du fichier Takeout…"
+  },
+  "exportTakeoutRunning": {
+    "message": "Ajout des chats depuis Takeout : $ARG1$ sur $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutWaiting": {
+    "message": "Gemini refuse pour l'instant : $ARG1$ chats seront redemandés sous peu, plus lentement.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutAgain": {
+    "message": "Nouvelle demande à Gemini, plus lentement : $ARG1$ sur $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutDone": {
+    "message": "Takeout : $ARG1$ chats ajoutés, $ARG2$ étaient déjà là, $ARG3$ ne sont plus sur Gemini.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportTakeoutFailed": {
+    "message": "$ARG1$ n'ont pas pu être lus pour l'instant. Ajoutez de nouveau le fichier pour réessayer.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutNone": {
+    "message": "Aucun chat Gemini dans ce fichier. Choisissez le .zip de Takeout ou le fichier JSON de Mon activité, Applis Gemini."
+  },
+  "exportSearchCoverage": {
+    "message": "La recherche a rencontré $ARG1$ % des chats de la liste. Si elle a trouvé une part semblable des chats plus anciens, il y en a environ $ARG2$, peut-être plus.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchForget": {
+    "message": "Oublier ceux trouvés"
+  },
+  "exportStatusFilter": {
+    "message": "Enregistrés"
+  },
+  "exportStatusAll": {
+    "message": "Tous les chats"
+  },
+  "exportStatusNew": {
+    "message": "Pas encore enregistrés ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusChanged": {
+    "message": "Modifiés depuis l'enregistrement ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusSaved": {
+    "message": "Enregistrés, inchangés ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceFilter": {
+    "message": "Source"
+  },
+  "exportSourceAll": {
+    "message": "Toutes les sources"
+  },
+  "exportSourceList": {
+    "message": "Liste de Gemini ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSearch": {
+    "message": "Trouvés par la recherche ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceTakeout": {
+    "message": "Google Takeout ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSaved": {
+    "message": "Seulement enregistrés auparavant ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportProjectAll": {
+    "message": "Tous"
+  },
+  "exportProjectNone": {
+    "message": "Sans projet ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportGemNone": {
+    "message": "Sans Gem ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportFoundBySearch": {
+    "message": "trouvé par la recherche"
+  },
+  "exportFromTakeout": {
+    "message": "issu de Takeout"
+  },
+  "exportIncomplete": {
+    "message": "enregistré sans ses messages les plus anciens : le service a cessé de répondre"
+  },
+  "exportSavedBefore": {
+    "message": "enregistré auparavant"
+  },
+  "exportArchived": {
+    "message": "archivé"
+  },
+  "exportLoadingCount": {
+    "message": "Chargement de la liste des chats… $ARG1$ pour l'instant. Une longue liste peut prendre quelques minutes.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportRetry": {
+    "message": "Réessayer"
+  },
+  "exportSelectAll": {
+    "message": "Sélectionner tous les chats affichés"
+  },
+  "exportSelectAllProjects": {
+    "message": "Sélectionner tous les projets affichés"
+  },
+  "exportSelectAllNotebooks": {
+    "message": "Sélectionner tous les carnets affichés"
+  },
+  "exportTabChats": {
+    "message": "Chats"
+  },
+  "exportTabProjects": {
+    "message": "Projets"
+  },
+  "exportMemorySave": {
+    "message": "Enregistrer la mémoire et les instructions"
+  },
+  "exportMemorySaving": {
+    "message": "Enregistrement de la mémoire…"
+  },
+  "exportMemoryHint": {
+    "message": "Ce que le service retient de vous et vos instructions personnalisées, en une note à côté des chats."
+  },
+  "exportMemoryDone": {
+    "message": "Mémoire enregistrée : $ARG1$ entrées, $ARG2$ instructions.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTabNotebooks": {
+    "message": "Carnets"
+  },
+  "exportProjectSearchPlaceholder": {
+    "message": "Nom ou description"
+  },
+  "exportProjectsLoading": {
+    "message": "Chargement des projets…"
+  },
+  "exportNotebooksLoading": {
+    "message": "Chargement des carnets…"
+  },
+  "exportNoProjects": {
+    "message": "Aucun projet dans ce compte."
+  },
+  "exportNoNotebooks": {
+    "message": "Aucun carnet dans ce compte."
+  },
+  "exportColName": {
+    "message": "Nom"
+  },
+  "exportColFiles": {
+    "message": "Fichiers"
+  },
+  "exportStartProjects": {
+    "message": "Enregistrer les projets sélectionnés avec leurs chats ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStartNotebooks": {
+    "message": "Enregistrer les carnets sélectionnés avec leurs chats ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportColTitle": {
+    "message": "Titre"
+  },
+  "exportColCreated": {
+    "message": "Créé"
+  },
+  "exportColUpdated": {
+    "message": "Mis à jour"
+  },
+  "exportColProject": {
+    "message": "Projet"
+  },
+  "exportColStatus": {
+    "message": "État"
+  },
+  "exportNothingFound": {
+    "message": "Aucun chat ne correspond à la recherche."
+  },
+  "exportSelected": {
+    "message": "Sélectionnés : $ARG1$ sur $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportStart": {
+    "message": "Enregistrer la sélection ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportBusy": {
+    "message": "Un export est en cours ; un nouveau pourra commencer quand il sera terminé."
+  },
+  "jobRunning": {
+    "message": "Enregistrement…"
+  },
+  "jobCancelling": {
+    "message": "Arrêt après le chat en cours…"
+  },
+  "jobCancelled": {
+    "message": "Export annulé"
+  },
+  "jobStopped": {
+    "message": "Export arrêté"
+  },
+  "jobFinished": {
+    "message": "Export terminé"
+  },
+  "jobCancel": {
+    "message": "Annuler"
+  },
+  "jobNew": {
+    "message": "Masquer"
+  },
+  "jobCounts": {
+    "message": "$ARG1$ sur $ARG2$ · enregistrés $ARG3$ · avec avertissements $ARG4$ · erreurs $ARG5$ · ignorés $ARG6$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      },
+      "arg6": {
+        "content": "$6"
+      }
+    }
+  },
+  "jobCurrent": {
+    "message": "En cours : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobReport": {
+    "message": "Rapport :"
+  },
+  "jobParts": {
+    "message": "L'archive est enregistrée en $ARG1$ parties d'environ 500 Mo chacune. Décompressez-les dans un même dossier.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobFailedList": {
+    "message": "Chats en échec ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_pending": {
+    "message": "En attente"
+  },
+  "jobStatus_running": {
+    "message": "Enregistrement"
+  },
+  "jobStatus_done": {
+    "message": "Enregistré"
+  },
+  "failedFilesMore": {
+    "message": "et $ARG1$ de plus",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobRecovered": {
+    "message": "La partie de l'archive pas encore enregistrée a été perdue en mémoire (l'extension a redémarré ou a manqué de mémoire), ses chats sont donc enregistrés de nouveau. Fois : $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_warning": {
+    "message": "Enregistré, il manque des fichiers"
+  },
+  "jobStatus_error": {
+    "message": "Échec"
+  },
+  "jobStatus_skipped": {
+    "message": "Ignoré : inchangé"
+  },
+  "jobNotifyDone": {
+    "message": "Export terminé : $ARG1$ chats enregistrés ($ARG2$ avec avertissements), $ARG3$ erreurs, $ARG4$ ignorés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "jobNotifyStopped": {
+    "message": "Export arrêté : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportTitle": {
+    "message": "Rapport d'export : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportStarted": {
+    "message": "Début"
+  },
+  "reportFinished": {
+    "message": "Fin"
+  },
+  "reportSummary": {
+    "message": "Enregistrés $ARG1$ (avec avertissements $ARG2$), erreurs $ARG3$, ignorés $ARG4$, sur $ARG5$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "reportCancelled": {
+    "message": "L'export a été annulé."
+  },
+  "reportStopped": {
+    "message": "L'export s'est arrêté : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportErrors": {
+    "message": "Erreurs"
+  },
+  "reportWarnings": {
+    "message": "Enregistrés avec des fichiers manquants"
+  },
+  "reportIncomplete": {
+    "message": "les messages les plus anciens manquent : le service a cessé de répondre ; enregistrez-le de nouveau plus tard"
+  },
+  "reportTakeout": {
+    "message": "Google Takeout a peut-être ces fichiers : l'historique de Gemini en omet certains. La page « Compléter depuis Google Takeout » de l'extension les ajoute aux chats enregistrés : $ARG1$ (un lien s'y trouve aussi dans l'onglet Gemini de la page d'export).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportFailedFiles": {
+    "message": "fichiers non enregistrés : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportSkipped": {
+    "message": "Ignorés : inchangés depuis le dernier export"
+  },
+  "reportNotReached": {
+    "message": "Non atteints"
+  },
+  "reportSaved": {
+    "message": "Enregistrés"
+  },
+  "popupShortcut": {
+    "message": "Raccourci : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupShortcutNotSet": {
+    "message": "Aucun raccourci clavier défini."
+  },
+  "openSettings": {
+    "message": "Paramètres"
+  },
+  "notifyDone": {
+    "message": "Enregistré : $ARG1$ messages, $ARG2$ fichiers.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifyPartial": {
+    "message": "$ARG1$ messages et $ARG2$ fichiers enregistrés ; $ARG3$ fichiers n'ont pas pu être enregistrés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "error_unsupported_page": {
+    "message": "Ouvrez d'abord un chat Claude, Gemini, Grok, ChatGPT, DeepSeek, Qwen, Alice AI, GigaChat ou Perplexity."
+  },
+  "error_tab_not_loaded": {
+    "message": "Le site ne s'est pas ouvert dans un onglet en arrière-plan. Ouvrez-le dans un onglet, attendez qu'il se charge et réessayez."
+  },
+  "error_rate_limited": {
+    "message": "Le service limite la fréquence des demandes et a refusé pendant plusieurs minutes, l'export s'est donc arrêté. Relancez-le dans 10 à 15 minutes ; avec « ignorer les chats inchangés » activé, il reprend là où il s'est arrêté."
+  },
+  "error_chat_not_found": {
+    "message": "Le chat n'est plus sur le service : il a été supprimé."
+  },
+  "error_platform_busy": {
+    "message": "Le service répond sans cesse par une erreur de serveur. Réessayez plus tard."
+  },
+  "exportListStop": {
+    "message": "Arrêter et utiliser ceux-ci"
+  },
+  "exportListStopping": {
+    "message": "Arrêt après cette page…"
+  },
+  "exportListStopped": {
+    "message": "Le chargement s'est arrêté à $ARG1$ chats : la liste montre les plus récents.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportListLoadAll": {
+    "message": "Charger toute la liste"
+  },
+  "exportListKept": {
+    "message": "Seuls les chats les plus récents ont été lus depuis $ARG1$ ($ARG2$ nouveaux ou modifiés) ; les autres sont comme lors de votre dernière visite.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportListReadAll": {
+    "message": "Relire toute la liste"
+  },
+  "exportListIncomplete": {
+    "message": "$ARG1$ a renvoyé $ARG2$ chats puis a cessé de répondre, les chats plus anciens ne sont donc pas listés. Réessayez plus tard pour charger le reste.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "error_platform_not_ready": {
+    "message": "Ce n'est pas encore disponible sur ce site."
+  },
+  "error_not_a_chat": {
+    "message": "Cette page n'est pas une conversation. Ouvrez d'abord un chat."
+  },
+  "error_not_signed_in": {
+    "message": "Connectez-vous au service de chat et réessayez."
+  },
+  "error_format_changed": {
+    "message": "Le service a modifié le format de ses données. Mettez l'extension à jour."
+  },
+  "error_format_changed_at": {
+    "message": "Le service a modifié le format de ses données (champ $ARG1$). Mettez l'extension à jour, ou signalez le nom du champ.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "error_busy": {
+    "message": "Ce chat est déjà en cours d'enregistrement."
+  },
+  "error_save_dialog": {
+    "message": "Chrome a demandé où enregistrer un fichier, l'export s'est donc arrêté : sinon il le demanderait pour chaque fichier."
+  },
+  "error_save_cancelled": {
+    "message": "L'enregistrement a été annulé."
+  },
+  "error_download_cancelled": {
+    "message": "L'enregistrement a été annulé, l'export s'est donc arrêté."
+  },
+  "error_archive_lost": {
+    "message": "L'archive ZIP en cours de création a été perdue (l'extension a été rechargée ou a manqué de mémoire)."
+  },
+  "error_folder_not_chosen": {
+    "message": "Aucun dossier n'est choisi. Choisissez-en un dans les paramètres de l'extension."
+  },
+  "error_platform_access": {
+    "message": "L'extension n'a pas encore accès à ce site. Ouvrez la fenêtre de l'extension sur le site et cliquez sur « Autoriser l'accès »."
+  },
+  "error_obsidian_offline": {
+    "message": "Aucune réponse d'Obsidian. Vérifiez qu'Obsidian est ouvert, que son plugin Local REST API est activé et que Chrome fait confiance au certificat du plugin (ou utilisez son adresse HTTP). La page des paramètres peut vérifier la connexion."
+  },
+  "error_obsidian_key": {
+    "message": "Le plugin Local REST API n'a pas accepté la clé. Copiez la clé depuis les paramètres du plugin dans les paramètres de l'extension."
+  },
+  "error_folder_permission": {
+    "message": "Pas d'accès au dossier choisi. Cliquez sur « Enregistrer le chat » dans la fenêtre de l'extension et autorisez l'accès."
+  },
+  "error_folder_missing": {
+    "message": "Le dossier choisi n'est pas disponible. Il a peut-être été supprimé ou déplacé. Choisissez-le de nouveau dans les paramètres de l'extension."
+  },
+  "error_folder_unsupported": {
+    "message": "Ce navigateur ne laisse pas les extensions écrire dans un dossier de votre choix (dans Brave, activez brave://flags/#file-system-access-api). Choisissez Téléchargements dans les paramètres de l'extension."
+  },
+  "error_failed": {
+    "message": "Impossible d'enregistrer le chat : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdUser": {
+    "message": "Utilisateur"
+  },
+  "mdThinking": {
+    "message": "Réflexion"
+  },
+  "mdThinkingFor": {
+    "message": "Réflexion, $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMyNotes": {
+    "message": "Mes notes"
+  },
+  "mdMemoryTitle": {
+    "message": "Mémoire et instructions ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMemory": {
+    "message": "Mémoire"
+  },
+  "mdInstructions": {
+    "message": "Instructions personnalisées"
+  },
+  "mdNoMemory": {
+    "message": "Rien n'est retenu."
+  },
+  "mdNoInstructions": {
+    "message": "Aucune instruction."
+  },
+  "mdInstructionsOff": {
+    "message": "Désactivées dans les paramètres : conservées, mais pas utilisées dans les chats."
+  },
+  "mdMemoryFromChat": {
+    "message": "d'un chat"
+  },
+  "mdMemoryOff": {
+    "message": "Désactivée dans les paramètres : le service ne l'utilise pas dans les chats."
+  },
+  "mdMemoryNotShown": {
+    "message": "Le service ne montre pas ce qu'il retient."
+  },
+  "mdFieldCompany": {
+    "message": "Entreprise"
+  },
+  "mdFieldName": {
+    "message": "Comment vous appeler"
+  },
+  "mdFieldOccupation": {
+    "message": "Votre métier"
+  },
+  "mdFieldAbout": {
+    "message": "À propos de vous"
+  },
+  "mdFieldStyle": {
+    "message": "Comment répondre"
+  },
+  "mdFieldPersonality": {
+    "message": "Personnalité"
+  },
+  "mdKeepNotes": {
+    "message": "Écrivez sous cette ligne : ce texte est conservé quand le chat est enregistré de nouveau."
+  },
+  "mdStopped": {
+    "message": "La réponse s'est arrêtée avant d'être terminée."
+  },
+  "mdDiagram": {
+    "message": "Schéma $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdSvgPreview": {
+    "message": "Aperçu"
+  },
+  "mdSvgPreviewAlt": {
+    "message": "Aperçu SVG"
+  },
+  "mdSeconds": {
+    "message": "$ARG1$ s",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMinutesSeconds": {
+    "message": "$ARG1$ min $ARG2$ s",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdWebSearch": {
+    "message": "Recherche web : « $ARG1$ »",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdWebSearchNoQuery": {
+    "message": "Recherche web"
+  },
+  "mdNoResults": {
+    "message": "Aucun résultat"
+  },
+  "mdTools": {
+    "message": "Outils ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdToolError": {
+    "message": "erreur"
+  },
+  "mdAttachments": {
+    "message": "Pièces jointes"
+  },
+  "mdAttachmentFailed": {
+    "message": "téléchargement impossible : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdExtractedOnly": {
+    "message": "texte extrait uniquement"
+  },
+  "mdExtractedPartial": {
+    "message": "seulement le début du texte extrait : le service n'en garde pas plus"
+  },
+  "mdRebuiltFromChat": {
+    "message": "reconstruit à partir du chat"
+  },
+  "failUnavailable": {
+    "message": "le service ne fournit pas ce fichier"
+  },
+  "failForbidden": {
+    "message": "accès refusé"
+  },
+  "failNotFound": {
+    "message": "introuvable sur le serveur"
+  },
+  "failNetwork": {
+    "message": "erreur de réseau ou de serveur"
+  },
+  "failFile": {
+    "message": "impossible d'écrire le fichier ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failOther": {
+    "message": "$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failPictureAccess": {
+    "message": "autorisez images.openai.com dans les paramètres pour enregistrer cette image"
+  },
+  "failPictureTooLarge": {
+    "message": "l'image dépasse 10 Mo"
+  },
+  "failNotPicture": {
+    "message": "images.openai.com n'a pas renvoyé d'image"
+  },
+  "failChatTooLarge": {
+    "message": "le chat contient déjà trop de données"
+  },
+  "mdOtherBranches": {
+    "message": "Autres branches"
+  },
+  "mdRecompressed": {
+    "message": "réencodé par le service, en taille réelle"
+  },
+  "mdPreview": {
+    "message": "un aperçu plus petit : le service ne donne pas l'original"
+  },
+  "mdUnreadable": {
+    "message": "Une partie de ce message n'a pas pu être lue ($ARG1$). Le reste du chat est enregistré.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdProjectDescription": {
+    "message": "Description"
+  },
+  "mdProjectInstructions": {
+    "message": "Instructions du projet"
+  },
+  "mdProjectKnowledge": {
+    "message": "Fichiers de la base de connaissances"
+  },
+  "mdProjectChats": {
+    "message": "Chats"
+  },
+  "mdProjectNoKnowledge": {
+    "message": "Aucun fichier."
+  },
+  "mdNotebookSources": {
+    "message": "Sources"
+  },
+  "mdNotebookNoSources": {
+    "message": "Aucune source."
+  },
+  "mdNotebookSourcesElsewhere": {
+    "message": "Les fichiers des sources restent dans NotebookLM : [ouvrir le carnet]($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdFileSkipped": {
+    "message": "non enregistré : l'enregistrement des fichiers est désactivé"
+  },
+  "mdFileNotGiven": {
+    "message": "le service garde ce fichier sans téléchargement possible, seul son nom figure donc ici"
+  },
+  "mdProjectNoChats": {
+    "message": "Aucun chat."
+  },
+  "mdProjectChatFailed": {
+    "message": "impossible d'enregistrer : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchFromStart": {
+    "message": "Branche $ARG1$, depuis le début",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchAfter": {
+    "message": "Branche $ARG1$, après le message $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdBranchAfterIn": {
+    "message": "Branche $ARG1$, après le message $ARG2$ de la branche $ARG3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "mdSelection": {
+    "message": "$ARG1$ des $ARG2$ messages du chat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdIncomplete": {
+    "message": "Le service a cessé de répondre pendant la lecture de ce chat : ses messages les plus anciens manquent. Enregistrez-le de nouveau plus tard pour les obtenir."
+  },
+  "optionsTitle": {
+    "message": "Paramètres de CodingCat AI Chat Exporter"
+  },
+  "optionsSectionSaving": {
+    "message": "Enregistrement"
+  },
+  "optionsDestination": {
+    "message": "Enregistrer dans"
+  },
+  "optionsDestinationDownloads": {
+    "message": "Le dossier Téléchargements de Chrome"
+  },
+  "optionsDestinationFolder": {
+    "message": "Un dossier de votre choix"
+  },
+  "optionsFolderUnsupported": {
+    "message": "Ce navigateur ne laisse pas les extensions écrire dans un dossier de votre disque, les exports vont donc dans Téléchargements."
+  },
+  "optionsFolderBrave": {
+    "message": "Dans Brave, activez-le sur brave://flags/#file-system-access-api et redémarrez le navigateur."
+  },
+  "optionsDestinationFolderHint": {
+    "message": "Les fichiers sont écrits directement dans le dossier, sans fenêtre Enregistrer sous, quels que soient les paramètres de téléchargement de Chrome. Le dossier d'un coffre Obsidian convient aussi."
+  },
+  "optionsChooseFolder": {
+    "message": "Choisir un dossier…"
+  },
+  "optionsChangeFolder": {
+    "message": "Choisir un autre dossier…"
+  },
+  "optionsFolderChosen": {
+    "message": "Dossier : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsFolderNotChosen": {
+    "message": "Aucun dossier choisi pour l'instant."
+  },
+  "optionsDestinationObsidian": {
+    "message": "Obsidian, via le plugin Local REST API"
+  },
+  "optionsDestinationObsidianHint": {
+    "message": "Les notes vont dans le coffre ouvert dans Obsidian pendant qu'il tourne. Aucun accès aux dossiers n'est nécessaire, cela fonctionne donc dans tout navigateur."
+  },
+  "optionsObsidianSteps": {
+    "message": "Dans Obsidian : Paramètres › Plugins communautaires, installez et activez « Local REST API », puis copiez sa clé d'API. Chrome doit faire confiance au certificat propre du plugin : ouvrez https://127.0.0.1:27124/obsidian-local-rest-api.crt, ajoutez-le au trousseau du système et marquez-le comme fiable. Ou activez le serveur non chiffré (HTTP) du plugin et utilisez http://127.0.0.1:27123."
+  },
+  "optionsObsidianUrl": {
+    "message": "Adresse"
+  },
+  "optionsObsidianUrlHint": {
+    "message": "https://127.0.0.1:27124, ou http://127.0.0.1:27123 pour le serveur HTTP du plugin."
+  },
+  "optionsObsidianKey": {
+    "message": "Clé d'API"
+  },
+  "optionsObsidianKeyHint": {
+    "message": "Depuis les paramètres du plugin. Conservée dans ce navigateur et envoyée uniquement à l'adresse ci-dessus."
+  },
+  "optionsObsidianCheck": {
+    "message": "Vérifier la connexion"
+  },
+  "optionsObsidianNoAccess": {
+    "message": "Chrome n'a pas donné accès à cette adresse. Elle doit se trouver sur cet ordinateur : 127.0.0.1 ou localhost."
+  },
+  "optionsObsidianOk": {
+    "message": "Connecté. Le plugin garde fermés les paramètres du coffre, le dossier des pièces jointes et le type de liens ci-dessous sont donc utilisés."
+  },
+  "optionsObsidianOkConfig": {
+    "message": "Connecté. Les fichiers et les liens suivent les paramètres du coffre."
+  },
+  "optionsObsidianAttachments": {
+    "message": "Dossier des pièces jointes"
+  },
+  "optionsObsidianAttachmentsHint": {
+    "message": "Comme dans Obsidian, Paramètres › Fichiers et liens › Emplacement par défaut des nouvelles pièces jointes : vide pour la racine du coffre (le dossier « files » du chat est alors utilisé), ./ pour à côté de la note, ./nom pour un dossier à côté, ou le chemin d'un dossier du coffre."
+  },
+  "optionsObsidianMarkdownLinks": {
+    "message": "Liens Markdown au lieu de wikiliens"
+  },
+  "optionsObsidian": {
+    "message": "Ce dossier est un coffre Obsidian : écrire les notes pour Obsidian"
+  },
+  "optionsObsidianHint": {
+    "message": "Les fichiers et les liens suivent les paramètres du coffre et les images s'affichent dans la note. Chaque chat garde une seule note : l'enregistrer de nouveau la met à jour en gardant vos propres propriétés et ce que vous écrivez sous « Mes notes »."
+  },
+  "optionsVaultMissing": {
+    "message": "Il n'y a pas de dossier .obsidian ici. Choisissez le dossier du coffre lui-même, pas un dossier à l'intérieur."
+  },
+  "optionsObsidianFolder": {
+    "message": "Dossier dans le coffre"
+  },
+  "optionsObsidianFolderHint": {
+    "message": "Chaque service y a son propre dossier : « AI Chats/Claude », « AI Chats/Gemini »."
+  },
+  "optionsVaultRules": {
+    "message": "Coffre « $ARG1$ » :",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesBeside": {
+    "message": "les fichiers vont à côté de la note ;"
+  },
+  "optionsVaultFilesBesideSub": {
+    "message": "les fichiers vont dans « $ARG1$ » à côté de la note ;",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesShared": {
+    "message": "les fichiers vont dans « $ARG1$ », dans un dossier par chat ;",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesChat": {
+    "message": "les fichiers vont dans « files » à côté de la note, car le coffre garde les pièces jointes à sa racine ;"
+  },
+  "optionsVaultWikilinks": {
+    "message": "les liens sont des wikiliens."
+  },
+  "optionsVaultMarkdownLinks": {
+    "message": "les liens sont des liens Markdown."
+  },
+  "optionsFolderPickerHint": {
+    "message": "Chrome peut refuser que vous choisissiez Documents, Téléchargements ou le Bureau eux-mêmes : créez un dossier à l'intérieur, par exemple « AI Chats »."
+  },
+  "optionsFolderNeedsAccess": {
+    "message": "Chrome demandera l'autorisation d'écrire dans ce dossier au prochain enregistrement. Vous pouvez l'autoriser maintenant."
+  },
+  "optionsFolderDenied": {
+    "message": "L'accès au dossier est bloqué. Choisissez de nouveau le dossier."
+  },
+  "optionsGrantAccess": {
+    "message": "Autoriser l'accès"
+  },
+  "optionsFolderError": {
+    "message": "Impossible d'ouvrir le dossier : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRootFolder": {
+    "message": "Dossier dans Téléchargements"
+  },
+  "optionsSectionBulk": {
+    "message": "Exports répétés et groupés"
+  },
+  "optionsFolderExists": {
+    "message": "Quand un chat a déjà été enregistré"
+  },
+  "optionsFolderExistsCopy": {
+    "message": "Enregistrer une nouvelle copie : « Chat (2) »"
+  },
+  "optionsFolderExistsOverwrite": {
+    "message": "Écraser la copie précédente"
+  },
+  "optionsSkipUnchanged": {
+    "message": "Ignorer les chats inchangés"
+  },
+  "optionsSkipUnchangedHint": {
+    "message": "Lors des exports groupés, un chat enregistré auparavant et non mis à jour depuis est ignoré."
+  },
+  "optionsDelay": {
+    "message": "Pause entre les chats, ms"
+  },
+  "optionsDelayHint": {
+    "message": "Limite la charge sur le service. 800 ms suffisent pour la plupart des comptes."
+  },
+  "optionsReport": {
+    "message": "Rapport d'export dans _reports/"
+  },
+  "optionsReportOnErrors": {
+    "message": "Seulement en cas d'échec"
+  },
+  "optionsReportAlways": {
+    "message": "Toujours"
+  },
+  "optionsReportNever": {
+    "message": "Jamais"
+  },
+  "optionsRegistry": {
+    "message": "Registre des exports"
+  },
+  "optionsRegistryCount": {
+    "message": "Chats dans le registre des exports : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRegistryClear": {
+    "message": "Vider"
+  },
+  "optionsRegistryConfirm": {
+    "message": "Oublier quels chats ont été enregistrés et quels noms de dossier ont été utilisés ?"
+  },
+  "optionsRegistryHint": {
+    "message": "L'extension ne voit pas votre dossier Téléchargements, elle retient donc ce qu'elle a enregistré : pour nommer les copies et ignorer les chats inchangés."
+  },
+  "optionsRootFolderHint": {
+    "message": "Laissez vide pour enregistrer directement dans Téléchargements. Utilisez / pour des dossiers imbriqués."
+  },
+  "optionsIncludePlatform": {
+    "message": "Ajouter le nom de la plateforme aux noms des dossiers"
+  },
+  "optionsIncludePlatformHint": {
+    "message": "Exemple : « Notes - 2026-10-13 (Claude) »."
+  },
+  "optionsSectionContent": {
+    "message": "Contenu du Markdown"
+  },
+  "pageButtonTitle": {
+    "message": "Enregistrer ou copier ce chat (CodingCat AI Chat Exporter)"
+  },
+  "pageMenuWithFiles": {
+    "message": "Enregistrer le chat avec ses fichiers"
+  },
+  "pageMenuTextOnly": {
+    "message": "Enregistrer le texte seulement"
+  },
+  "pageMenuCopy": {
+    "message": "Copier en Markdown"
+  },
+  "pageMenuChoose": {
+    "message": "Choisir des messages…"
+  },
+  "takeoutTitle": {
+    "message": "Compléter depuis Google Takeout"
+  },
+  "takeoutHint": {
+    "message": "Google Takeout garde chaque prompt Gemini avec ses fichiers, y compris ceux que l'historique de Gemini ne montre plus : prompts modifiés ou régénérés, vidéos qu'il montre sous forme d'une image, certains PDF et fichiers audio. Cette page les ajoute aux chats Gemini que vous avez enregistrés : les fichiers dans le dossier de fichiers de chaque chat, les prompts en une section « Depuis Google Takeout » à la fin de sa note. Tout est lu et écrit sur cet ordinateur."
+  },
+  "takeoutReexportHint": {
+    "message": "Enregistrer de nouveau un chat réécrit sa note, sans cette section : revenez ici ensuite."
+  },
+  "takeoutTimeWarning": {
+    "message": "La plupart des prompts de Takeout ne correspondaient à aucun message à leur heure. Les notes ont peut-être été enregistrées sur un ordinateur dans un autre fuseau horaire, et les prompts ci-dessous sont peut-être bien dans les chats : vérifiez un chat avant d'ajouter."
+  },
+  "takeoutArchive": {
+    "message": "Chats enregistrés : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutArchiveNone": {
+    "message": "Choisissez le dossier qui contient vos chats enregistrés. Décompressez-y d'abord les exports .zip."
+  },
+  "takeoutChooseArchive": {
+    "message": "Choisir le dossier…"
+  },
+  "takeoutUseExportFolder": {
+    "message": "Utiliser le dossier d'export ($ARG1$)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSource": {
+    "message": "Takeout : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSourceNone": {
+    "message": "Choisissez le .zip de Takeout, avec toutes ses parties, ou son dossier décompressé."
+  },
+  "takeoutChooseZip": {
+    "message": "Choisir des fichiers .zip…"
+  },
+  "takeoutChooseFolder": {
+    "message": "Choisir un dossier décompressé…"
+  },
+  "takeoutCheck": {
+    "message": "Vérifier"
+  },
+  "takeoutAdd": {
+    "message": "Les ajouter"
+  },
+  "takeoutReadingActivity": {
+    "message": "Lecture de l'activité de Takeout…"
+  },
+  "takeoutReadingArchive": {
+    "message": "Lecture des chats enregistrés : $ARG1$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutReadingFiles": {
+    "message": "Comparaison des fichiers de Takeout : $ARG1$ sur $ARG2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutWriting": {
+    "message": "Écriture des notes : $ARG1$ sur $ARG2$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFound": {
+    "message": "$ARG1$ chats recevraient quelque chose de Takeout : $ARG2$ fichiers et $ARG3$ prompts.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "takeoutNothing": {
+    "message": "Les chats enregistrés ont déjà tout ce que Takeout contient pour eux."
+  },
+  "takeoutDone": {
+    "message": "Ajouté à $ARG1$ chats : $ARG2$ fichiers et $ARG3$ prompts. Le rapport est _reports/$ARG4$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "takeoutChat": {
+    "message": "$ARG1$ fichiers, $ARG2$ prompts",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFilesOnly": {
+    "message": "fichiers seulement : une note JSON ou Word"
+  },
+  "takeoutFilesOnlyHint": {
+    "message": "Les notes JSON et Word ne reçoivent que les fichiers ; les notes Markdown et HTML reçoivent aussi la section."
+  },
+  "takeoutSectionHeading": {
+    "message": "Depuis Google Takeout"
+  },
+  "takeoutSectionIntro": {
+    "message": "L'historique de Gemini pour ce chat ne contient pas ceci. Ajouté depuis Google Takeout le $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSectionFiles": {
+    "message": "Fichiers omis par l'historique de Gemini"
+  },
+  "takeoutNotInTakeout": {
+    "message": "absent des fichiers de Takeout"
+  },
+  "takeoutReportTitle": {
+    "message": "Complété depuis Google Takeout"
+  },
+  "takeoutReportSummary": {
+    "message": "$ARG1$ : $ARG2$ chats ont reçu $ARG3$ fichiers et $ARG4$ prompts.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutComplete": {
+    "message": "Chats déjà enregistrés ? Ajouter ce que l'historique de Gemini a omis…"
+  },
+  "searchTitle": {
+    "message": "Rechercher dans l'archive"
+  },
+  "searchHint": {
+    "message": "Cherche dans tous les chats enregistrés de tous les services à la fois, sur cet ordinateur : rien n'est envoyé nulle part. Choisissez le dossier qui contient vos exports ; les exports .zip qu'il contient sont lus aussi."
+  },
+  "searchNoFolder": {
+    "message": "Aucun dossier choisi pour l'instant."
+  },
+  "searchUnsupported": {
+    "message": "Ce navigateur ne laisse pas les extensions lire un dossier de votre disque, on ne peut donc pas chercher dans l'archive ici."
+  },
+  "searchFolder": {
+    "message": "Dossier : « $ARG1$ »",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllow": {
+    "message": "Autoriser la lecture du dossier"
+  },
+  "searchUseExportFolder": {
+    "message": "Chercher dans « $ARG1$ » (le dossier d'export)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchChoose": {
+    "message": "Choisir un dossier…"
+  },
+  "searchChooseOther": {
+    "message": "Un autre dossier…"
+  },
+  "searchZipHint": {
+    "message": "Les exports enregistrés dans Téléchargements se trouvent dans Téléchargements/AI Chats : choisissez ce dossier (Chrome ne permet pas de choisir Téléchargements lui-même)."
+  },
+  "searchReading": {
+    "message": "Lecture de l'archive : $ARG1$ sur $ARG2$ fichiers, $ARG3$ chats trouvés…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "searchReadError": {
+    "message": "Impossible de lire le dossier : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "Chercher dans $ARG1$ chats : des mots ou une « expression »",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlatform": {
+    "message": "Service"
+  },
+  "searchAllPlatforms": {
+    "message": "Tous les services"
+  },
+  "searchWho": {
+    "message": "Qui l'a écrit"
+  },
+  "searchEveryone": {
+    "message": "Tout le monde"
+  },
+  "searchProject": {
+    "message": "Projet"
+  },
+  "searchFrom": {
+    "message": "Du"
+  },
+  "searchTo": {
+    "message": "Au"
+  },
+  "searchWithin": {
+    "message": "Dans les chats qui mentionnent aussi…"
+  },
+  "searchWithinHint": {
+    "message": "Des mots qui doivent aussi se trouver quelque part dans le chat, dans n'importe quel message ou fichier. -mot exclut les chats qui le contiennent."
+  },
+  "searchWhere": {
+    "message": "Où"
+  },
+  "searchWhereAll": {
+    "message": "Dans les messages et les fichiers"
+  },
+  "searchWhereMessages": {
+    "message": "Seulement dans les messages"
+  },
+  "searchWhereFiles": {
+    "message": "Seulement dans les fichiers"
+  },
+  "searchForms": {
+    "message": "Formes des mots"
+  },
+  "searchFormsHint": {
+    "message": "Un mot trouve aussi ses autres formes : « tickets » trouve « ticket », « билеты » trouve « билетов ». En russe et en anglais, et dans la langue du navigateur quand c'est l'allemand, l'espagnol, le français, le portugais ou l'italien. Une « expression » entre guillemets est cherchée telle quelle."
+  },
+  "searchSort": {
+    "message": "Ordre"
+  },
+  "searchSortNewest": {
+    "message": "Chats les plus récents d'abord"
+  },
+  "searchSortOldest": {
+    "message": "Chats les plus anciens d'abord"
+  },
+  "searchSortMatches": {
+    "message": "Plus de correspondances d'abord"
+  },
+  "searchFound": {
+    "message": "Trouvé dans $ARG1$ messages de $ARG2$ chats.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchFirst": {
+    "message": "Les $ARG1$ premiers sont affichés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Rien n'a été trouvé."
+  },
+  "searchOpenChat": {
+    "message": "Ouvrir le chat sur $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSearchArchive": {
+    "message": "Rechercher dans l'archive"
+  },
+  "messagesTitle": {
+    "message": "Choisir des messages"
+  },
+  "messagesLoading": {
+    "message": "Lecture du chat…"
+  },
+  "messagesReopen": {
+    "message": "Ouvrez le chat dans son onglet et choisissez de nouveau « Choisir des messages… »."
+  },
+  "messagesHint": {
+    "message": "Cochez les messages à garder ; Maj-clic coche une plage. Ils sont enregistrés dans l'ordre du chat, chacun avec ses fichiers ; les autres branches sont laissées de côté."
+  },
+  "messagesAll": {
+    "message": "Tous"
+  },
+  "messagesNone": {
+    "message": "Aucun"
+  },
+  "messagesMine": {
+    "message": "Seulement les miens"
+  },
+  "messagesReplies": {
+    "message": "Seulement les réponses de l'IA"
+  },
+  "messagesChoose": {
+    "message": "Message $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesNoText": {
+    "message": "Pas de texte : seulement des fichiers ou des appels d'outils"
+  },
+  "messagesFiles": {
+    "message": "Fichiers : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesCount": {
+    "message": "Choisis : $ARG1$ sur $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "messagesCopy": {
+    "message": "Copier"
+  },
+  "messagesSave": {
+    "message": "Enregistrer $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopied": {
+    "message": "Copié dans le presse-papiers : $ARG1$ messages.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopying": {
+    "message": "Copie…"
+  },
+  "panelFiles": {
+    "message": "Fichiers : $ARG1$ sur $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "optionsShowPageButton": {
+    "message": "Bouton d'enregistrement sur les pages de chat"
+  },
+  "optionsShowPageButtonHint": {
+    "message": "Un petit bouton rond dans le coin inférieur droit d'un chat, avec un menu : enregistrer le chat avec ses fichiers, enregistrer seulement son texte ou le copier en Markdown."
+  },
+  "optionsArtifactVersions": {
+    "message": "Versions des artefacts"
+  },
+  "optionsArtifactVersionsLatest": {
+    "message": "La dernière seulement"
+  },
+  "optionsArtifactVersionsAll": {
+    "message": "Toutes les versions"
+  },
+  "optionsSaveThinking": {
+    "message": "Enregistrer la réflexion du modèle"
+  },
+  "optionsSaveToolCalls": {
+    "message": "Enregistrer les recherches web et les appels d'outils"
+  },
+  "optionsSaveToolCallsHint": {
+    "message": "Affichés sous forme de blocs repliés dans Obsidian."
+  },
+  "optionsToolCallDetail": {
+    "message": "Appels d'outils"
+  },
+  "optionsToolCallDetailCompact": {
+    "message": "Une ligne par appel"
+  },
+  "optionsToolCallDetailFull": {
+    "message": "Avec l'entrée et la sortie"
+  },
+  "optionsClaudeBranches": {
+    "message": "Branches (Claude, Grok, ChatGPT, DeepSeek, Qwen)"
+  },
+  "optionsClaudeBranchesActive": {
+    "message": "Seulement la branche que vous voyez"
+  },
+  "optionsClaudeBranchesAll": {
+    "message": "Toutes les branches"
+  },
+  "optionsChatgptPictures": {
+    "message": "Images des recherches d'images de ChatGPT"
+  },
+  "optionsChatgptPicturesHint": {
+    "message": "ChatGPT les garde sur images.openai.com. La page du chat peut généralement les lire elle-même. Sinon, une image n'est enregistrée que si l'accès est autorisé ici, quelle que soit la destination : un export avec fichiers dans Téléchargements est aussi un ZIP."
+  },
+  "optionsDrawingColors": {
+    "message": "Couleurs des dessins de ChatGPT"
+  },
+  "optionsDrawingColorsChat": {
+    "message": "Comme dans le chat"
+  },
+  "optionsDrawingColorsLight": {
+    "message": "Claires"
+  },
+  "optionsDrawingColorsDark": {
+    "message": "Sombres"
+  },
+  "optionsChatgptPicturesAllow": {
+    "message": "Autoriser images.openai.com"
+  },
+  "optionsChatgptPicturesAllowed": {
+    "message": "Autorisé : les images des recherches d'images de ChatGPT sont enregistrées partout."
+  },
+  "optionsChatgptPicturesRefused": {
+    "message": "Chrome n'a pas donné accès à images.openai.com."
+  },
+  "optionsSectionShortcut": {
+    "message": "Raccourci clavier"
+  },
+  "optionsShortcutCurrent": {
+    "message": "Enregistrer le chat en cours : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsShortcutChange": {
+    "message": "Modifier dans les paramètres de Chrome"
+  },
+  "optionsShowNotifications": {
+    "message": "Afficher le résultat de l'enregistrement par raccourci (un panneau sur la page du chat)"
+  },
+  "optionsSaved": {
+    "message": "Enregistré"
+  },
+  "optionsMoreLater": {
+    "message": "« Enregistrer en .zip » se choisit là où vous enregistrez : dans la fenêtre de l'extension, sur la page d'export ou dans le panneau après le raccourci."
   }
 }

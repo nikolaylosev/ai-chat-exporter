@@ -11,7 +11,7 @@ Upload `ai-chat-exporter-<version>.zip` from the [release](https://github.com/ni
 | Field                  | Value                                                                                                                                                                            |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Name                   | From the package: "CodingCat AI Chat Exporter" (both languages)                                                                                                                  |
-| Summary                | From the package: `extDescription` in `scripts/locales.py` (English, Russian) and `LISTING` there for the other languages                                                        |
+| Summary                | From the package: `extDescription` in `scripts/locales.py` (English, Russian) and in `scripts/translations/<language>.json` for the other languages                              |
 | Description            | `description.<language>.txt`: en, ru, de, es, fr, pt_BR, ja, zh_CN                                                                                                               |
 | Category               | Productivity › Tools (a category is chosen inside a group; Workflow & Planning would be the second choice)                                                                       |
 | Language               | English first; then add Russian, German, Spanish, French, Portuguese (Brazil), Japanese and Chinese (Simplified), each with its description                                      |
@@ -25,7 +25,7 @@ Upload `ai-chat-exporter-<version>.zip` from the [release](https://github.com/ni
 
 **How the services are named.** The store refused three listings for "keyword spam" (2026-12-10 and 11): 0.9.0 with the services listed in the summary, the first line, a bullet, the supported services (as site addresses too) and the disclaimer; 0.9.1 with one bare list left ("Claude, Gemini, Grok, ChatGPT, DeepSeek and Qwen"); then with one line per service saying what it saves. That last text was accepted later, word for word, so the descriptions follow it, with one line added for each new service. The rules: the summary names no service; the supported services section has one line per service that says what is saved from it, never a bare list or site addresses; elsewhere a service is named only in the sentence about its feature ("Claude artifacts, ChatGPT canvases", "Gemini notebooks"), never several in a row; the disclaimer speaks of "the companies behind these services". If the store refuses the text again, replace the lines with a link to the project's page (the descriptions of #79).
 
-The screenshots are in English; the same ones serve every language. The interface itself is in English and Russian; in the other languages Chrome shows it in English, and only the name and the summary are translated.
+The screenshots are in English; the same ones serve every language. The interface is in all eight languages of the listing; Chrome shows it in the browser's language, and in English for any other.
 
 ## Privacy practices tab
 

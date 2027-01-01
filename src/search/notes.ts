@@ -47,14 +47,36 @@ export function mayBeNote(path: string): boolean {
   return !parts.slice(0, -1).some((p) => FILE_FOLDERS.has(p)) && noteFormatOf(path) !== null;
 }
 
-/** User labels of every interface language: `## User · …`, `## Пользователь · …`. */
-const USER_LABELS = new Set(['User', 'Пользователь']);
+/**
+ * User labels of every interface language, as `mdUser` says them (`## User · …`,
+ * `## Пользователь · …`): a note is searched whatever language it was saved in.
+ */
+export const USER_LABELS = new Set([
+  'User',
+  'Пользователь',
+  'Benutzer',
+  'Usuario',
+  'Utilisateur',
+  'Usuário',
+  'ユーザー',
+  '用户',
+]);
 const ASSISTANT_LABELS = new Set<string>(Object.values(PLATFORM_LABEL));
 /**
- * The one section heading that is not a message: the start of the other branches.
+ * The one section heading that is not a message: the start of the other branches
+ * (`mdOtherBranches` in every interface language).
  * Any other heading belongs to the message it is in (a reply's own `## Day 1`).
  */
-const SECTION_HEADINGS = new Set(['Other branches', 'Другие ветки']);
+export const SECTION_HEADINGS = new Set([
+  'Other branches',
+  'Другие ветки',
+  'Andere Zweige',
+  'Otras ramas',
+  'Autres branches',
+  'Outros ramos',
+  'ほかのブランチ',
+  '其他分支',
+]);
 
 function endsMessages(heading: string): boolean {
   return SECTION_HEADINGS.has(heading.trim());

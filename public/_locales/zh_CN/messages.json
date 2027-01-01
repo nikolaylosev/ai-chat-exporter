@@ -4,5 +4,2026 @@
   },
   "extDescription": {
     "message": "将你与 AI 的聊天和项目连同所有文件保存为 Markdown，存到你自己的电脑上。无需账号，无服务器，开源。"
+  },
+  "commandExportCurrent": {
+    "message": "保存当前聊天"
+  },
+  "untitledChat": {
+    "message": "无标题"
+  },
+  "untitledProject": {
+    "message": "无标题项目"
+  },
+  "untitledNotebook": {
+    "message": "无标题笔记本"
+  },
+  "popupUnsupported": {
+    "message": "请在 claude.ai、gemini.google.com、grok.com、chatgpt.com、chat.deepseek.com、chat.qwen.ai、alice.yandex.ru、giga.chat 或 perplexity.ai 上打开一个聊天，再进行导出。"
+  },
+  "popupDetected": {
+    "message": "已打开一个 $ARG1$ 聊天。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotAChat": {
+    "message": "请打开一个对话以保存它。"
+  },
+  "popupSaveChat": {
+    "message": "保存此聊天"
+  },
+  "popupSaving": {
+    "message": "正在保存…"
+  },
+  "popupDone": {
+    "message": "完成：$ARG1$ 条消息，$ARG2$ 个文件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupDonePartial": {
+    "message": "已保存 $ARG1$ 条消息和 $ARG2$ 个文件；$ARG3$ 个文件无法保存（已在笔记中标出）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "savedToDownloads": {
+    "message": "已保存到“下载”："
+  },
+  "savedToFolder": {
+    "message": "已保存到文件夹“$ARG1$”：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedTo": {
+    "message": "已保存到："
+  },
+  "savedToObsidian": {
+    "message": "已保存到 Obsidian："
+  },
+  "savedToArchive": {
+    "message": "在压缩包“$ARG1$”中：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWithFiles": {
+    "message": "连同文件保存"
+  },
+  "noteFormat": {
+    "message": "笔记格式"
+  },
+  "noteFormatMarkdown": {
+    "message": "Markdown（.md）"
+  },
+  "noteFormatHtml": {
+    "message": "HTML 网页（.html）"
+  },
+  "noteFormatJson": {
+    "message": "JSON（.json）"
+  },
+  "noteFormatDocx": {
+    "message": "Word 文档（.docx）"
+  },
+  "popupCopyChat": {
+    "message": "复制"
+  },
+  "popupCopyHint": {
+    "message": "将聊天以 Markdown 格式复制到剪贴板，不含文件"
+  },
+  "popupCopying": {
+    "message": "正在复制…"
+  },
+  "popupCopied": {
+    "message": "已复制到剪贴板：$ARG1$ 条消息。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessNeeded": {
+    "message": "请允许扩展程序读取 $ARG1$：你在那里的聊天以及其中的文件。Chrome 只会询问一次。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessAllow": {
+    "message": "允许访问"
+  },
+  "accessDenied": {
+    "message": "未获得访问权限。没有它，扩展程序无法读取 $ARG1$。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInObsidian": {
+    "message": "在 Obsidian 中打开"
+  },
+  "panelClose": {
+    "message": "关闭"
+  },
+  "popupChooseChats": {
+    "message": "选择聊天…"
+  },
+  "popupChooseProjects": {
+    "message": "选择项目…"
+  },
+  "popupChooseNotebooks": {
+    "message": "选择笔记本…"
+  },
+  "popupProjectPage": {
+    "message": "Claude 项目页面。"
+  },
+  "popupNotebookPage": {
+    "message": "Gemini 笔记本页面。"
+  },
+  "popupProject": {
+    "message": "项目：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotebook": {
+    "message": "笔记本：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSaveProject": {
+    "message": "保存项目及其聊天"
+  },
+  "popupSaveNotebook": {
+    "message": "保存笔记本及其聊天"
+  },
+  "popupJobRunning": {
+    "message": "批量导出：第 $ARG1$ 个，共 $ARG2$ 个。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupJobOpen": {
+    "message": "打开"
+  },
+  "exportTitle": {
+    "message": "从 $ARG1$ 导出",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportPlatform": {
+    "message": "平台"
+  },
+  "exportUpdatedFrom": {
+    "message": "更新时间自"
+  },
+  "exportColGem": {
+    "message": "Gem"
+  },
+  "exportIntro": {
+    "message": "选择要保存的聊天或项目。关闭此标签页后，导出会在后台继续进行。"
+  },
+  "exportSearch": {
+    "message": "搜索"
+  },
+  "exportSearchPlaceholder": {
+    "message": "标题或项目"
+  },
+  "exportFrom": {
+    "message": "创建时间自"
+  },
+  "exportTo": {
+    "message": "至"
+  },
+  "exportLoading": {
+    "message": "正在加载聊天列表…"
+  },
+  "exportSearchMore": {
+    "message": "用 Gemini 搜索查找更多聊天"
+  },
+  "exportSearchHint": {
+    "message": "Gemini 的列表只显示约 1,000 个聊天。它的搜索能找到更早的聊天，每次查询 20 个，因此需要几分钟，而且仍可能漏掉一些。"
+  },
+  "exportSearchRunning": {
+    "message": "正在搜索 Gemini… 又找到 $ARG1$ 个聊天，已查询 $ARG2$ 次。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchStop": {
+    "message": "停止"
+  },
+  "exportSearchDone": {
+    "message": "搜索又找到 $ARG1$ 个聊天（查询 $ARG2$ 次）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchAgain": {
+    "message": "继续搜索"
+  },
+  "exportSources": {
+    "message": "表格中：$ARG1$ 个来自列表，$ARG2$ 个由搜索找到，$ARG3$ 个来自 Takeout，$ARG4$ 个以前保存过。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutAdd": {
+    "message": "从 Google Takeout 添加聊天…"
+  },
+  "exportTakeoutHint": {
+    "message": "Takeout 包含指向每个聊天的链接，无论多旧。在 Google Takeout 中选择“我的活动”，只勾选“Gemini 应用”，格式选 JSON，然后在这里选择 .zip 或 MyActivity.json。该文件只在这台电脑上读取。"
+  },
+  "exportTakeoutOpen": {
+    "message": "打开 Google Takeout"
+  },
+  "exportSearchAfterTakeout": {
+    "message": "Takeout 中的聊天已在表格里，较新的聊天在 Gemini 的列表中，所以只有在生成 Takeout 文件之后又开始了很多聊天时才需要搜索。"
+  },
+  "exportTakeoutReading": {
+    "message": "正在读取 Takeout 文件…"
+  },
+  "exportTakeoutRunning": {
+    "message": "正在从 Takeout 添加聊天：第 $ARG1$ 个，共 $ARG2$ 个。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutWaiting": {
+    "message": "Gemini 暂时拒绝请求：稍后会放慢速度，重新请求 $ARG1$ 个聊天。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutAgain": {
+    "message": "正在放慢速度重新请求 Gemini：第 $ARG1$ 个，共 $ARG2$ 个。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutDone": {
+    "message": "Takeout：添加了 $ARG1$ 个聊天，$ARG2$ 个已在这里，$ARG3$ 个已不在 Gemini 上。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportTakeoutFailed": {
+    "message": "有 $ARG1$ 个现在无法读取。请重新添加该文件再试一次。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutNone": {
+    "message": "此文件中没有 Gemini 聊天。请选择 Takeout 的 .zip，或“我的活动”中“Gemini 应用”的 JSON 文件。"
+  },
+  "exportSearchCoverage": {
+    "message": "搜索已遇到列表中 $ARG1$% 的聊天。如果它在较早的聊天中也找到了相近的比例，那么较早的聊天约有 $ARG2$ 个，也许更多。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchForget": {
+    "message": "忘记找到的聊天"
+  },
+  "exportStatusFilter": {
+    "message": "保存状态"
+  },
+  "exportStatusAll": {
+    "message": "全部聊天"
+  },
+  "exportStatusNew": {
+    "message": "尚未保存（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusChanged": {
+    "message": "保存后有变化（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusSaved": {
+    "message": "已保存，无变化（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceFilter": {
+    "message": "来源"
+  },
+  "exportSourceAll": {
+    "message": "全部来源"
+  },
+  "exportSourceList": {
+    "message": "Gemini 的列表（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSearch": {
+    "message": "由搜索找到（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceTakeout": {
+    "message": "Google Takeout（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSaved": {
+    "message": "仅以前保存过（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportProjectAll": {
+    "message": "全部"
+  },
+  "exportProjectNone": {
+    "message": "无项目（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportGemNone": {
+    "message": "无 Gem（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportFoundBySearch": {
+    "message": "由搜索找到"
+  },
+  "exportFromTakeout": {
+    "message": "来自 Takeout"
+  },
+  "exportIncomplete": {
+    "message": "保存时缺少最早的消息：服务停止了响应"
+  },
+  "exportSavedBefore": {
+    "message": "以前保存过"
+  },
+  "exportArchived": {
+    "message": "已归档"
+  },
+  "exportLoadingCount": {
+    "message": "正在加载聊天列表… 目前 $ARG1$ 个。列表很长时可能需要几分钟。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportRetry": {
+    "message": "重试"
+  },
+  "exportSelectAll": {
+    "message": "选择所有显示的聊天"
+  },
+  "exportSelectAllProjects": {
+    "message": "选择所有显示的项目"
+  },
+  "exportSelectAllNotebooks": {
+    "message": "选择所有显示的笔记本"
+  },
+  "exportTabChats": {
+    "message": "聊天"
+  },
+  "exportTabProjects": {
+    "message": "项目"
+  },
+  "exportMemorySave": {
+    "message": "保存记忆和指令"
+  },
+  "exportMemorySaving": {
+    "message": "正在保存记忆…"
+  },
+  "exportMemoryHint": {
+    "message": "服务记住的关于你的信息以及你的自定义指令，作为一条笔记保存在聊天旁边。"
+  },
+  "exportMemoryDone": {
+    "message": "记忆已保存：$ARG1$ 条记录，$ARG2$ 条指令。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTabNotebooks": {
+    "message": "笔记本"
+  },
+  "exportProjectSearchPlaceholder": {
+    "message": "名称或描述"
+  },
+  "exportProjectsLoading": {
+    "message": "正在加载项目…"
+  },
+  "exportNotebooksLoading": {
+    "message": "正在加载笔记本…"
+  },
+  "exportNoProjects": {
+    "message": "此账号中没有项目。"
+  },
+  "exportNoNotebooks": {
+    "message": "此账号中没有笔记本。"
+  },
+  "exportColName": {
+    "message": "名称"
+  },
+  "exportColFiles": {
+    "message": "文件"
+  },
+  "exportStartProjects": {
+    "message": "保存所选项目及其聊天（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStartNotebooks": {
+    "message": "保存所选笔记本及其聊天（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportColTitle": {
+    "message": "标题"
+  },
+  "exportColCreated": {
+    "message": "创建时间"
+  },
+  "exportColUpdated": {
+    "message": "更新时间"
+  },
+  "exportColProject": {
+    "message": "项目"
+  },
+  "exportColStatus": {
+    "message": "状态"
+  },
+  "exportNothingFound": {
+    "message": "没有与搜索匹配的聊天。"
+  },
+  "exportSelected": {
+    "message": "已选择：$ARG1$ 个，共 $ARG2$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportStart": {
+    "message": "保存所选（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportBusy": {
+    "message": "有导出正在进行；结束后才能开始新的导出。"
+  },
+  "jobRunning": {
+    "message": "正在保存…"
+  },
+  "jobCancelling": {
+    "message": "当前聊天完成后停止…"
+  },
+  "jobCancelled": {
+    "message": "导出已取消"
+  },
+  "jobStopped": {
+    "message": "导出已停止"
+  },
+  "jobFinished": {
+    "message": "导出已完成"
+  },
+  "jobCancel": {
+    "message": "取消"
+  },
+  "jobNew": {
+    "message": "隐藏"
+  },
+  "jobCounts": {
+    "message": "第 $ARG1$ 个，共 $ARG2$ 个 · 已保存 $ARG3$ · 有警告 $ARG4$ · 出错 $ARG5$ · 已跳过 $ARG6$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      },
+      "arg6": {
+        "content": "$6"
+      }
+    }
+  },
+  "jobCurrent": {
+    "message": "当前：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobReport": {
+    "message": "报告："
+  },
+  "jobParts": {
+    "message": "压缩包分成 $ARG1$ 个部分保存，每部分约 500 MB。请把它们解压到同一个文件夹。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobFailedList": {
+    "message": "失败的聊天（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_pending": {
+    "message": "等待中"
+  },
+  "jobStatus_running": {
+    "message": "正在保存"
+  },
+  "jobStatus_done": {
+    "message": "已保存"
+  },
+  "failedFilesMore": {
+    "message": "另外 $ARG1$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobRecovered": {
+    "message": "压缩包中尚未保存的部分已从内存中丢失（扩展程序重启或内存不足），因此这些聊天会重新保存。次数：$ARG1$。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_warning": {
+    "message": "已保存，缺少部分文件"
+  },
+  "jobStatus_error": {
+    "message": "失败"
+  },
+  "jobStatus_skipped": {
+    "message": "已跳过：无变化"
+  },
+  "jobNotifyDone": {
+    "message": "导出已完成：保存了 $ARG1$ 个聊天（$ARG2$ 个有警告），$ARG3$ 个出错，$ARG4$ 个已跳过。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "jobNotifyStopped": {
+    "message": "导出已停止：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportTitle": {
+    "message": "导出报告：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportStarted": {
+    "message": "开始"
+  },
+  "reportFinished": {
+    "message": "结束"
+  },
+  "reportSummary": {
+    "message": "共 $ARG5$ 个，已保存 $ARG1$（有警告 $ARG2$），出错 $ARG3$，已跳过 $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "reportCancelled": {
+    "message": "导出已取消。"
+  },
+  "reportStopped": {
+    "message": "导出已停止：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportErrors": {
+    "message": "错误"
+  },
+  "reportWarnings": {
+    "message": "保存时缺少文件"
+  },
+  "reportIncomplete": {
+    "message": "缺少最早的消息：服务停止了响应；请稍后重新保存"
+  },
+  "reportTakeout": {
+    "message": "Google Takeout 中可能有这些文件：Gemini 的历史记录漏掉了一些。扩展程序的“用 Google Takeout 补全”页面会把它们添加到已保存的聊天中：$ARG1$（导出页面的 Gemini 标签页中也有链接）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportFailedFiles": {
+    "message": "未保存的文件：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportSkipped": {
+    "message": "已跳过：自上次导出以来没有变化"
+  },
+  "reportNotReached": {
+    "message": "未处理"
+  },
+  "reportSaved": {
+    "message": "已保存"
+  },
+  "popupShortcut": {
+    "message": "快捷键：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupShortcutNotSet": {
+    "message": "未设置键盘快捷键。"
+  },
+  "openSettings": {
+    "message": "设置"
+  },
+  "notifyDone": {
+    "message": "已保存：$ARG1$ 条消息，$ARG2$ 个文件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifyPartial": {
+    "message": "已保存 $ARG1$ 条消息和 $ARG2$ 个文件；$ARG3$ 个文件无法保存。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "error_unsupported_page": {
+    "message": "请先打开一个 Claude、Gemini、Grok、ChatGPT、DeepSeek、Qwen、Alice AI、GigaChat 或 Perplexity 聊天。"
+  },
+  "error_tab_not_loaded": {
+    "message": "网站没有在后台标签页中打开。请在一个标签页中打开它，等待加载完成后再试。"
+  },
+  "error_rate_limited": {
+    "message": "该服务限制请求频率，并且连续几分钟拒绝请求，因此导出已停止。请在 10–15 分钟后重新开始；如果开启了“跳过未变化的聊天”，会从停下的地方继续。"
+  },
+  "error_chat_not_found": {
+    "message": "该聊天已不在服务上：它已被删除。"
+  },
+  "error_platform_busy": {
+    "message": "该服务一直返回服务器错误。请稍后再试。"
+  },
+  "exportListStop": {
+    "message": "停止并使用这些"
+  },
+  "exportListStopping": {
+    "message": "本页完成后停止…"
+  },
+  "exportListStopped": {
+    "message": "加载在 $ARG1$ 个聊天时停止：列表显示的是最新的聊天。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportListLoadAll": {
+    "message": "加载完整列表"
+  },
+  "exportListKept": {
+    "message": "只从 $ARG1$ 读取了最新的聊天（$ARG2$ 个新的或有变化）；其余的与你上次访问时相同。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportListReadAll": {
+    "message": "重新读取完整列表"
+  },
+  "exportListIncomplete": {
+    "message": "$ARG1$ 返回了 $ARG2$ 个聊天后停止了响应，因此较早的聊天没有列出。请稍后再试以加载其余部分。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "error_platform_not_ready": {
+    "message": "此网站暂不支持这项功能。"
+  },
+  "error_not_a_chat": {
+    "message": "此页面不是对话。请先打开一个聊天。"
+  },
+  "error_not_signed_in": {
+    "message": "请登录聊天服务后再试。"
+  },
+  "error_format_changed": {
+    "message": "该服务更改了数据格式。请更新扩展程序。"
+  },
+  "error_format_changed_at": {
+    "message": "该服务更改了数据格式（字段 $ARG1$）。请更新扩展程序，或报告此字段名。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "error_busy": {
+    "message": "此聊天已在保存中。"
+  },
+  "error_save_dialog": {
+    "message": "Chrome 询问了文件的保存位置，因此导出已停止：否则它会为每个文件都询问一次。"
+  },
+  "error_save_cancelled": {
+    "message": "保存已取消。"
+  },
+  "error_download_cancelled": {
+    "message": "保存已取消，因此导出已停止。"
+  },
+  "error_archive_lost": {
+    "message": "正在生成的 ZIP 压缩包丢失了（扩展程序被重新加载或内存不足）。"
+  },
+  "error_folder_not_chosen": {
+    "message": "尚未选择文件夹。请在扩展程序设置中选择一个。"
+  },
+  "error_platform_access": {
+    "message": "扩展程序尚无权访问此网站。请在该网站上打开扩展程序的窗口，然后点击“允许访问”。"
+  },
+  "error_obsidian_offline": {
+    "message": "Obsidian 没有响应。请确认 Obsidian 已打开、它的 Local REST API 插件已开启，并且 Chrome 信任该插件的证书（或使用它的 HTTP 地址）。设置页面可以检查连接。"
+  },
+  "error_obsidian_key": {
+    "message": "Local REST API 插件不接受这个密钥。请从插件设置中复制密钥，粘贴到扩展程序设置中。"
+  },
+  "error_folder_permission": {
+    "message": "无权访问所选文件夹。请在扩展程序窗口中点击“保存聊天”，然后允许访问。"
+  },
+  "error_folder_missing": {
+    "message": "所选文件夹不可用。它可能已被删除或移动。请在扩展程序设置中重新选择。"
+  },
+  "error_folder_unsupported": {
+    "message": "此浏览器不允许扩展程序写入你选择的文件夹（在 Brave 中，请开启 brave://flags/#file-system-access-api）。请在扩展程序设置中选择“下载”。"
+  },
+  "error_failed": {
+    "message": "无法保存聊天：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdUser": {
+    "message": "用户"
+  },
+  "mdThinking": {
+    "message": "思考"
+  },
+  "mdThinkingFor": {
+    "message": "思考，$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMyNotes": {
+    "message": "我的笔记"
+  },
+  "mdMemoryTitle": {
+    "message": "记忆与指令（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMemory": {
+    "message": "记忆"
+  },
+  "mdInstructions": {
+    "message": "自定义指令"
+  },
+  "mdNoMemory": {
+    "message": "没有记住任何内容。"
+  },
+  "mdNoInstructions": {
+    "message": "没有指令。"
+  },
+  "mdInstructionsOff": {
+    "message": "已在设置中关闭：仍然保存，但不在聊天中使用。"
+  },
+  "mdMemoryFromChat": {
+    "message": "来自一个聊天"
+  },
+  "mdMemoryOff": {
+    "message": "已在设置中关闭：服务不会在聊天中使用它。"
+  },
+  "mdMemoryNotShown": {
+    "message": "该服务不显示它记住的内容。"
+  },
+  "mdFieldCompany": {
+    "message": "公司"
+  },
+  "mdFieldName": {
+    "message": "如何称呼你"
+  },
+  "mdFieldOccupation": {
+    "message": "你的工作"
+  },
+  "mdFieldAbout": {
+    "message": "关于你"
+  },
+  "mdFieldStyle": {
+    "message": "如何回答"
+  },
+  "mdFieldPersonality": {
+    "message": "个性"
+  },
+  "mdKeepNotes": {
+    "message": "请写在这一行下面：重新保存聊天时，这部分内容会被保留。"
+  },
+  "mdStopped": {
+    "message": "回答在完成前停止了。"
+  },
+  "mdDiagram": {
+    "message": "图 $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdSvgPreview": {
+    "message": "预览"
+  },
+  "mdSvgPreviewAlt": {
+    "message": "SVG 预览"
+  },
+  "mdSeconds": {
+    "message": "$ARG1$ 秒",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMinutesSeconds": {
+    "message": "$ARG1$ 分 $ARG2$ 秒",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdWebSearch": {
+    "message": "网页搜索：“$ARG1$”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdWebSearchNoQuery": {
+    "message": "网页搜索"
+  },
+  "mdNoResults": {
+    "message": "没有结果"
+  },
+  "mdTools": {
+    "message": "工具（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdToolError": {
+    "message": "错误"
+  },
+  "mdAttachments": {
+    "message": "附件"
+  },
+  "mdAttachmentFailed": {
+    "message": "无法下载：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdExtractedOnly": {
+    "message": "仅提取的文本"
+  },
+  "mdExtractedPartial": {
+    "message": "仅提取文本的开头部分：服务没有保存更多内容"
+  },
+  "mdRebuiltFromChat": {
+    "message": "根据聊天重建"
+  },
+  "failUnavailable": {
+    "message": "该服务不提供此文件"
+  },
+  "failForbidden": {
+    "message": "访问被拒绝"
+  },
+  "failNotFound": {
+    "message": "服务器上找不到"
+  },
+  "failNetwork": {
+    "message": "网络或服务器错误"
+  },
+  "failFile": {
+    "message": "无法写入文件（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failOther": {
+    "message": "$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failPictureAccess": {
+    "message": "请在选项中允许 images.openai.com，以保存这张图片"
+  },
+  "failPictureTooLarge": {
+    "message": "图片大于 10 MB"
+  },
+  "failNotPicture": {
+    "message": "images.openai.com 没有返回图片"
+  },
+  "failChatTooLarge": {
+    "message": "该聊天携带的数据已经过多"
+  },
+  "mdOtherBranches": {
+    "message": "其他分支"
+  },
+  "mdRecompressed": {
+    "message": "由服务重新编码，原尺寸"
+  },
+  "mdPreview": {
+    "message": "较小的预览图：服务不提供原图"
+  },
+  "mdUnreadable": {
+    "message": "此消息的一部分无法读取（$ARG1$）。聊天的其余部分已保存。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdProjectDescription": {
+    "message": "描述"
+  },
+  "mdProjectInstructions": {
+    "message": "项目指令"
+  },
+  "mdProjectKnowledge": {
+    "message": "知识库文件"
+  },
+  "mdProjectChats": {
+    "message": "聊天"
+  },
+  "mdProjectNoKnowledge": {
+    "message": "没有文件。"
+  },
+  "mdNotebookSources": {
+    "message": "来源"
+  },
+  "mdNotebookNoSources": {
+    "message": "没有来源。"
+  },
+  "mdNotebookSourcesElsewhere": {
+    "message": "来源文件保留在 NotebookLM 中：[打开笔记本]($ARG1$)。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdFileSkipped": {
+    "message": "未保存：保存文件已关闭"
+  },
+  "mdFileNotGiven": {
+    "message": "服务保存了此文件但不提供下载，因此这里只有它的名称"
+  },
+  "mdProjectNoChats": {
+    "message": "没有聊天。"
+  },
+  "mdProjectChatFailed": {
+    "message": "无法保存：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchFromStart": {
+    "message": "分支 $ARG1$，从开头开始",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchAfter": {
+    "message": "分支 $ARG1$，在消息 $ARG2$ 之后",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdBranchAfterIn": {
+    "message": "分支 $ARG1$，在分支 $ARG3$ 的消息 $ARG2$ 之后",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "mdSelection": {
+    "message": "聊天共 $ARG2$ 条消息中的 $ARG1$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdIncomplete": {
+    "message": "读取此聊天时服务停止了响应：缺少最早的消息。请稍后重新保存以获取它们。"
+  },
+  "optionsTitle": {
+    "message": "CodingCat AI Chat Exporter 设置"
+  },
+  "optionsSectionSaving": {
+    "message": "保存"
+  },
+  "optionsDestination": {
+    "message": "保存到"
+  },
+  "optionsDestinationDownloads": {
+    "message": "Chrome 的“下载”文件夹"
+  },
+  "optionsDestinationFolder": {
+    "message": "你选择的文件夹"
+  },
+  "optionsFolderUnsupported": {
+    "message": "此浏览器不允许扩展程序写入你磁盘上的文件夹，因此导出会保存到“下载”。"
+  },
+  "optionsFolderBrave": {
+    "message": "在 Brave 中，请在 brave://flags/#file-system-access-api 开启它并重启浏览器。"
+  },
+  "optionsDestinationFolderHint": {
+    "message": "无论 Chrome 的下载设置如何，文件都会直接写入文件夹，不会弹出“另存为”对话框。Obsidian 仓库的文件夹也可以使用。"
+  },
+  "optionsChooseFolder": {
+    "message": "选择文件夹…"
+  },
+  "optionsChangeFolder": {
+    "message": "选择其他文件夹…"
+  },
+  "optionsFolderChosen": {
+    "message": "文件夹：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsFolderNotChosen": {
+    "message": "尚未选择文件夹。"
+  },
+  "optionsDestinationObsidian": {
+    "message": "Obsidian，通过 Local REST API 插件"
+  },
+  "optionsDestinationObsidianHint": {
+    "message": "Obsidian 运行时，笔记会写入其中打开的仓库。不需要访问文件夹，因此在任何浏览器中都能使用。"
+  },
+  "optionsObsidianSteps": {
+    "message": "在 Obsidian 中：设置 › 第三方插件，安装并开启“Local REST API”，然后复制它的 API 密钥。Chrome 必须信任该插件自己的证书：打开 https://127.0.0.1:27124/obsidian-local-rest-api.crt，将它添加到系统钥匙串并设为信任。或者开启插件的非加密（HTTP）服务器，并使用 http://127.0.0.1:27123。"
+  },
+  "optionsObsidianUrl": {
+    "message": "地址"
+  },
+  "optionsObsidianUrlHint": {
+    "message": "https://127.0.0.1:27124，插件的 HTTP 服务器则为 http://127.0.0.1:27123。"
+  },
+  "optionsObsidianKey": {
+    "message": "API 密钥"
+  },
+  "optionsObsidianKeyHint": {
+    "message": "来自插件的设置。保存在此浏览器中，只发送到上面的地址。"
+  },
+  "optionsObsidianCheck": {
+    "message": "检查连接"
+  },
+  "optionsObsidianNoAccess": {
+    "message": "Chrome 没有授予访问此地址的权限。它必须在这台电脑上：127.0.0.1 或 localhost。"
+  },
+  "optionsObsidianOk": {
+    "message": "已连接。插件不开放仓库的设置，因此使用下面的附件文件夹和链接样式。"
+  },
+  "optionsObsidianOkConfig": {
+    "message": "已连接。文件和链接遵循仓库的设置。"
+  },
+  "optionsObsidianAttachments": {
+    "message": "附件文件夹"
+  },
+  "optionsObsidianAttachmentsHint": {
+    "message": "与 Obsidian 的 设置 › 文件与链接 › 新附件的默认位置 相同：留空表示仓库根目录（此时使用聊天自己的“files”），./ 表示笔记旁边，./名称 表示笔记旁边的文件夹，或填写仓库中某个文件夹的路径。"
+  },
+  "optionsObsidianMarkdownLinks": {
+    "message": "使用 Markdown 链接而不是 wiki 链接"
+  },
+  "optionsObsidian": {
+    "message": "此文件夹是 Obsidian 仓库：为 Obsidian 写入笔记"
+  },
+  "optionsObsidianHint": {
+    "message": "文件和链接遵循仓库的设置，图片显示在笔记中。每个聊天保留一条笔记：重新保存会更新它，并保留你自己的属性以及你在“我的笔记”下写的内容。"
+  },
+  "optionsVaultMissing": {
+    "message": "这里没有 .obsidian 文件夹。请选择仓库本身的文件夹，而不是其中的某个文件夹。"
+  },
+  "optionsObsidianFolder": {
+    "message": "仓库中的文件夹"
+  },
+  "optionsObsidianFolderHint": {
+    "message": "每个服务在其中都有自己的文件夹：“AI Chats/Claude”、“AI Chats/Gemini”。"
+  },
+  "optionsVaultRules": {
+    "message": "仓库“$ARG1$”：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesBeside": {
+    "message": "文件放在笔记旁边；"
+  },
+  "optionsVaultFilesBesideSub": {
+    "message": "文件放在笔记旁边的“$ARG1$”中；",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesShared": {
+    "message": "文件放在“$ARG1$”中，每个聊天一个文件夹；",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesChat": {
+    "message": "由于仓库把附件放在根目录，文件放在笔记旁边的“files”中；"
+  },
+  "optionsVaultWikilinks": {
+    "message": "链接为 wiki 链接。"
+  },
+  "optionsVaultMarkdownLinks": {
+    "message": "链接为 Markdown 链接。"
+  },
+  "optionsFolderPickerHint": {
+    "message": "Chrome 可能不允许直接选择“文稿”、“下载”或“桌面”本身：请在其中新建一个文件夹，例如“AI Chats”。"
+  },
+  "optionsFolderNeedsAccess": {
+    "message": "下次保存时，Chrome 会请求写入此文件夹的权限。你也可以现在就允许。"
+  },
+  "optionsFolderDenied": {
+    "message": "对文件夹的访问被阻止。请重新选择文件夹。"
+  },
+  "optionsGrantAccess": {
+    "message": "允许访问"
+  },
+  "optionsFolderError": {
+    "message": "无法打开文件夹：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRootFolder": {
+    "message": "“下载”中的文件夹"
+  },
+  "optionsSectionBulk": {
+    "message": "重复导出和批量导出"
+  },
+  "optionsFolderExists": {
+    "message": "聊天以前保存过时"
+  },
+  "optionsFolderExistsCopy": {
+    "message": "保存一份新副本：“Chat (2)”"
+  },
+  "optionsFolderExistsOverwrite": {
+    "message": "覆盖之前的副本"
+  },
+  "optionsSkipUnchanged": {
+    "message": "跳过没有变化的聊天"
+  },
+  "optionsSkipUnchangedHint": {
+    "message": "批量导出时，以前保存过且之后未更新的聊天会被跳过。"
+  },
+  "optionsDelay": {
+    "message": "聊天之间的间隔（毫秒）"
+  },
+  "optionsDelayHint": {
+    "message": "降低对服务的负载。对大多数账号来说，800 毫秒就足够了。"
+  },
+  "optionsReport": {
+    "message": "在 _reports/ 中生成导出报告"
+  },
+  "optionsReportOnErrors": {
+    "message": "仅在出错时"
+  },
+  "optionsReportAlways": {
+    "message": "始终"
+  },
+  "optionsReportNever": {
+    "message": "从不"
+  },
+  "optionsRegistry": {
+    "message": "导出记录"
+  },
+  "optionsRegistryCount": {
+    "message": "导出记录中的聊天：$ARG1$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRegistryClear": {
+    "message": "清除"
+  },
+  "optionsRegistryConfirm": {
+    "message": "要忘记保存过哪些聊天以及用过哪些文件夹名称吗？"
+  },
+  "optionsRegistryHint": {
+    "message": "扩展程序看不到你的“下载”文件夹，所以会记住它保存过的内容：用于给副本命名和跳过没有变化的聊天。"
+  },
+  "optionsRootFolderHint": {
+    "message": "留空则直接保存到“下载”。多级文件夹请用 / 分隔。"
+  },
+  "optionsIncludePlatform": {
+    "message": "在文件夹名称中加上平台名称"
+  },
+  "optionsIncludePlatformHint": {
+    "message": "示例：“Notes - 2026-10-13 (Claude)”。"
+  },
+  "optionsSectionContent": {
+    "message": "Markdown 内容"
+  },
+  "pageButtonTitle": {
+    "message": "保存或复制此聊天（CodingCat AI Chat Exporter）"
+  },
+  "pageMenuWithFiles": {
+    "message": "连同文件保存聊天"
+  },
+  "pageMenuTextOnly": {
+    "message": "只保存文本"
+  },
+  "pageMenuCopy": {
+    "message": "复制为 Markdown"
+  },
+  "pageMenuChoose": {
+    "message": "选择消息…"
+  },
+  "takeoutTitle": {
+    "message": "用 Google Takeout 补全"
+  },
+  "takeoutHint": {
+    "message": "Google Takeout 保存了每一条 Gemini 提示及其文件，包括 Gemini 历史记录中已不再显示的内容：编辑过或重新回答过的提示、只显示为一帧的视频、部分 PDF 和音频。这里会把它们添加到你保存的 Gemini 聊天中：文件放入每个聊天的文件夹，提示作为“来自 Google Takeout”一节放在笔记末尾。所有读取和写入都在这台电脑上进行。"
+  },
+  "takeoutReexportHint": {
+    "message": "重新保存聊天时，笔记会重新写入，不含这一节：之后请再回到这里。"
+  },
+  "takeoutTimeWarning": {
+    "message": "Takeout 中的大多数提示都没有与同一时间的消息对上。这些笔记可能是在其他时区的电脑上保存的，下面的提示也许其实就在聊天中：添加前请先检查一个聊天。"
+  },
+  "takeoutArchive": {
+    "message": "已保存的聊天：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutArchiveNone": {
+    "message": "请选择存放已保存聊天的文件夹。请先把 .zip 导出解压到其中。"
+  },
+  "takeoutChooseArchive": {
+    "message": "选择文件夹…"
+  },
+  "takeoutUseExportFolder": {
+    "message": "使用导出文件夹（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSource": {
+    "message": "Takeout：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSourceNone": {
+    "message": "请选择 Takeout 的 .zip（包含所有分卷），或它解压后的文件夹。"
+  },
+  "takeoutChooseZip": {
+    "message": "选择 .zip 文件…"
+  },
+  "takeoutChooseFolder": {
+    "message": "选择解压后的文件夹…"
+  },
+  "takeoutCheck": {
+    "message": "检查"
+  },
+  "takeoutAdd": {
+    "message": "添加"
+  },
+  "takeoutReadingActivity": {
+    "message": "正在读取 Takeout 的活动…"
+  },
+  "takeoutReadingArchive": {
+    "message": "正在读取已保存的聊天：$ARG1$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutReadingFiles": {
+    "message": "正在比对 Takeout 的文件：第 $ARG1$ 个，共 $ARG2$ 个…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutWriting": {
+    "message": "正在写入笔记：第 $ARG1$ 个，共 $ARG2$ 个…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFound": {
+    "message": "有 $ARG1$ 个聊天可以从 Takeout 获得内容：$ARG2$ 个文件和 $ARG3$ 条提示。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "takeoutNothing": {
+    "message": "已保存的聊天已经包含 Takeout 中与它们有关的全部内容。"
+  },
+  "takeoutDone": {
+    "message": "已添加到 $ARG1$ 个聊天：$ARG2$ 个文件和 $ARG3$ 条提示。报告为 _reports/$ARG4$。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "takeoutChat": {
+    "message": "$ARG1$ 个文件，$ARG2$ 条提示",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFilesOnly": {
+    "message": "仅文件：JSON 或 Word 笔记"
+  },
+  "takeoutFilesOnlyHint": {
+    "message": "JSON 和 Word 笔记只添加文件；Markdown 和 HTML 笔记还会添加这一节。"
+  },
+  "takeoutSectionHeading": {
+    "message": "来自 Google Takeout"
+  },
+  "takeoutSectionIntro": {
+    "message": "此聊天的 Gemini 历史记录中没有这些内容。于 $ARG1$ 从 Google Takeout 添加。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSectionFiles": {
+    "message": "Gemini 历史记录漏掉的文件"
+  },
+  "takeoutNotInTakeout": {
+    "message": "不在 Takeout 文件中"
+  },
+  "takeoutReportTitle": {
+    "message": "已用 Google Takeout 补全"
+  },
+  "takeoutReportSummary": {
+    "message": "$ARG1$：$ARG2$ 个聊天获得了 $ARG3$ 个文件和 $ARG4$ 条提示。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutComplete": {
+    "message": "聊天已经保存了？补上 Gemini 历史记录漏掉的内容…"
+  },
+  "searchTitle": {
+    "message": "搜索存档"
+  },
+  "searchHint": {
+    "message": "在这台电脑上一次搜索所有服务的所有已保存聊天：不会向任何地方发送任何内容。请选择存放导出内容的文件夹；其中的 .zip 导出也会被读取。"
+  },
+  "searchNoFolder": {
+    "message": "尚未选择文件夹。"
+  },
+  "searchUnsupported": {
+    "message": "此浏览器不允许扩展程序读取你磁盘上的文件夹，因此无法在这里搜索存档。"
+  },
+  "searchFolder": {
+    "message": "文件夹：“$ARG1$”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllow": {
+    "message": "允许读取文件夹"
+  },
+  "searchUseExportFolder": {
+    "message": "搜索“$ARG1$”（导出文件夹）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchChoose": {
+    "message": "选择文件夹…"
+  },
+  "searchChooseOther": {
+    "message": "其他文件夹…"
+  },
+  "searchZipHint": {
+    "message": "保存到“下载”的导出在 下载/AI Chats 中：请选择该文件夹（Chrome 不允许直接选择“下载”本身）。"
+  },
+  "searchReading": {
+    "message": "正在读取存档：第 $ARG1$ 个文件，共 $ARG2$ 个，已找到 $ARG3$ 个聊天…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "searchReadError": {
+    "message": "无法读取文件夹：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "在 $ARG1$ 个聊天中搜索：词语或“短语”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlatform": {
+    "message": "服务"
+  },
+  "searchAllPlatforms": {
+    "message": "全部服务"
+  },
+  "searchWho": {
+    "message": "写的人"
+  },
+  "searchEveryone": {
+    "message": "所有人"
+  },
+  "searchProject": {
+    "message": "项目"
+  },
+  "searchFrom": {
+    "message": "从"
+  },
+  "searchTo": {
+    "message": "到"
+  },
+  "searchWithin": {
+    "message": "在同时提到以下内容的聊天中…"
+  },
+  "searchWithinHint": {
+    "message": "聊天中某处（任意消息或文件）也必须出现的词语。-词语 会排除包含它的聊天。"
+  },
+  "searchWhere": {
+    "message": "范围"
+  },
+  "searchWhereAll": {
+    "message": "消息和文件"
+  },
+  "searchWhereMessages": {
+    "message": "仅消息"
+  },
+  "searchWhereFiles": {
+    "message": "仅文件"
+  },
+  "searchForms": {
+    "message": "词形"
+  },
+  "searchFormsHint": {
+    "message": "一个词也会找到它的其他形式：“tickets”会找到“ticket”，“билеты”会找到“билетов”。支持俄语和英语，以及浏览器语言为德语、西班牙语、法语、葡萄牙语或意大利语时的该语言。加引号的“短语”按原样查找。"
+  },
+  "searchSort": {
+    "message": "排序"
+  },
+  "searchSortNewest": {
+    "message": "最新的聊天在前"
+  },
+  "searchSortOldest": {
+    "message": "最早的聊天在前"
+  },
+  "searchSortMatches": {
+    "message": "匹配最多的在前"
+  },
+  "searchFound": {
+    "message": "在 $ARG2$ 个聊天的 $ARG1$ 条消息中找到。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchFirst": {
+    "message": "显示前 $ARG1$ 条。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "没有找到。"
+  },
+  "searchOpenChat": {
+    "message": "在 $ARG1$ 上打开聊天",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSearchArchive": {
+    "message": "搜索存档"
+  },
+  "messagesTitle": {
+    "message": "选择消息"
+  },
+  "messagesLoading": {
+    "message": "正在读取聊天…"
+  },
+  "messagesReopen": {
+    "message": "请在聊天所在的标签页中打开它，然后再次选择“选择消息…”。"
+  },
+  "messagesHint": {
+    "message": "勾选要保留的消息；按住 Shift 点击可勾选一个范围。它们按聊天中的顺序保存，每条消息连同其文件；其他分支不包含在内。"
+  },
+  "messagesAll": {
+    "message": "全部"
+  },
+  "messagesNone": {
+    "message": "全不选"
+  },
+  "messagesMine": {
+    "message": "只选我的"
+  },
+  "messagesReplies": {
+    "message": "只选 AI 的回复"
+  },
+  "messagesChoose": {
+    "message": "消息 $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesNoText": {
+    "message": "没有文本：只有文件或工具调用"
+  },
+  "messagesFiles": {
+    "message": "文件：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesCount": {
+    "message": "已选择：$ARG1$ 条，共 $ARG2$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "messagesCopy": {
+    "message": "复制"
+  },
+  "messagesSave": {
+    "message": "保存 $ARG1$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopied": {
+    "message": "已复制到剪贴板：$ARG1$ 条消息。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopying": {
+    "message": "正在复制…"
+  },
+  "panelFiles": {
+    "message": "文件：第 $ARG1$ 个，共 $ARG2$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "optionsShowPageButton": {
+    "message": "聊天页面上的保存按钮"
+  },
+  "optionsShowPageButtonHint": {
+    "message": "聊天右下角的一个小圆形按钮，带有菜单：连同文件保存聊天、只保存文本，或复制为 Markdown。"
+  },
+  "optionsArtifactVersions": {
+    "message": "Artifact 版本"
+  },
+  "optionsArtifactVersionsLatest": {
+    "message": "仅最新版本"
+  },
+  "optionsArtifactVersionsAll": {
+    "message": "所有版本"
+  },
+  "optionsSaveThinking": {
+    "message": "保存模型的思考过程"
+  },
+  "optionsSaveToolCalls": {
+    "message": "保存网页搜索和工具调用"
+  },
+  "optionsSaveToolCallsHint": {
+    "message": "在 Obsidian 中显示为折叠的块。"
+  },
+  "optionsToolCallDetail": {
+    "message": "工具调用"
+  },
+  "optionsToolCallDetailCompact": {
+    "message": "每次调用一行"
+  },
+  "optionsToolCallDetailFull": {
+    "message": "包含输入和输出"
+  },
+  "optionsClaudeBranches": {
+    "message": "分支（Claude、Grok、ChatGPT、DeepSeek、Qwen）"
+  },
+  "optionsClaudeBranchesActive": {
+    "message": "仅你看到的分支"
+  },
+  "optionsClaudeBranchesAll": {
+    "message": "所有分支"
+  },
+  "optionsChatgptPictures": {
+    "message": "ChatGPT 图片搜索中的图片"
+  },
+  "optionsChatgptPicturesHint": {
+    "message": "ChatGPT 把它们保存在 images.openai.com 上。聊天页面通常可以自己读取它们。无法读取时，无论保存到哪里，只有在这里允许访问后才会保存图片：连同文件导出到“下载”时也是一个 ZIP。"
+  },
+  "optionsDrawingColors": {
+    "message": "ChatGPT 图表的颜色"
+  },
+  "optionsDrawingColorsChat": {
+    "message": "与聊天相同"
+  },
+  "optionsDrawingColorsLight": {
+    "message": "浅色"
+  },
+  "optionsDrawingColorsDark": {
+    "message": "深色"
+  },
+  "optionsChatgptPicturesAllow": {
+    "message": "允许 images.openai.com"
+  },
+  "optionsChatgptPicturesAllowed": {
+    "message": "已允许：ChatGPT 图片搜索中的图片在任何保存位置都会被保存。"
+  },
+  "optionsChatgptPicturesRefused": {
+    "message": "Chrome 没有授予访问 images.openai.com 的权限。"
+  },
+  "optionsSectionShortcut": {
+    "message": "键盘快捷键"
+  },
+  "optionsShortcutCurrent": {
+    "message": "保存当前聊天：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsShortcutChange": {
+    "message": "在 Chrome 设置中更改"
+  },
+  "optionsShowNotifications": {
+    "message": "显示用快捷键保存的结果（聊天页面上的面板）"
+  },
+  "optionsSaved": {
+    "message": "已保存"
+  },
+  "optionsMoreLater": {
+    "message": "“保存为 .zip”在你保存的地方选择：扩展程序窗口、导出页面，或按快捷键后出现的面板。"
   }
 }

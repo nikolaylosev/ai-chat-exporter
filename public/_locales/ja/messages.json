@@ -4,5 +4,2026 @@
   },
   "extDescription": {
     "message": "AI とのチャットとプロジェクトを、すべてのファイルごと Markdown で自分のパソコンに保存。アカウント不要、サーバーなし、オープンソース。"
+  },
+  "commandExportCurrent": {
+    "message": "現在のチャットを保存"
+  },
+  "untitledChat": {
+    "message": "無題"
+  },
+  "untitledProject": {
+    "message": "無題のプロジェクト"
+  },
+  "untitledNotebook": {
+    "message": "無題のノートブック"
+  },
+  "popupUnsupported": {
+    "message": "エクスポートするには、claude.ai、gemini.google.com、grok.com、chatgpt.com、chat.deepseek.com、chat.qwen.ai、alice.yandex.ru、giga.chat、perplexity.ai のいずれかでチャットを開いてください。"
+  },
+  "popupDetected": {
+    "message": "$ARG1$ のチャットが開いています。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotAChat": {
+    "message": "保存するには会話を開いてください。"
+  },
+  "popupSaveChat": {
+    "message": "このチャットを保存"
+  },
+  "popupSaving": {
+    "message": "保存しています…"
+  },
+  "popupDone": {
+    "message": "完了：メッセージ $ARG1$ 件、ファイル $ARG2$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupDonePartial": {
+    "message": "メッセージ $ARG1$ 件とファイル $ARG2$ 件を保存しました。$ARG3$ 件のファイルは保存できませんでした（ノートに印を付けています）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "savedToDownloads": {
+    "message": "ダウンロードに保存しました："
+  },
+  "savedToFolder": {
+    "message": "フォルダ「$ARG1$」に保存しました：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedTo": {
+    "message": "保存先："
+  },
+  "savedToObsidian": {
+    "message": "Obsidian に保存しました："
+  },
+  "savedToArchive": {
+    "message": "アーカイブ「$ARG1$」内：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWithFiles": {
+    "message": "ファイルも保存"
+  },
+  "noteFormat": {
+    "message": "ノートの形式"
+  },
+  "noteFormatMarkdown": {
+    "message": "Markdown（.md）"
+  },
+  "noteFormatHtml": {
+    "message": "HTML ページ（.html）"
+  },
+  "noteFormatJson": {
+    "message": "JSON（.json）"
+  },
+  "noteFormatDocx": {
+    "message": "Word 文書（.docx）"
+  },
+  "popupCopyChat": {
+    "message": "コピー"
+  },
+  "popupCopyHint": {
+    "message": "チャットをファイルなしの Markdown としてクリップボードにコピー"
+  },
+  "popupCopying": {
+    "message": "コピーしています…"
+  },
+  "popupCopied": {
+    "message": "クリップボードにコピーしました：メッセージ $ARG1$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessNeeded": {
+    "message": "$ARG1$ の読み取りを拡張機能に許可してください：そこにあるあなたのチャットと、その中のファイルです。Chrome が一度だけ確認します。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessAllow": {
+    "message": "アクセスを許可"
+  },
+  "accessDenied": {
+    "message": "アクセスが許可されませんでした。許可がないと、拡張機能は $ARG1$ を読み取れません。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInObsidian": {
+    "message": "Obsidian で開く"
+  },
+  "panelClose": {
+    "message": "閉じる"
+  },
+  "popupChooseChats": {
+    "message": "チャットを選ぶ…"
+  },
+  "popupChooseProjects": {
+    "message": "プロジェクトを選ぶ…"
+  },
+  "popupChooseNotebooks": {
+    "message": "ノートブックを選ぶ…"
+  },
+  "popupProjectPage": {
+    "message": "Claude のプロジェクトページです。"
+  },
+  "popupNotebookPage": {
+    "message": "Gemini のノートブックページです。"
+  },
+  "popupProject": {
+    "message": "プロジェクト：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNotebook": {
+    "message": "ノートブック：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSaveProject": {
+    "message": "プロジェクトをチャットごと保存"
+  },
+  "popupSaveNotebook": {
+    "message": "ノートブックをチャットごと保存"
+  },
+  "popupJobRunning": {
+    "message": "一括エクスポート：$ARG2$ 件中 $ARG1$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "popupJobOpen": {
+    "message": "開く"
+  },
+  "exportTitle": {
+    "message": "$ARG1$ からエクスポート",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportPlatform": {
+    "message": "プラットフォーム"
+  },
+  "exportUpdatedFrom": {
+    "message": "更新日（開始）"
+  },
+  "exportColGem": {
+    "message": "Gem"
+  },
+  "exportIntro": {
+    "message": "保存するチャットまたはプロジェクトを選んでください。このタブを閉じても、エクスポートはバックグラウンドで続きます。"
+  },
+  "exportSearch": {
+    "message": "検索"
+  },
+  "exportSearchPlaceholder": {
+    "message": "タイトルまたはプロジェクト"
+  },
+  "exportFrom": {
+    "message": "作成日（開始）"
+  },
+  "exportTo": {
+    "message": "〜"
+  },
+  "exportLoading": {
+    "message": "チャットの一覧を読み込んでいます…"
+  },
+  "exportSearchMore": {
+    "message": "Gemini の検索でさらにチャットを探す"
+  },
+  "exportSearchHint": {
+    "message": "Gemini の一覧は約 1,000 件で止まります。検索なら古いチャットにも届きますが、1 回の検索で 20 件ずつなので数分かかり、それでも見落としがあるかもしれません。"
+  },
+  "exportSearchRunning": {
+    "message": "Gemini を検索しています… さらに $ARG1$ 件のチャットを発見、検索 $ARG2$ 回。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchStop": {
+    "message": "止める"
+  },
+  "exportSearchDone": {
+    "message": "検索でさらに $ARG1$ 件のチャットが見つかりました（検索 $ARG2$ 回）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchAgain": {
+    "message": "さらに検索"
+  },
+  "exportSources": {
+    "message": "表の内訳：一覧から $ARG1$ 件、検索で見つかったもの $ARG2$ 件、Takeout から $ARG3$ 件、以前に保存したもの $ARG4$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutAdd": {
+    "message": "Google Takeout からチャットを追加…"
+  },
+  "exportTakeoutHint": {
+    "message": "Takeout には、どんなに古いチャットへのリンクも含まれます。Google Takeout で「マイ アクティビティ」を「Gemini アプリ」だけに絞って JSON 形式で選び、ここでその .zip か MyActivity.json を選んでください。ファイルはこのパソコン上でだけ読み取ります。"
+  },
+  "exportTakeoutOpen": {
+    "message": "Google Takeout を開く"
+  },
+  "exportSearchAfterTakeout": {
+    "message": "Takeout のチャットは表に入っていて、新しいものは Gemini の一覧にあります。検索が必要なのは、Takeout のファイルを作った後に多くのチャットを始めた場合だけです。"
+  },
+  "exportTakeoutReading": {
+    "message": "Takeout のファイルを読み取っています…"
+  },
+  "exportTakeoutRunning": {
+    "message": "Takeout からチャットを追加しています：$ARG2$ 件中 $ARG1$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutWaiting": {
+    "message": "Gemini が今は応答を拒んでいます：$ARG1$ 件のチャットは、まもなく速度を落として再度問い合わせます。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutAgain": {
+    "message": "速度を落として Gemini に再度問い合わせています：$ARG2$ 件中 $ARG1$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTakeoutDone": {
+    "message": "Takeout：$ARG1$ 件のチャットを追加、$ARG2$ 件はすでにあり、$ARG3$ 件は Gemini にもうありません。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportTakeoutFailed": {
+    "message": "$ARG1$ 件は今は読み取れませんでした。もう一度試すには、ファイルをもう一度追加してください。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportTakeoutNone": {
+    "message": "このファイルには Gemini のチャットがありません。Takeout の .zip か、「マイ アクティビティ」の「Gemini アプリ」の JSON ファイルを選んでください。"
+  },
+  "exportSearchCoverage": {
+    "message": "検索は一覧にあるチャットの $ARG1$% に行き当たりました。古いチャットについても同じくらいの割合を見つけたのなら、古いチャットは約 $ARG2$ 件、あるいはそれ以上あります。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSearchForget": {
+    "message": "見つかったものを忘れる"
+  },
+  "exportStatusFilter": {
+    "message": "保存状況"
+  },
+  "exportStatusAll": {
+    "message": "すべてのチャット"
+  },
+  "exportStatusNew": {
+    "message": "未保存（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusChanged": {
+    "message": "保存後に変更あり（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStatusSaved": {
+    "message": "保存済み、変更なし（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceFilter": {
+    "message": "出どころ"
+  },
+  "exportSourceAll": {
+    "message": "すべての出どころ"
+  },
+  "exportSourceList": {
+    "message": "Gemini の一覧（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSearch": {
+    "message": "検索で発見（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceTakeout": {
+    "message": "Google Takeout（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportSourceSaved": {
+    "message": "以前の保存のみ（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportProjectAll": {
+    "message": "すべて"
+  },
+  "exportProjectNone": {
+    "message": "プロジェクトなし（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportGemNone": {
+    "message": "Gem なし（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportFoundBySearch": {
+    "message": "検索で発見"
+  },
+  "exportFromTakeout": {
+    "message": "Takeout から"
+  },
+  "exportIncomplete": {
+    "message": "最も古いメッセージなしで保存：サービスが応答しなくなりました"
+  },
+  "exportSavedBefore": {
+    "message": "以前に保存"
+  },
+  "exportArchived": {
+    "message": "アーカイブ済み"
+  },
+  "exportLoadingCount": {
+    "message": "チャットの一覧を読み込んでいます… ここまで $ARG1$ 件。長い一覧は数分かかることがあります。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportRetry": {
+    "message": "もう一度試す"
+  },
+  "exportSelectAll": {
+    "message": "表示中のチャットをすべて選択"
+  },
+  "exportSelectAllProjects": {
+    "message": "表示中のプロジェクトをすべて選択"
+  },
+  "exportSelectAllNotebooks": {
+    "message": "表示中のノートブックをすべて選択"
+  },
+  "exportTabChats": {
+    "message": "チャット"
+  },
+  "exportTabProjects": {
+    "message": "プロジェクト"
+  },
+  "exportMemorySave": {
+    "message": "メモリと指示を保存"
+  },
+  "exportMemorySaving": {
+    "message": "メモリを保存しています…"
+  },
+  "exportMemoryHint": {
+    "message": "サービスが覚えているあなたの情報と、あなたのカスタム指示を、チャットの隣に 1 つのノートとして保存します。"
+  },
+  "exportMemoryDone": {
+    "message": "メモリを保存しました：項目 $ARG1$ 件、指示 $ARG2$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportTabNotebooks": {
+    "message": "ノートブック"
+  },
+  "exportProjectSearchPlaceholder": {
+    "message": "名前または説明"
+  },
+  "exportProjectsLoading": {
+    "message": "プロジェクトを読み込んでいます…"
+  },
+  "exportNotebooksLoading": {
+    "message": "ノートブックを読み込んでいます…"
+  },
+  "exportNoProjects": {
+    "message": "このアカウントにはプロジェクトがありません。"
+  },
+  "exportNoNotebooks": {
+    "message": "このアカウントにはノートブックがありません。"
+  },
+  "exportColName": {
+    "message": "名前"
+  },
+  "exportColFiles": {
+    "message": "ファイル"
+  },
+  "exportStartProjects": {
+    "message": "選んだプロジェクトをチャットごと保存（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportStartNotebooks": {
+    "message": "選んだノートブックをチャットごと保存（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportColTitle": {
+    "message": "タイトル"
+  },
+  "exportColCreated": {
+    "message": "作成日"
+  },
+  "exportColUpdated": {
+    "message": "更新日"
+  },
+  "exportColProject": {
+    "message": "プロジェクト"
+  },
+  "exportColStatus": {
+    "message": "状況"
+  },
+  "exportNothingFound": {
+    "message": "検索に一致するチャットはありません。"
+  },
+  "exportSelected": {
+    "message": "選択中：$ARG2$ 件中 $ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportStart": {
+    "message": "選んだものを保存（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportBusy": {
+    "message": "エクスポートの実行中です。終わると新しいエクスポートを始められます。"
+  },
+  "jobRunning": {
+    "message": "保存しています…"
+  },
+  "jobCancelling": {
+    "message": "現在のチャットの後で止めます…"
+  },
+  "jobCancelled": {
+    "message": "エクスポートを取り消しました"
+  },
+  "jobStopped": {
+    "message": "エクスポートが止まりました"
+  },
+  "jobFinished": {
+    "message": "エクスポートが終わりました"
+  },
+  "jobCancel": {
+    "message": "取り消す"
+  },
+  "jobNew": {
+    "message": "隠す"
+  },
+  "jobCounts": {
+    "message": "$ARG2$ 件中 $ARG1$ 件 · 保存 $ARG3$ · 警告あり $ARG4$ · エラー $ARG5$ · スキップ $ARG6$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      },
+      "arg6": {
+        "content": "$6"
+      }
+    }
+  },
+  "jobCurrent": {
+    "message": "処理中：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobReport": {
+    "message": "レポート："
+  },
+  "jobParts": {
+    "message": "アーカイブは約 500 MB ずつ $ARG1$ 個に分けて保存されます。1 つのフォルダに展開してください。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobFailedList": {
+    "message": "失敗したチャット（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_pending": {
+    "message": "待機中"
+  },
+  "jobStatus_running": {
+    "message": "保存中"
+  },
+  "jobStatus_done": {
+    "message": "保存済み"
+  },
+  "failedFilesMore": {
+    "message": "ほか $ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobRecovered": {
+    "message": "アーカイブのうちまだ保存していなかった部分がメモリから失われたため（拡張機能が再起動したか、メモリが足りなくなりました）、そのチャットをもう一度保存します。回数：$ARG1$。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jobStatus_warning": {
+    "message": "保存済み、一部のファイルなし"
+  },
+  "jobStatus_error": {
+    "message": "失敗"
+  },
+  "jobStatus_skipped": {
+    "message": "スキップ：変更なし"
+  },
+  "jobNotifyDone": {
+    "message": "エクスポートが終わりました：$ARG1$ 件のチャットを保存（うち警告あり $ARG2$ 件）、エラー $ARG3$ 件、スキップ $ARG4$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "jobNotifyStopped": {
+    "message": "エクスポートが止まりました：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportTitle": {
+    "message": "エクスポートレポート：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportStarted": {
+    "message": "開始"
+  },
+  "reportFinished": {
+    "message": "終了"
+  },
+  "reportSummary": {
+    "message": "$ARG5$ 件中、保存 $ARG1$（警告あり $ARG2$）、エラー $ARG3$、スキップ $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "reportCancelled": {
+    "message": "エクスポートは取り消されました。"
+  },
+  "reportStopped": {
+    "message": "エクスポートが止まりました：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportErrors": {
+    "message": "エラー"
+  },
+  "reportWarnings": {
+    "message": "ファイルが欠けた状態で保存"
+  },
+  "reportIncomplete": {
+    "message": "最も古いメッセージがありません：サービスが応答しなくなりました。後でもう一度保存してください"
+  },
+  "reportTakeout": {
+    "message": "これらのファイルは Google Takeout にあるかもしれません：Gemini の履歴には一部が含まれないためです。拡張機能の「Google Takeout で補完」ページが、保存済みのチャットにそれらを追加します：$ARG1$（エクスポートページの Gemini タブからもリンクしています）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportFailedFiles": {
+    "message": "保存できなかったファイル：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportSkipped": {
+    "message": "スキップ：前回のエクスポートから変更なし"
+  },
+  "reportNotReached": {
+    "message": "未処理"
+  },
+  "reportSaved": {
+    "message": "保存済み"
+  },
+  "popupShortcut": {
+    "message": "ショートカット：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupShortcutNotSet": {
+    "message": "キーボード ショートカットが設定されていません。"
+  },
+  "openSettings": {
+    "message": "設定"
+  },
+  "notifyDone": {
+    "message": "保存しました：メッセージ $ARG1$ 件、ファイル $ARG2$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifyPartial": {
+    "message": "メッセージ $ARG1$ 件とファイル $ARG2$ 件を保存しました。$ARG3$ 件のファイルは保存できませんでした。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "error_unsupported_page": {
+    "message": "先に Claude、Gemini、Grok、ChatGPT、DeepSeek、Qwen、Alice AI、GigaChat、Perplexity のいずれかのチャットを開いてください。"
+  },
+  "error_tab_not_loaded": {
+    "message": "サイトがバックグラウンドのタブで開きませんでした。タブで開き、読み込みが終わるのを待ってから、もう一度試してください。"
+  },
+  "error_rate_limited": {
+    "message": "サービスは問い合わせの頻度を制限していて、数分間拒み続けたため、エクスポートを止めました。10〜15 分後にもう一度始めてください。「変更のないチャットをスキップ」がオンなら、止まったところから続きます。"
+  },
+  "error_chat_not_found": {
+    "message": "そのチャットはもうサービス上にありません：削除されました。"
+  },
+  "error_platform_busy": {
+    "message": "サービスがサーバーエラーを返し続けています。後でもう一度試してください。"
+  },
+  "exportListStop": {
+    "message": "止めてこれを使う"
+  },
+  "exportListStopping": {
+    "message": "このページの後で止めます…"
+  },
+  "exportListStopped": {
+    "message": "読み込みは $ARG1$ 件で止まりました：一覧には新しいものが表示されています。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportListLoadAll": {
+    "message": "一覧をすべて読み込む"
+  },
+  "exportListKept": {
+    "message": "$ARG1$ からは新しいチャットだけを読み取りました（新規または変更 $ARG2$ 件）。残りは前回の表示のままです。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportListReadAll": {
+    "message": "一覧をすべて読み直す"
+  },
+  "exportListIncomplete": {
+    "message": "$ARG1$ は $ARG2$ 件のチャットを返した後に応答しなくなったため、古いチャットは一覧にありません。残りを読み込むには後でもう一度試してください。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "error_platform_not_ready": {
+    "message": "このサイトではまだ使えません。"
+  },
+  "error_not_a_chat": {
+    "message": "このページは会話ではありません。先にチャットを開いてください。"
+  },
+  "error_not_signed_in": {
+    "message": "チャットサービスにログインしてから、もう一度試してください。"
+  },
+  "error_format_changed": {
+    "message": "サービスのデータ形式が変わりました。拡張機能を更新してください。"
+  },
+  "error_format_changed_at": {
+    "message": "サービスのデータ形式が変わりました（フィールド $ARG1$）。拡張機能を更新するか、このフィールド名を報告してください。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "error_busy": {
+    "message": "このチャットはすでに保存中です。"
+  },
+  "error_save_dialog": {
+    "message": "Chrome がファイルの保存先を尋ねたため、エクスポートを止めました：続けると、ファイルごとに尋ねられてしまいます。"
+  },
+  "error_save_cancelled": {
+    "message": "保存が取り消されました。"
+  },
+  "error_download_cancelled": {
+    "message": "保存が取り消されたため、エクスポートを止めました。"
+  },
+  "error_archive_lost": {
+    "message": "作成中の ZIP アーカイブが失われました（拡張機能が再読み込みされたか、メモリが足りなくなりました）。"
+  },
+  "error_folder_not_chosen": {
+    "message": "フォルダが選ばれていません。拡張機能の設定で選んでください。"
+  },
+  "error_platform_access": {
+    "message": "拡張機能はまだこのサイトにアクセスできません。サイト上で拡張機能のウィンドウを開き、「アクセスを許可」をクリックしてください。"
+  },
+  "error_obsidian_offline": {
+    "message": "Obsidian から応答がありません。Obsidian が開いていて、Local REST API プラグインがオンで、Chrome がプラグインの証明書を信頼しているか（または HTTP のアドレスを使っているか）確認してください。設定ページで接続を確認できます。"
+  },
+  "error_obsidian_key": {
+    "message": "Local REST API プラグインがキーを受け付けませんでした。プラグインの設定からキーをコピーし、拡張機能の設定に貼り付けてください。"
+  },
+  "error_folder_permission": {
+    "message": "選んだフォルダにアクセスできません。拡張機能のウィンドウで「チャットを保存」をクリックし、アクセスを許可してください。"
+  },
+  "error_folder_missing": {
+    "message": "選んだフォルダが見つかりません。削除または移動されたのかもしれません。拡張機能の設定でもう一度選んでください。"
+  },
+  "error_folder_unsupported": {
+    "message": "このブラウザでは、選んだフォルダに拡張機能が書き込めません（Brave では brave://flags/#file-system-access-api をオンにしてください）。拡張機能の設定で「ダウンロード」を選んでください。"
+  },
+  "error_failed": {
+    "message": "チャットを保存できませんでした：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdUser": {
+    "message": "ユーザー"
+  },
+  "mdThinking": {
+    "message": "思考"
+  },
+  "mdThinkingFor": {
+    "message": "思考、$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMyNotes": {
+    "message": "自分のメモ"
+  },
+  "mdMemoryTitle": {
+    "message": "メモリと指示（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMemory": {
+    "message": "メモリ"
+  },
+  "mdInstructions": {
+    "message": "カスタム指示"
+  },
+  "mdNoMemory": {
+    "message": "何も覚えていません。"
+  },
+  "mdNoInstructions": {
+    "message": "指示はありません。"
+  },
+  "mdInstructionsOff": {
+    "message": "設定でオフになっています：保存されていますが、チャットでは使われません。"
+  },
+  "mdMemoryFromChat": {
+    "message": "チャットから"
+  },
+  "mdMemoryOff": {
+    "message": "設定でオフになっています：サービスはチャットでこれを使いません。"
+  },
+  "mdMemoryNotShown": {
+    "message": "サービスは、覚えている内容を表示していません。"
+  },
+  "mdFieldCompany": {
+    "message": "会社"
+  },
+  "mdFieldName": {
+    "message": "呼び方"
+  },
+  "mdFieldOccupation": {
+    "message": "仕事"
+  },
+  "mdFieldAbout": {
+    "message": "あなたについて"
+  },
+  "mdFieldStyle": {
+    "message": "回答のしかた"
+  },
+  "mdFieldPersonality": {
+    "message": "パーソナリティ"
+  },
+  "mdKeepNotes": {
+    "message": "この行の下に書いてください：チャットをもう一度保存しても残ります。"
+  },
+  "mdStopped": {
+    "message": "回答は最後まで終わる前に止まりました。"
+  },
+  "mdDiagram": {
+    "message": "図 $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdSvgPreview": {
+    "message": "プレビュー"
+  },
+  "mdSvgPreviewAlt": {
+    "message": "SVG のプレビュー"
+  },
+  "mdSeconds": {
+    "message": "$ARG1$ 秒",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdMinutesSeconds": {
+    "message": "$ARG1$ 分 $ARG2$ 秒",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdWebSearch": {
+    "message": "Web 検索：「$ARG1$」",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdWebSearchNoQuery": {
+    "message": "Web 検索"
+  },
+  "mdNoResults": {
+    "message": "結果なし"
+  },
+  "mdTools": {
+    "message": "ツール（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdToolError": {
+    "message": "エラー"
+  },
+  "mdAttachments": {
+    "message": "添付ファイル"
+  },
+  "mdAttachmentFailed": {
+    "message": "ダウンロードできませんでした：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdExtractedOnly": {
+    "message": "抽出したテキストのみ"
+  },
+  "mdExtractedPartial": {
+    "message": "抽出したテキストの冒頭のみ：サービスにはそれ以上残っていません"
+  },
+  "mdRebuiltFromChat": {
+    "message": "チャットから再構成"
+  },
+  "failUnavailable": {
+    "message": "サービスはこのファイルを提供していません"
+  },
+  "failForbidden": {
+    "message": "アクセスが拒否されました"
+  },
+  "failNotFound": {
+    "message": "サーバーに見つかりません"
+  },
+  "failNetwork": {
+    "message": "ネットワークまたはサーバーのエラー"
+  },
+  "failFile": {
+    "message": "ファイルを書き込めませんでした（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failOther": {
+    "message": "$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "failPictureAccess": {
+    "message": "この画像を保存するには、オプションで images.openai.com を許可してください"
+  },
+  "failPictureTooLarge": {
+    "message": "画像が 10 MB を超えています"
+  },
+  "failNotPicture": {
+    "message": "images.openai.com が画像を返しませんでした"
+  },
+  "failChatTooLarge": {
+    "message": "チャットのデータがすでに多すぎます"
+  },
+  "mdOtherBranches": {
+    "message": "ほかのブランチ"
+  },
+  "mdRecompressed": {
+    "message": "サービスが再エンコードしたもの、原寸"
+  },
+  "mdPreview": {
+    "message": "縮小版のプレビュー：サービスは元のファイルを提供していません"
+  },
+  "mdUnreadable": {
+    "message": "このメッセージの一部を読み取れませんでした（$ARG1$）。チャットの残りは保存されています。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdProjectDescription": {
+    "message": "説明"
+  },
+  "mdProjectInstructions": {
+    "message": "プロジェクトの指示"
+  },
+  "mdProjectKnowledge": {
+    "message": "ナレッジベースのファイル"
+  },
+  "mdProjectChats": {
+    "message": "チャット"
+  },
+  "mdProjectNoKnowledge": {
+    "message": "ファイルはありません。"
+  },
+  "mdNotebookSources": {
+    "message": "ソース"
+  },
+  "mdNotebookNoSources": {
+    "message": "ソースはありません。"
+  },
+  "mdNotebookSourcesElsewhere": {
+    "message": "ソースのファイルは NotebookLM に残っています：[ノートブックを開く]($ARG1$)。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdFileSkipped": {
+    "message": "保存していません：ファイルの保存がオフです"
+  },
+  "mdFileNotGiven": {
+    "message": "サービスはこのファイルをダウンロードできない形で保管しているため、ここには名前だけを載せています"
+  },
+  "mdProjectNoChats": {
+    "message": "チャットはありません。"
+  },
+  "mdProjectChatFailed": {
+    "message": "保存できませんでした：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchFromStart": {
+    "message": "ブランチ $ARG1$、最初から",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mdBranchAfter": {
+    "message": "ブランチ $ARG1$、メッセージ $ARG2$ の後",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdBranchAfterIn": {
+    "message": "ブランチ $ARG1$、ブランチ $ARG3$ のメッセージ $ARG2$ の後",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "mdSelection": {
+    "message": "チャットの $ARG2$ 件のメッセージのうち $ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mdIncomplete": {
+    "message": "このチャットを読み取っている間にサービスが応答しなくなったため、最も古いメッセージがありません。それらを得るには、後でもう一度保存してください。"
+  },
+  "optionsTitle": {
+    "message": "CodingCat AI Chat Exporter の設定"
+  },
+  "optionsSectionSaving": {
+    "message": "保存"
+  },
+  "optionsDestination": {
+    "message": "保存先"
+  },
+  "optionsDestinationDownloads": {
+    "message": "Chrome のダウンロード フォルダ"
+  },
+  "optionsDestinationFolder": {
+    "message": "自分で選んだフォルダ"
+  },
+  "optionsFolderUnsupported": {
+    "message": "このブラウザでは、ディスク上のフォルダに拡張機能が書き込めないため、エクスポートはダウンロードに保存されます。"
+  },
+  "optionsFolderBrave": {
+    "message": "Brave では brave://flags/#file-system-access-api でオンにして、ブラウザを再起動してください。"
+  },
+  "optionsDestinationFolderHint": {
+    "message": "Chrome のダウンロード設定にかかわらず、「名前を付けて保存」のダイアログなしで、ファイルをフォルダに直接書き込みます。Obsidian の保管庫フォルダも使えます。"
+  },
+  "optionsChooseFolder": {
+    "message": "フォルダを選ぶ…"
+  },
+  "optionsChangeFolder": {
+    "message": "別のフォルダを選ぶ…"
+  },
+  "optionsFolderChosen": {
+    "message": "フォルダ：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsFolderNotChosen": {
+    "message": "まだフォルダが選ばれていません。"
+  },
+  "optionsDestinationObsidian": {
+    "message": "Obsidian（Local REST API プラグイン経由）"
+  },
+  "optionsDestinationObsidianHint": {
+    "message": "Obsidian の実行中に、開いている保管庫へノートを書き込みます。フォルダへのアクセスが要らないので、どのブラウザでも使えます。"
+  },
+  "optionsObsidianSteps": {
+    "message": "Obsidian で：設定 › コミュニティプラグイン から「Local REST API」をインストールしてオンにし、API キーをコピーします。Chrome がプラグイン独自の証明書を信頼している必要があります：https://127.0.0.1:27124/obsidian-local-rest-api.crt を開いてシステムのキーチェーンに追加し、信頼済みにしてください。または、プラグインの暗号化なし（HTTP）サーバーをオンにして http://127.0.0.1:27123 を使ってください。"
+  },
+  "optionsObsidianUrl": {
+    "message": "アドレス"
+  },
+  "optionsObsidianUrlHint": {
+    "message": "https://127.0.0.1:27124、またはプラグインの HTTP サーバーなら http://127.0.0.1:27123。"
+  },
+  "optionsObsidianKey": {
+    "message": "API キー"
+  },
+  "optionsObsidianKeyHint": {
+    "message": "プラグインの設定から取得します。このブラウザに保存され、上のアドレスにだけ送られます。"
+  },
+  "optionsObsidianCheck": {
+    "message": "接続を確認"
+  },
+  "optionsObsidianNoAccess": {
+    "message": "Chrome がこのアドレスへのアクセスを許可しませんでした。このパソコン上のアドレス（127.0.0.1 または localhost）である必要があります。"
+  },
+  "optionsObsidianOk": {
+    "message": "接続しました。プラグインは保管庫の設定を公開していないため、下の添付ファイル フォルダとリンクの形式を使います。"
+  },
+  "optionsObsidianOkConfig": {
+    "message": "接続しました。ファイルとリンクは保管庫の設定に従います。"
+  },
+  "optionsObsidianAttachments": {
+    "message": "添付ファイル フォルダ"
+  },
+  "optionsObsidianAttachmentsHint": {
+    "message": "Obsidian の 設定 › ファイルとリンク › 新しい添付ファイルの作成場所 と同じです：空なら保管庫のルート（その場合はチャット自身の「files」を使います）、./ ならノートと同じ場所、./名前 ならその隣のフォルダ、または保管庫内のフォルダのパス。"
+  },
+  "optionsObsidianMarkdownLinks": {
+    "message": "ウィキリンクの代わりに Markdown リンクを使う"
+  },
+  "optionsObsidian": {
+    "message": "このフォルダは Obsidian の保管庫：Obsidian 向けにノートを書く"
+  },
+  "optionsObsidianHint": {
+    "message": "ファイルとリンクは保管庫の設定に従い、画像はノート内に表示されます。各チャットのノートは 1 つ：もう一度保存すると更新され、あなた自身のプロパティと「自分のメモ」の下に書いた内容は残ります。"
+  },
+  "optionsVaultMissing": {
+    "message": "ここには .obsidian フォルダがありません。保管庫の中のフォルダではなく、保管庫そのもののフォルダを選んでください。"
+  },
+  "optionsObsidianFolder": {
+    "message": "保管庫内のフォルダ"
+  },
+  "optionsObsidianFolderHint": {
+    "message": "その中にサービスごとのフォルダを作ります：「AI Chats/Claude」「AI Chats/Gemini」。"
+  },
+  "optionsVaultRules": {
+    "message": "保管庫「$ARG1$」：",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesBeside": {
+    "message": "ファイルはノートと同じ場所に置きます。"
+  },
+  "optionsVaultFilesBesideSub": {
+    "message": "ファイルはノートの隣の「$ARG1$」に置きます。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesShared": {
+    "message": "ファイルは「$ARG1$」の中の、チャットごとのフォルダに置きます。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsVaultFilesChat": {
+    "message": "保管庫が添付ファイルをルートに置く設定なので、ファイルはノートの隣の「files」に置きます。"
+  },
+  "optionsVaultWikilinks": {
+    "message": "リンクはウィキリンクです。"
+  },
+  "optionsVaultMarkdownLinks": {
+    "message": "リンクは Markdown リンクです。"
+  },
+  "optionsFolderPickerHint": {
+    "message": "Chrome では「書類」「ダウンロード」「デスクトップ」そのものを選べないことがあります：その中にフォルダを作ってください（例：「AI Chats」）。"
+  },
+  "optionsFolderNeedsAccess": {
+    "message": "次に保存するとき、Chrome がこのフォルダへの書き込みの許可を求めます。今すぐ許可することもできます。"
+  },
+  "optionsFolderDenied": {
+    "message": "フォルダへのアクセスがブロックされています。フォルダをもう一度選んでください。"
+  },
+  "optionsGrantAccess": {
+    "message": "アクセスを許可"
+  },
+  "optionsFolderError": {
+    "message": "フォルダを開けませんでした：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRootFolder": {
+    "message": "ダウンロード内のフォルダ"
+  },
+  "optionsSectionBulk": {
+    "message": "再エクスポートと一括エクスポート"
+  },
+  "optionsFolderExists": {
+    "message": "チャットを以前に保存している場合"
+  },
+  "optionsFolderExistsCopy": {
+    "message": "新しいコピーを保存：「Chat (2)」"
+  },
+  "optionsFolderExistsOverwrite": {
+    "message": "前のコピーを上書き"
+  },
+  "optionsSkipUnchanged": {
+    "message": "変更のないチャットをスキップ"
+  },
+  "optionsSkipUnchangedHint": {
+    "message": "一括エクスポートでは、以前に保存してからその後更新されていないチャットをスキップします。"
+  },
+  "optionsDelay": {
+    "message": "チャット間の待ち時間（ミリ秒）"
+  },
+  "optionsDelayHint": {
+    "message": "サービスへの負荷を低く保ちます。ほとんどのアカウントでは 800 ミリ秒で十分です。"
+  },
+  "optionsReport": {
+    "message": "_reports/ にエクスポートレポートを保存"
+  },
+  "optionsReportOnErrors": {
+    "message": "何か失敗したときだけ"
+  },
+  "optionsReportAlways": {
+    "message": "常に"
+  },
+  "optionsReportNever": {
+    "message": "保存しない"
+  },
+  "optionsRegistry": {
+    "message": "エクスポートの記録"
+  },
+  "optionsRegistryCount": {
+    "message": "エクスポートの記録にあるチャット：$ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsRegistryClear": {
+    "message": "消去"
+  },
+  "optionsRegistryConfirm": {
+    "message": "どのチャットを保存したか、どのフォルダ名を使ったかを忘れますか？"
+  },
+  "optionsRegistryHint": {
+    "message": "拡張機能はダウンロード フォルダの中を見られないので、保存したものを記録しています：コピーに名前を付けたり、変更のないチャットをスキップしたりするためです。"
+  },
+  "optionsRootFolderHint": {
+    "message": "空のままにするとダウンロードに直接保存します。入れ子のフォルダには / を使ってください。"
+  },
+  "optionsIncludePlatform": {
+    "message": "フォルダ名にプラットフォーム名を付ける"
+  },
+  "optionsIncludePlatformHint": {
+    "message": "例：「Notes - 2026-10-13 (Claude)」。"
+  },
+  "optionsSectionContent": {
+    "message": "Markdown の内容"
+  },
+  "pageButtonTitle": {
+    "message": "このチャットを保存またはコピー（CodingCat AI Chat Exporter）"
+  },
+  "pageMenuWithFiles": {
+    "message": "チャットをファイルごと保存"
+  },
+  "pageMenuTextOnly": {
+    "message": "テキストだけを保存"
+  },
+  "pageMenuCopy": {
+    "message": "Markdown としてコピー"
+  },
+  "pageMenuChoose": {
+    "message": "メッセージを選ぶ…"
+  },
+  "takeoutTitle": {
+    "message": "Google Takeout で補完"
+  },
+  "takeoutHint": {
+    "message": "Google Takeout には、Gemini のすべてのプロンプトがファイルごと残っています。Gemini の履歴にもう表示されないもの（編集や再回答をしたプロンプト、1 コマとして表示される動画、一部の PDF や音声）も含まれます。ここでは、保存した Gemini のチャットにそれらを追加します：ファイルは各チャットのファイル フォルダに、プロンプトはノートの最後の「Google Takeout から」セクションに入ります。読み取りも書き込みもすべてこのパソコン上で行います。"
+  },
+  "takeoutReexportHint": {
+    "message": "チャットをもう一度保存すると、ノートはこのセクションなしで書き直されます：その後でまたここに戻ってください。"
+  },
+  "takeoutTimeWarning": {
+    "message": "Takeout のプロンプトのほとんどが、その時刻のメッセージと一致しませんでした。ノートが別のタイムゾーンのパソコンで保存されたのかもしれず、下のプロンプトは実はチャットに含まれている可能性があります：追加する前に、チャットを 1 つ確認してください。"
+  },
+  "takeoutArchive": {
+    "message": "保存済みのチャット：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutArchiveNone": {
+    "message": "保存したチャットのあるフォルダを選んでください。.zip のエクスポートは先にその中に展開してください。"
+  },
+  "takeoutChooseArchive": {
+    "message": "フォルダを選ぶ…"
+  },
+  "takeoutUseExportFolder": {
+    "message": "エクスポート フォルダを使う（$ARG1$）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSource": {
+    "message": "Takeout：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSourceNone": {
+    "message": "すべての分割ファイルを含む Takeout の .zip か、展開したフォルダを選んでください。"
+  },
+  "takeoutChooseZip": {
+    "message": ".zip ファイルを選ぶ…"
+  },
+  "takeoutChooseFolder": {
+    "message": "展開したフォルダを選ぶ…"
+  },
+  "takeoutCheck": {
+    "message": "確認"
+  },
+  "takeoutAdd": {
+    "message": "追加する"
+  },
+  "takeoutReadingActivity": {
+    "message": "Takeout のアクティビティを読み取っています…"
+  },
+  "takeoutReadingArchive": {
+    "message": "保存済みのチャットを読み取っています：$ARG1$…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutReadingFiles": {
+    "message": "Takeout のファイルを照合しています：$ARG2$ 件中 $ARG1$ 件…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutWriting": {
+    "message": "ノートを書き込んでいます：$ARG2$ 件中 $ARG1$ 件…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFound": {
+    "message": "$ARG1$ 件のチャットに Takeout から追加できるものがあります：ファイル $ARG2$ 件とプロンプト $ARG3$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "takeoutNothing": {
+    "message": "保存済みのチャットには、Takeout にあるものがすでにすべて含まれています。"
+  },
+  "takeoutDone": {
+    "message": "$ARG1$ 件のチャットに追加しました：ファイル $ARG2$ 件とプロンプト $ARG3$ 件。レポートは _reports/$ARG4$ です。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "takeoutChat": {
+    "message": "ファイル $ARG1$ 件、プロンプト $ARG2$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "takeoutFilesOnly": {
+    "message": "ファイルのみ：JSON または Word のノート"
+  },
+  "takeoutFilesOnlyHint": {
+    "message": "JSON と Word のノートにはファイルだけを、Markdown と HTML のノートにはセクションも追加します。"
+  },
+  "takeoutSectionHeading": {
+    "message": "Google Takeout から"
+  },
+  "takeoutSectionIntro": {
+    "message": "このチャットの Gemini の履歴にはこれらがありません。$ARG1$ に Google Takeout から追加しました。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takeoutSectionFiles": {
+    "message": "Gemini の履歴に含まれなかったファイル"
+  },
+  "takeoutNotInTakeout": {
+    "message": "Takeout のファイルにありません"
+  },
+  "takeoutReportTitle": {
+    "message": "Google Takeout で補完"
+  },
+  "takeoutReportSummary": {
+    "message": "$ARG1$：$ARG2$ 件のチャットにファイル $ARG3$ 件とプロンプト $ARG4$ 件を追加。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "exportTakeoutComplete": {
+    "message": "チャットは保存済み？ Gemini の履歴に含まれなかったものを追加…"
+  },
+  "searchTitle": {
+    "message": "アーカイブを検索"
+  },
+  "searchHint": {
+    "message": "すべてのサービスの保存済みチャットを、このパソコン上でまとめて検索します：どこにも何も送りません。エクスポートを入れたフォルダを選んでください。中にある .zip のエクスポートも読み取ります。"
+  },
+  "searchNoFolder": {
+    "message": "まだフォルダが選ばれていません。"
+  },
+  "searchUnsupported": {
+    "message": "このブラウザでは、ディスク上のフォルダを拡張機能が読み取れないため、ここではアーカイブを検索できません。"
+  },
+  "searchFolder": {
+    "message": "フォルダ：「$ARG1$」",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllow": {
+    "message": "フォルダの読み取りを許可"
+  },
+  "searchUseExportFolder": {
+    "message": "「$ARG1$」を検索（エクスポート フォルダ）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchChoose": {
+    "message": "フォルダを選ぶ…"
+  },
+  "searchChooseOther": {
+    "message": "別のフォルダ…"
+  },
+  "searchZipHint": {
+    "message": "ダウンロードに保存したエクスポートは ダウンロード/AI Chats にあります：そのフォルダを選んでください（Chrome ではダウンロードそのものは選べません）。"
+  },
+  "searchReading": {
+    "message": "アーカイブを読み取っています：$ARG2$ 件中 $ARG1$ 件のファイル、$ARG3$ 件のチャットを発見…",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "searchReadError": {
+    "message": "フォルダを読み取れませんでした：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlaceholder": {
+    "message": "$ARG1$ 件のチャットを検索：単語、または「フレーズ」",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchPlatform": {
+    "message": "サービス"
+  },
+  "searchAllPlatforms": {
+    "message": "すべてのサービス"
+  },
+  "searchWho": {
+    "message": "書いた人"
+  },
+  "searchEveryone": {
+    "message": "全員"
+  },
+  "searchProject": {
+    "message": "プロジェクト"
+  },
+  "searchFrom": {
+    "message": "開始"
+  },
+  "searchTo": {
+    "message": "終了"
+  },
+  "searchWithin": {
+    "message": "次の語も含むチャットに絞る…"
+  },
+  "searchWithinHint": {
+    "message": "チャット内のどこか（どのメッセージやファイルでも）に含まれている必要のある語です。-語 とすると、その語を含むチャットを除外します。"
+  },
+  "searchWhere": {
+    "message": "検索する場所"
+  },
+  "searchWhereAll": {
+    "message": "メッセージとファイル"
+  },
+  "searchWhereMessages": {
+    "message": "メッセージのみ"
+  },
+  "searchWhereFiles": {
+    "message": "ファイルのみ"
+  },
+  "searchForms": {
+    "message": "語形"
+  },
+  "searchFormsHint": {
+    "message": "単語はほかの語形も見つけます：「tickets」で「ticket」、「билеты」で「билетов」が見つかります。ロシア語と英語、およびブラウザの言語がドイツ語・スペイン語・フランス語・ポルトガル語・イタリア語のときはその言語に対応します。引用符で囲んだ「フレーズ」はそのまま検索します。"
+  },
+  "searchSort": {
+    "message": "並び順"
+  },
+  "searchSortNewest": {
+    "message": "新しいチャットから"
+  },
+  "searchSortOldest": {
+    "message": "古いチャットから"
+  },
+  "searchSortMatches": {
+    "message": "一致の多い順"
+  },
+  "searchFound": {
+    "message": "$ARG2$ 件のチャットの $ARG1$ 件のメッセージで見つかりました。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchFirst": {
+    "message": "最初の $ARG1$ 件を表示しています。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "見つかりませんでした。"
+  },
+  "searchOpenChat": {
+    "message": "$ARG1$ でチャットを開く",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSearchArchive": {
+    "message": "アーカイブを検索"
+  },
+  "messagesTitle": {
+    "message": "メッセージを選ぶ"
+  },
+  "messagesLoading": {
+    "message": "チャットを読み取っています…"
+  },
+  "messagesReopen": {
+    "message": "チャットをそのタブで開き、もう一度「メッセージを選ぶ…」を選んでください。"
+  },
+  "messagesHint": {
+    "message": "残すメッセージにチェックを入れてください。Shift キーを押しながらクリックすると範囲を選べます。チャットの順番どおりに、それぞれのファイルと一緒に保存します。ほかのブランチは含めません。"
+  },
+  "messagesAll": {
+    "message": "すべて"
+  },
+  "messagesNone": {
+    "message": "なし"
+  },
+  "messagesMine": {
+    "message": "自分のものだけ"
+  },
+  "messagesReplies": {
+    "message": "AI の回答だけ"
+  },
+  "messagesChoose": {
+    "message": "メッセージ $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesNoText": {
+    "message": "テキストなし：ファイルまたはツール呼び出しのみ"
+  },
+  "messagesFiles": {
+    "message": "ファイル：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "messagesCount": {
+    "message": "選択中：$ARG2$ 件中 $ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "messagesCopy": {
+    "message": "コピー"
+  },
+  "messagesSave": {
+    "message": "$ARG1$ 件を保存",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopied": {
+    "message": "クリップボードにコピーしました：メッセージ $ARG1$ 件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "panelCopying": {
+    "message": "コピーしています…"
+  },
+  "panelFiles": {
+    "message": "ファイル：$ARG2$ 件中 $ARG1$ 件",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "optionsShowPageButton": {
+    "message": "チャットページの保存ボタン"
+  },
+  "optionsShowPageButtonHint": {
+    "message": "チャットの右下隅にある小さな丸いボタンで、メニューから次を選べます：チャットをファイルごと保存、テキストだけを保存、Markdown としてコピー。"
+  },
+  "optionsArtifactVersions": {
+    "message": "アーティファクトのバージョン"
+  },
+  "optionsArtifactVersionsLatest": {
+    "message": "最新のみ"
+  },
+  "optionsArtifactVersionsAll": {
+    "message": "すべてのバージョン"
+  },
+  "optionsSaveThinking": {
+    "message": "モデルの思考を保存"
+  },
+  "optionsSaveToolCalls": {
+    "message": "Web 検索とツール呼び出しを保存"
+  },
+  "optionsSaveToolCallsHint": {
+    "message": "Obsidian では折りたたんだブロックとして表示されます。"
+  },
+  "optionsToolCallDetail": {
+    "message": "ツール呼び出し"
+  },
+  "optionsToolCallDetailCompact": {
+    "message": "1 回につき 1 行"
+  },
+  "optionsToolCallDetailFull": {
+    "message": "入力と出力も含める"
+  },
+  "optionsClaudeBranches": {
+    "message": "ブランチ（Claude、Grok、ChatGPT、DeepSeek、Qwen）"
+  },
+  "optionsClaudeBranchesActive": {
+    "message": "表示しているブランチのみ"
+  },
+  "optionsClaudeBranchesAll": {
+    "message": "すべてのブランチ"
+  },
+  "optionsChatgptPictures": {
+    "message": "ChatGPT の画像検索で出た画像"
+  },
+  "optionsChatgptPicturesHint": {
+    "message": "ChatGPT はこれらを images.openai.com に保管しています。ふつうはチャットページ自体が読み取れます。読み取れない場合、保存先にかかわらず、ここでアクセスを許可したときだけ画像を保存します：ファイル付きでダウンロードにエクスポートする場合も ZIP です。"
+  },
+  "optionsDrawingColors": {
+    "message": "ChatGPT の図の色"
+  },
+  "optionsDrawingColorsChat": {
+    "message": "チャットと同じ"
+  },
+  "optionsDrawingColorsLight": {
+    "message": "ライト"
+  },
+  "optionsDrawingColorsDark": {
+    "message": "ダーク"
+  },
+  "optionsChatgptPicturesAllow": {
+    "message": "images.openai.com を許可"
+  },
+  "optionsChatgptPicturesAllowed": {
+    "message": "許可済み：ChatGPT の画像検索で出た画像は、どの保存先でも保存されます。"
+  },
+  "optionsChatgptPicturesRefused": {
+    "message": "Chrome が images.openai.com へのアクセスを許可しませんでした。"
+  },
+  "optionsSectionShortcut": {
+    "message": "キーボード ショートカット"
+  },
+  "optionsShortcutCurrent": {
+    "message": "現在のチャットを保存：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsShortcutChange": {
+    "message": "Chrome の設定で変更"
+  },
+  "optionsShowNotifications": {
+    "message": "ショートカットで保存した結果を表示（チャットページ上のパネル）"
+  },
+  "optionsSaved": {
+    "message": "保存しました"
+  },
+  "optionsMoreLater": {
+    "message": "「.zip で保存」は保存する場所で選びます：拡張機能のウィンドウ、エクスポートページ、またはショートカット後のパネルです。"
   }
 }
